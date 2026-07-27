@@ -1,66 +1,16 @@
 ---
-import legal from '../data/legal';
-import Layout from '../layouts/Layout.astro';
+const destination = '/en/imprint/';
 ---
 
-<Layout
-  title="Imprint | martinwltzko"
-  description="Imprint and provider identification for martinwltzko.com."
->
-  <main class="legal-page">
-    <article class="legal-card">
-      <a class="legal-card__back" href="/">Back</a>
-
-      <h1>Imprint</h1>
-
-      <section aria-labelledby="provider-title">
-        <h2 id="provider-title">Information pursuant to Section 5 DDG</h2>
-        <address>
-          <strong>{legal.name}</strong><br />
-          {legal.street}<br />
-          {legal.postalCode} {legal.city}<br />
-          {legal.country}
-        </address>
-      </section>
-
-      <section aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p>
-          Email:
-          <a href={`mailto:${legal.email}`}>{legal.email}</a>
-        </p>
-        {
-          legal.phone && (
-            <p>
-              Phone:
-              <a href={`tel:${legal.phone}`}>{legal.phone}</a>
-            </p>
-          )
-        }
-      </section>
-
-      {
-        legal.vatId && (
-          <section aria-labelledby="vat-title">
-            <h2 id="vat-title">VAT ID</h2>
-            <p>{legal.vatId}</p>
-          </section>
-        )
-      }
-
-      <section aria-labelledby="content-title">
-        <h2 id="content-title">Responsible for Content</h2>
-        <p>{legal.responsibleForContent}</p>
-      </section>
-
-      <!-- <section aria-labelledby="todo-title" class="legal-note">
-        <h2 id="todo-title">Note</h2>
-        <p>
-          This imprint contains placeholders. Please replace the TODO values in
-          <code>src/data/legal.ts</code> with your complete required information
-          before publishing.
-        </p>
-      </section> -->
-    </article>
-  </main>
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <link rel="canonical" href="https://martinwltzko.com/en/imprint/" />
+    <title>Imprint | martinwltzko</title>
+  </head>
+  <body>
+    <p><a href={destination}>Continue to the imprint</a></p>
+  </body>
+</html>

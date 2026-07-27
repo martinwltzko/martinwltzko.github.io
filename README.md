@@ -59,6 +59,33 @@ Then open `http://localhost:4321`.
 
 The `portfolio-dev` service uses bind mounts and polling so file changes reload reliably on Docker Desktop/Windows.
 
+## GitHub Pages Deployment
+
+The working source lives in this repository (`portfolio`). The public GitHub Pages repository lives at `C:\Projects\GitHub\martinwltzko.github.io`.
+
+Run a dry run before publishing:
+
+```bash
+npm run deploy:check
+```
+
+Publish the site with one command:
+
+```bash
+npm run deploy
+```
+
+The deployment script commits and pushes any source changes in this repository, builds the project, mirrors the source into the GitHub Pages repository, creates a commit there, and pushes it to `main`. GitHub Actions in `martinwltzko.github.io` then runs `npm ci`, builds `dist`, and deploys that static output to GitHub Pages.
+
+The script stops before copying anything when the GitHub Pages repository contains uncommitted changes. Make edits in this repository rather than directly in the Pages repository.
+
+## Languages
+
+- English: `/en/`
+- German: `/de/`
+
+The root URL redirects to English. Each localized page includes canonical and alternate-language metadata.
+
 ## EasyPanel Deployment
 
 1. Create a new app from your Git repository.

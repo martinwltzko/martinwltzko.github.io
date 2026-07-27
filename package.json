@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy.ps1",
+    "deploy:check": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy.ps1 -DryRun",
     "preview": "astro preview",
     "astro": "astro"
   },
