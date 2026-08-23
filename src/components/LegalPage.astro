@@ -19,8 +19,7 @@ const copy = isGerman
       contact: 'Kontakt',
       phone: 'Telefon:',
       vat: 'Umsatzsteuer-ID',
-      responsible: 'Verantwortlich für den Inhalt',
-      country: 'Deutschland'
+      responsible: 'Verantwortlich für den Inhalt'
     }
   : {
       title: 'Imprint | martinwltzko',
@@ -31,8 +30,7 @@ const copy = isGerman
       contact: 'Contact',
       phone: 'Phone:',
       vat: 'VAT ID',
-      responsible: 'Responsible for Content',
-      country: 'Germany'
+      responsible: 'Responsible for Content'
     };
 ---
 
@@ -46,10 +44,7 @@ const copy = isGerman
       <section aria-labelledby="provider-title">
         <h2 id="provider-title">{copy.provider}</h2>
         <address>
-          <strong>{legal.name}</strong><br />
-          {legal.street}<br />
-          {legal.postalCode} {legal.city}<br />
-          {copy.country}
+          <strong>{legal.name}</strong>
         </address>
       </section>
 
