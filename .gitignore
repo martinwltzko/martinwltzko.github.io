@@ -33,3 +33,7 @@ Thumbs.db
 
 # local Docker overrides
 docker-compose.override.yml
+
+# local notes and tool settings, not part of the site
+/docs/
+/.claude/

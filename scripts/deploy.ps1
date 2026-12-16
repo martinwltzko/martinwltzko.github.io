@@ -79,9 +79,9 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host 'Synchronizing GitHub Pages source...'
 if ($DryRun) {
-  & robocopy $sourceRepository $pagesRepository /MIR /L /XD '.git' 'node_modules' 'dist' '.astro' '.agents'
+  & robocopy $sourceRepository $pagesRepository /MIR /L /XD '.git' 'node_modules' 'dist' '.astro' '.agents' '.claude' 'docs'
 } else {
-  & robocopy $sourceRepository $pagesRepository /MIR /XD '.git' 'node_modules' 'dist' '.astro' '.agents'
+  & robocopy $sourceRepository $pagesRepository /MIR /XD '.git' 'node_modules' 'dist' '.astro' '.agents' '.claude' 'docs'
 }
 $robocopyExitCode = $LASTEXITCODE
 

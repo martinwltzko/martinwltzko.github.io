@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import type { Project } from '../data/project';
-import { germanProjectCopy, siteCopy, type Locale } from '../data/localization';
+import { about, earlierGames, siteCopy, skills, type Locale } from '../data/localization';
+import { projects } from '../lib/projects';
+import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   locale: Locale;
@@ -9,107 +10,31 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = siteCopy[locale];
-
-const projectModules = import.meta.glob<Project>('../data/projects/*.ts', {
-  eager: true,
-  import: 'default'
-});
-
-const defaultImageCdnBase = 'https://res.cloudinary.com/deyhbmzlr/image/upload/portfolio';
-const configuredImageCdnBase = import.meta.env.PUBLIC_IMAGE_CDN_BASE;
-const imageCdnBase = (configuredImageCdnBase === undefined ? defaultImageCdnBase : configuredImageCdnBase)
-  .trim()
-  .replace(/\/$/, '');
-
-const normalizeAssetPath = (src?: string) => {
-  if (!src) {
-    return undefined;
-  }
-
-  const normalizedPath = src.replaceAll('\\', '/');
-
-  if (/^(https?:)?\/\//.test(normalizedPath) || normalizedPath.startsWith('data:')) {
-    return normalizedPath;
-  }
-
-  const publicPath = normalizedPath.replace(/^\/?public\//, '').replace(/^\/+/, '');
-
-  if (imageCdnBase && publicPath.startsWith('images/')) {
-    return `${imageCdnBase}/${publicPath}`;
-  }
-
-  return `/${publicPath}`;
-};
-
-const portraitSrc = '/images/me.jpg';
-
-const projects = Object.values(projectModules)
-  .sort((left, right) => left.order - right.order)
-  .map((project) => {
-    const translation = locale === 'de' ? germanProjectCopy[project.id as keyof typeof germanProjectCopy] : undefined;
-
-    return {
-      ...project,
-      description: translation?.description ?? project.description,
-      referral: project.referral && {
-        ...project.referral,
-        label: translation?.referralLabel ?? project.referral.label
-      },
-      thumbnail: {
-        ...project.thumbnail,
-        alt: translation?.thumbnailAlt ?? project.thumbnail.alt,
-        src: normalizeAssetPath(project.thumbnail.src)
-      },
-      screenshots: project.screenshots.map((screenshot, index) => ({
-        ...screenshot,
-        alt: translation?.screenshots[index]?.alt ?? screenshot.alt,
-        caption: translation?.screenshots[index]?.caption ?? screenshot.caption,
-        src: normalizeAssetPath(screenshot.src)
-      }))
-    };
-  });
+const games = projects.filter(({ category }) => category !== 'app');
+const apps = projects.filter(({ category }) => category === 'app');
 const socialLinks = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/martinwltzko',
-    icon: 'github'
-  },
-  {
-    label: 'itch.io',
-    href: 'https://itsmawal.itch.io',
-    icon: 'itch'
-  },
+  { label: 'GitHub', href: 'https://github.com/martinwltzko', icon: 'github' },
+  { label: 'itch.io', href: 'https://martinwltzko.itch.io', icon: 'itch' },
   {
     label: 'Google Play',
     href: 'https://play.google.com/store/apps/developer?id=Martin+Waletzko',
     icon: 'google-play'
   }
-  
 ];
 ---
 
-<Layout
-  title={copy.title}
-  description={copy.description}
-  locale={locale}
->
+<Layout title={copy.title} description={copy.description} locale={locale}>
   <main class="paper-page">
-
     <section class="intro-card" aria-label={copy.aboutLabel}>
-      <img
-        class="intro-card__portrait"
-        src={portraitSrc}
-        alt={copy.portraitAlt}
-      />
+      <img class="intro-card__portrait" src="/images/me.jpg" alt={copy.portraitAlt} />
 
       <div class="intro-card__content">
-        <h1>martinwltzko</h1>
-        <p>
-          {copy.introduction}
+        <h1>Martin Waletzko</h1>
+        <p class="intro-card__role">
+          {copy.role} <span class="intro-card__handle">/ martinwltzko</span>
         </p>
-        <a class="mail-link" href="mailto:hello@martinwltzko.com">
-          hello@martinwltzko.com
-        </a>
+        <p>{copy.introduction}</p>
+        <a class="mail-link" href="mailto:hello@martinwltzko.com">hello@martinwltzko.com</a>
 
         <nav class="social-links" aria-label={copy.socialLabel}>
           {
@@ -157,419 +82,69 @@ const socialLinks = [
 
       <div class="project-grid">
         {
-          projects.map((project) => (
-            <button
-              class="project-card"
-              type="button"
-              data-project-trigger
-              data-project-id={project.id}
-              aria-label={`${copy.openProject} ${project.title}`}
-            >
-              <span class="project-card__image">
-                {
-                  project.thumbnail.src ? (
-                    <img
-                      class="project-card__asset"
-                      src={project.thumbnail.src}
-                      alt={project.thumbnail.alt}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span class="image-glyph" aria-hidden="true"></span>
-                  )
-                }
-              </span>
-              <span class="project-card__meta">
-                <span class="project-card__title">{project.title}</span>
-                <span class="project-card__hint">{copy.viewProject}</span>
-              </span>
-            </button>
+          games.map((project, index) => (
+            // A lone card in the last row takes the full width as well.
+            <ProjectCard
+              project={project}
+              locale={locale}
+              wide={project.featured || (index === games.length - 1 && index % 2 === 1)}
+            />
           ))
         }
       </div>
     </section>
 
+    <section class="projects" aria-labelledby="earlier-title">
+      <h2 id="earlier-title">{copy.earlierTitle}</h2>
+
+      <div class="paper-panel">
+        <p>{copy.earlierNote}</p>
+        <ul class="earlier-list">
+          {
+            earlierGames.map((game) => (
+              <li>
+                <div>
+                  <a href={game.href} target="_blank" rel="noreferrer">{game.title}</a>
+                  <small>{game.meta}</small>
+                </div>
+                <span>{game.text[locale]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects" aria-labelledby="apps-title">
+      <h2 id="apps-title">{copy.appsTitle}</h2>
+
+      <div class="project-grid">
+        {apps.map((project) => <ProjectCard project={project} locale={locale} wide />)}
+      </div>
+    </section>
+
+    <section class="projects" aria-labelledby="about-title">
+      <h2 id="about-title">{copy.aboutTitle}</h2>
+
+      <div class="paper-panel">
+        {about[locale].map((paragraph) => <p>{paragraph}</p>)}
+
+        <dl class="skills" aria-label={copy.skillsTitle}>
+          {
+            skills[locale].map(([area, items]) => (
+              <div>
+                <dt>{area}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="contact-row">
+          <p>{copy.contactText}</p>
+          <a class="paper-button" href="mailto:hello@martinwltzko.com">{copy.contactTitle}</a>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <div class="project-modal" data-project-modal aria-hidden="true">
-    <button
-      class="project-modal__backdrop"
-      type="button"
-      data-project-close
-      aria-label={copy.closeProject}
-    ></button>
-
-    <article
-      class="project-window"
-      data-project-window
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="project-modal-title"
-      tabindex="-1"
-    >
-      <button
-        class="project-window__close"
-        type="button"
-        data-project-close
-        aria-label={copy.closeProject}
-      >
-        x
-      </button>
-
-      <div class="project-window__copy">
-        <div class="project-window__text">
-          <p class="project-window__eyebrow">{copy.projectLabel}</p>
-          <h2 id="project-modal-title" data-project-title></h2>
-          <p data-project-description></p>
-        </div>
-
-        <a
-          class="project-window__referral"
-          data-project-referral
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span data-project-referral-label></span>
-          <span aria-hidden="true">-&gt;</span>
-        </a>
-      </div>
-
-      <div class="project-window__gallery" data-project-gallery>
-        <div class="project-carousel" data-project-carousel>
-          <div class="project-carousel__viewport" data-project-carousel-viewport>
-            <div class="project-carousel__track" data-project-carousel-track></div>
-          </div>
-
-          <div class="project-carousel__footer">
-            <p class="project-carousel__caption" data-project-caption></p>
-
-            <div class="project-carousel__controls">
-              <button
-                class="project-carousel__button"
-                type="button"
-                data-project-prev
-                aria-label={copy.showPrevious}
-              >
-                <span aria-hidden="true">&lt;</span>
-              </button>
-
-              <div class="project-carousel__dots" data-project-dots aria-label={copy.showScreenshot}></div>
-
-              <button
-                class="project-carousel__button"
-                type="button"
-                data-project-next
-                aria-label={copy.showNext}
-              >
-                <span aria-hidden="true">&gt;</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <script define:vars={{ projects, copy }}>
-    const triggers = Array.from(document.querySelectorAll('[data-project-trigger]'));
-    const modal = document.querySelector('[data-project-modal]');
-    const windowElement = document.querySelector('[data-project-window]');
-    const titleElement = document.querySelector('[data-project-title]');
-    const descriptionElement = document.querySelector('[data-project-description]');
-    const referralElement = document.querySelector('[data-project-referral]');
-    const referralLabelElement = document.querySelector('[data-project-referral-label]');
-    const carouselElement = document.querySelector('[data-project-carousel]');
-    const carouselTrackElement = document.querySelector('[data-project-carousel-track]');
-    const carouselCaptionElement = document.querySelector('[data-project-caption]');
-    const carouselDotsElement = document.querySelector('[data-project-dots]');
-    const previousButton = document.querySelector('[data-project-prev]');
-    const nextButton = document.querySelector('[data-project-next]');
-    const closeButtons = Array.from(document.querySelectorAll('[data-project-close]'));
-    const projectMap = new Map(projects.map((project) => [project.id, project]));
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const carouselInterval = 5200;
-
-    let activeTrigger = null;
-    let activeAnimation = null;
-    let activeProject = null;
-    let activeSlideIndex = 0;
-    let carouselTimer = null;
-    let activeMediaRatioValue = 16 / 9;
-
-    const finishActiveAnimation = () => {
-      if (!activeAnimation) {
-        return;
-      }
-
-      activeAnimation.cancel();
-      activeAnimation = null;
-    };
-
-    const stopCarousel = () => {
-      if (!carouselTimer) {
-        return;
-      }
-
-      window.clearInterval(carouselTimer);
-      carouselTimer = null;
-    };
-
-    const startCarousel = () => {
-      stopCarousel();
-
-      if (motionQuery.matches || !activeProject || activeProject.screenshots.length < 2) {
-        return;
-      }
-
-      carouselTimer = window.setInterval(() => {
-        showSlide(activeSlideIndex + 1);
-      }, carouselInterval);
-    };
-
-    const applyMediaAspectRatio = (aspectRatio = '16 / 9') => {
-      const [rawWidth, rawHeight] = aspectRatio.split('/').map((part) => Number(part.trim()));
-      const width = Number.isFinite(rawWidth) && rawWidth > 0 ? rawWidth : 16;
-      const height = Number.isFinite(rawHeight) && rawHeight > 0 ? rawHeight : 9;
-
-      activeMediaRatioValue = width / height;
-      carouselElement.style.setProperty('--project-media-ratio', `${width} / ${height}`);
-      carouselElement.style.setProperty('--project-media-ratio-value', `${activeMediaRatioValue}`);
-      carouselElement.style.setProperty('--project-frame-ratio', `${width} / ${height}`);
-      carouselElement.style.setProperty('--project-frame-ratio-value', `${activeMediaRatioValue}`);
-    };
-
-    const updateMediaFrameRatio = () => {
-      const viewport = carouselElement.querySelector('[data-project-carousel-viewport]');
-
-      if (!viewport) {
-        return;
-      }
-
-      const viewportRect = viewport.getBoundingClientRect();
-      const styles = window.getComputedStyle(carouselElement);
-      const framePadding = Number.parseFloat(styles.getPropertyValue('--project-frame-pad')) || 0;
-
-      if (viewportRect.height <= framePadding * 2) {
-        return;
-      }
-
-      const innerHeight = viewportRect.height - framePadding * 2;
-      const frameRatioValue = (activeMediaRatioValue * innerHeight + framePadding * 2) / viewportRect.height;
-
-      carouselElement.style.setProperty('--project-frame-ratio', `${frameRatioValue} / 1`);
-      carouselElement.style.setProperty('--project-frame-ratio-value', `${frameRatioValue}`);
-    };
-
-    const scheduleMediaFrameRatioUpdate = () => {
-      window.requestAnimationFrame(() => {
-        updateMediaFrameRatio();
-        window.requestAnimationFrame(updateMediaFrameRatio);
-      });
-    };
-
-    const showSlide = (slideIndex, shouldRestart = false) => {
-      if (!activeProject) {
-        return;
-      }
-
-      const slideCount = activeProject.screenshots.length;
-
-      if (!slideCount) {
-        return;
-      }
-
-      activeSlideIndex = (slideIndex + slideCount) % slideCount;
-
-      carouselTrackElement.style.transform = `translateX(${-activeSlideIndex * 100}%)`;
-
-      const activeScreenshot = activeProject.screenshots[activeSlideIndex];
-      carouselCaptionElement.textContent = activeScreenshot.caption || activeScreenshot.alt;
-
-      Array.from(carouselDotsElement.children).forEach((dot, index) => {
-        const isActive = index === activeSlideIndex;
-        dot.classList.toggle('is-active', isActive);
-        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-      });
-
-      if (shouldRestart) {
-        startCarousel();
-      }
-    };
-
-    const populateProject = (project) => {
-      activeProject = project;
-      activeSlideIndex = 0;
-      titleElement.textContent = project.title;
-      descriptionElement.textContent = project.description;
-
-      if (project.referral?.href) {
-        referralElement.href = project.referral.href;
-        referralLabelElement.textContent = project.referral.label || copy.openGamePage;
-        referralElement.removeAttribute('hidden');
-      } else {
-        referralElement.removeAttribute('href');
-        referralLabelElement.textContent = '';
-        referralElement.setAttribute('hidden', '');
-      }
-
-      applyMediaAspectRatio(project.mediaAspectRatio);
-      carouselElement.classList.add('is-horizontal');
-      carouselTrackElement.replaceChildren();
-      carouselDotsElement.replaceChildren();
-
-      project.screenshots.forEach((screenshot, index) => {
-        const frame = document.createElement('figure');
-        frame.className = `project-carousel__slide project-carousel__slide--${index}`;
-        frame.setAttribute('aria-label', screenshot.alt);
-
-        if (screenshot.src) {
-          const image = document.createElement('img');
-          image.className = 'project-carousel__asset';
-          image.src = screenshot.src;
-          image.alt = screenshot.alt;
-          image.loading = 'eager';
-          image.decoding = 'async';
-          image.fetchPriority = index === 0 ? 'high' : 'auto';
-
-          frame.append(image);
-        } else {
-          const glyph = document.createElement('span');
-          glyph.className = 'image-glyph';
-          glyph.setAttribute('aria-hidden', 'true');
-
-          frame.append(glyph);
-        }
-
-        carouselTrackElement.append(frame);
-
-        const dot = document.createElement('button');
-        dot.className = 'project-carousel__dot';
-        dot.type = 'button';
-        dot.setAttribute('aria-label', `${copy.showScreenshot} ${index + 1}`);
-        dot.addEventListener('click', () => showSlide(index, true));
-        carouselDotsElement.append(dot);
-      });
-
-      const hasMultipleSlides = project.screenshots.length > 1;
-      previousButton.disabled = !hasMultipleSlides;
-      nextButton.disabled = !hasMultipleSlides;
-      showSlide(0);
-      scheduleMediaFrameRatioUpdate();
-      startCarousel();
-    };
-
-    const animateWindow = (direction) => {
-      if (motionQuery.matches) {
-        return null;
-      }
-
-      const frames =
-        direction === 'open'
-          ? [
-              { opacity: 0, transform: 'scale(0.12)' },
-              { opacity: 1, transform: 'scale(1.04)', offset: 0.82 },
-              { opacity: 1, transform: 'scale(1)' }
-            ]
-          : [
-              { opacity: 1, transform: 'scale(1)' },
-              { opacity: 0, transform: 'scale(0.92)' }
-            ];
-
-      return windowElement.animate(frames, {
-        duration: direction === 'open' ? 420 : 180,
-        easing: direction === 'open' ? 'cubic-bezier(0.34, 1.56, 0.64, 1)' : 'cubic-bezier(0.55, 0, 1, 0.45)',
-        fill: 'both'
-      });
-    };
-
-    const openProject = (trigger) => {
-      const project = projectMap.get(trigger.dataset.projectId);
-
-      if (!project) {
-        return;
-      }
-
-      finishActiveAnimation();
-      stopCarousel();
-      activeTrigger = trigger;
-      populateProject(project);
-
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      windowElement.focus({ preventScroll: true });
-      scheduleMediaFrameRatioUpdate();
-
-      activeAnimation = animateWindow('open');
-
-      if (activeAnimation) {
-        activeAnimation.addEventListener(
-          'finish',
-          () => {
-            activeAnimation = null;
-            windowElement.style.opacity = '';
-            windowElement.style.transform = '';
-          },
-          { once: true }
-        );
-      }
-    };
-
-    const closeProject = () => {
-      if (!modal.classList.contains('is-open')) {
-        return;
-      }
-
-      finishActiveAnimation();
-      stopCarousel();
-
-      if (!activeTrigger || motionQuery.matches) {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        activeTrigger?.focus({ preventScroll: true });
-        activeTrigger = null;
-        activeProject = null;
-        return;
-      }
-
-      activeAnimation = animateWindow('close');
-
-      activeAnimation.addEventListener(
-        'finish',
-        () => {
-          modal.classList.remove('is-open');
-          modal.setAttribute('aria-hidden', 'true');
-          activeTrigger?.focus({ preventScroll: true });
-          activeTrigger = null;
-          activeProject = null;
-          activeAnimation = null;
-          windowElement.style.opacity = '';
-          windowElement.style.transform = '';
-        },
-        { once: true }
-      );
-    };
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener('click', () => openProject(trigger));
-    });
-
-    closeButtons.forEach((button) => {
-      button.addEventListener('click', closeProject);
-    });
-
-    previousButton.addEventListener('click', () => showSlide(activeSlideIndex - 1, true));
-    nextButton.addEventListener('click', () => showSlide(activeSlideIndex + 1, true));
-    carouselElement.addEventListener('pointerenter', stopCarousel);
-    carouselElement.addEventListener('pointerleave', startCarousel);
-    carouselElement.addEventListener('focusin', stopCarousel);
-    carouselElement.addEventListener('focusout', startCarousel);
-
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeProject();
-      }
-    });
-
-    window.addEventListener('resize', scheduleMediaFrameRatioUpdate);
-  </script>
 </Layout>

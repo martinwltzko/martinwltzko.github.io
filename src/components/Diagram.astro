@@ -1,0 +1,129 @@
+---
+import type { ProjectDiagram } from '../data/project';
+import type { Locale } from '../data/localization';
+
+interface Props {
+  name: ProjectDiagram;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+const de = locale === 'de';
+
+const steps = de
+  ? [
+      ['Design', 'von mir'],
+      ['Plan', 'Schritte und Abnahmekriterien'],
+      ['Umsetzung', 'durch Agenten'],
+      ['Prüfung', 'Tests, Lint, Web-Build'],
+      ['Abnahme', 'im laufenden Spiel']
+    ]
+  : [
+      ['Design', 'by me'],
+      ['Plan', 'steps and acceptance criteria'],
+      ['Build', 'by agents'],
+      ['Checks', 'tests, lint, web build'],
+      ['Sign-off', 'in the running game']
+    ];
+
+// The first blocks of day 0, as authored in the game.
+const blocks: [string, 'player' | 'time', string][] = [
+  ['PickupCommunicator', 'player', ''],
+  ['ColdWelcome', 'time', '4 s'],
+  ['Introduction', 'player', ''],
+  ['NotACamera', 'time', '12 s'],
+  ['DullJob', 'time', '8 s'],
+  ['LimitedHere', 'time', '16 s'],
+  ['DatabaseLookup', 'player', ''],
+  ['DatabaseInteraction', 'time', '7 s']
+];
+---
+
+{
+  name === 'agent-workflow' && (
+    <figure class="case-media case-diagram">
+      <ol class="flow">
+        {steps.map(([title, note]) => (
+          <li>
+            <strong>{title}</strong>
+            <span>{note}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        {de
+          ? 'Fällt ein Schritt bei Prüfung oder Abnahme durch, geht er zurück in die Umsetzung oder in den Plan.'
+          : 'If a step fails its checks or the sign-off, it goes back to the build stage or the plan.'}
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'story-chain' && (
+    <figure class="case-media case-diagram">
+      <ol class="flow flow--wrap">
+        {blocks.map(([id, kind, time]) => (
+          <li class={kind === 'player' ? 'is-player' : undefined}>
+            <strong>{id}</strong>
+            <span>{kind === 'player' ? (de ? 'wartet auf den Spieler' : 'waits for the player') : time}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        {de
+          ? 'Die ersten 8 von 15 Blöcken des ersten Tages, so wie sie im Spiel stecken.'
+          : 'The first 8 of 15 blocks of the first day, exactly as they are in the game.'}
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'safe-field' && (
+    <figure class="case-media case-diagram">
+      <svg
+        viewBox="95 72 610 232"
+        role="img"
+        aria-label={
+          de
+            ? 'Schema: Eine geplante Bombe zündet eine zweite. Beide Explosionen überdecken die Spielfigur, aber eine sichere Stelle liegt noch in Reichweite.'
+            : 'Diagram: a planned bomb sets off a second one. Both blasts cover the player, but one safe spot is still within reach.'
+        }
+      >
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1.4" opacity="0.4" />
+          </pattern>
+        </defs>
+        <line x1="100" y1="222" x2="700" y2="222" stroke="currentColor" stroke-width="2" />
+        <circle cx="200" cy="205" r="92" fill="url(#hatch)" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="318" cy="205" r="92" fill="url(#hatch)" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="200" cy="208" r="13" fill="currentColor" />
+        <circle cx="318" cy="208" r="13" fill="currentColor" />
+        <path d="M220 196 Q259 168 298 194" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M298 194 l-11 -1 M298 194 l-5 -10" stroke="currentColor" stroke-width="2" fill="none" />
+        <rect x="372" y="196" width="16" height="26" fill="var(--panel-solid)" stroke="currentColor" stroke-width="2" />
+        <path d="M392 178 Q440 148 486 190" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5" />
+        <path d="M486 190 l-12 -3 M486 190 l-2 -12" stroke="var(--accent)" stroke-width="2.5" fill="none" />
+        <rect x="474" y="196" width="28" height="26" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+        <line x1="560" y1="150" x2="560" y2="240" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 5" />
+        <g font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" fill="currentColor">
+          <text x="200" y="92" text-anchor="middle">{de ? 'geplante Bombe' : 'planned bomb'}</text>
+          <text x="345" y="92" text-anchor="middle">{de ? 'Kettenreaktion' : 'chain reaction'}</text>
+          <text x="380" y="252" text-anchor="middle">{de ? 'Spieler' : 'player'}</text>
+          <text x="488" y="252" text-anchor="middle" fill="var(--accent)">{de ? 'sicher' : 'safe'}</text>
+          <g class="diagram-reach" fill="var(--accent)">
+            <text x="572" y="182">{de ? 'Reichweite bis' : 'reach before'}</text>
+            <text x="572" y="202">{de ? 'zur Explosion' : 'the blast'}</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        {de
+          ? 'Die Bombe darf fallen, solange mindestens eine sichere Stelle rechtzeitig erreichbar ist.'
+          : 'The bomb may drop as long as at least one safe spot can be reached in time.'}
+      </figcaption>
+    </figure>
+  )
+}

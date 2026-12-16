@@ -16,7 +16,6 @@ const CLEAR_BUTTON_LABEL = 'clear-button-collider';
 const LINE_LABEL = 'drawn-line-collider';
 const BOUNDS_LABEL = 'document-boundary';
 const DEBUG_QUERY_PARAM = 'physicsDebug';
-const PROJECT_MODAL_SELECTOR = '[data-project-modal]';
 const FOOTER_SELECTOR = '.site-footer';
 const LINE_THICKNESS = 9;
 const MIN_LINE_DISTANCE = 7;
@@ -28,6 +27,9 @@ const CLEAR_BUTTON_CONTACT_BUFFER = 16;
 const LAYOUT_COLLIDER_SELECTOR = [
   '.intro-card',
   '.project-card',
+  '.paper-panel',
+  '.case-card',
+  '.case-next',
   '.legal-card',
   '.site-footer'
 ].join(',');
@@ -40,9 +42,11 @@ const BLOCKING_POINTER_SELECTOR = [
   '[role="dialog"]',
   '.intro-card',
   '.project-card',
+  '.paper-panel',
+  '.case-card',
+  '.case-next',
   '.legal-card',
-  '.site-footer',
-  '.project-modal.is-open'
+  '.site-footer'
 ].join(',');
 
 type Point = {
@@ -137,7 +141,10 @@ const drawSketchLine = (context: CanvasRenderingContext2D, points: Point[], offs
 };
 
 const initPhysicsPlayground = () => {
-  if (document.querySelector(`.${CANVAS_CLASS}`)) {
+  // Drawing needs a mouse. On touch screens the same gesture scrolls the page.
+  const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!hasMouse || document.querySelector(`.${CANVAS_CLASS}`)) {
     return;
   }
 
@@ -154,6 +161,7 @@ const initPhysicsPlayground = () => {
   document.body.append(canvas);
 
   const context = canvas.getContext('2d');
+  const sketchInk = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#111';
 
   if (!context) {
     canvas.remove();
@@ -190,14 +198,12 @@ const initPhysicsPlayground = () => {
   clearButton.textContent = 'clear';
   document.body.append(clearButton);
 
-  const projectModal = document.querySelector<HTMLElement>(PROJECT_MODAL_SELECTOR);
   const footer = document.querySelector<HTMLElement>(FOOTER_SELECTOR);
-  const isDetailViewOpen = () => projectModal?.classList.contains('is-open') ?? false;
   const hasClearableCanvasContent = () => lineBodies.length > 0 || paperObjects.length > 0;
   const updateClearButtonVisibility = () => {
     const wasHidden = clearButton.hidden;
 
-    clearButton.hidden = !hasClearableCanvasContent() || isDetailViewOpen();
+    clearButton.hidden = !hasClearableCanvasContent();
 
     if (clearButton.hidden !== wasHidden) {
       lastColliderSync = 0;
@@ -209,13 +215,6 @@ const initPhysicsPlayground = () => {
 
     clearButton.style.setProperty('--physics-clear-footer-offset', `${footerOverlap}px`);
   };
-  const projectModalObserver = projectModal ? new MutationObserver(updateClearButtonVisibility) : null;
-
-  projectModalObserver?.observe(projectModal, {
-    attributes: true,
-    attributeFilter: ['class', 'aria-hidden']
-  });
-
   const resizeCanvas = () => {
     sceneSize = getDocumentSize();
     pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -415,6 +414,14 @@ const initPhysicsPlayground = () => {
     updateClearButtonVisibility();
   };
 
+  /** The page was exchanged underneath the canvas. */
+  const handlePageSwap = () => {
+    clearCanvas();
+    // The old height must not stretch the new page. Measuring can wait for the transition.
+    canvas.style.height = '0';
+    window.setTimeout(handleResize, 350);
+  };
+
   const startStroke = (point: Point) => {
     activeStroke = [point];
     strokes.push(activeStroke);
@@ -563,7 +570,7 @@ const initPhysicsPlayground = () => {
     context.save();
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    context.strokeStyle = '#111';
+    context.strokeStyle = sketchInk;
     context.lineWidth = LINE_THICKNESS;
     context.globalAlpha = 0.9;
 
@@ -598,6 +605,11 @@ const initPhysicsPlayground = () => {
   };
 
   const handlePointerDown = (event: PointerEvent) => {
+    // Laptops with a touch screen report a mouse as well.
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
     const clientPoint = getClientPoint(event);
 
     if (!isBackgroundPoint(clientPoint)) {
@@ -662,7 +674,6 @@ const initPhysicsPlayground = () => {
     Engine.clear(engine);
     canvas.remove();
     clearButton.remove();
-    projectModalObserver?.disconnect();
 
     document.removeEventListener('pointerdown', handlePointerDown);
     document.removeEventListener('pointermove', handlePointerMove);
@@ -670,6 +681,7 @@ const initPhysicsPlayground = () => {
     document.removeEventListener('pointercancel', handlePointerEnd);
     document.removeEventListener('contextmenu', handleContextMenu);
     clearButton.removeEventListener('click', clearCanvas);
+    document.removeEventListener('astro:after-swap', handlePageSwap);
     window.removeEventListener('resize', handleResize);
     window.removeEventListener('scroll', handleScroll);
     document.documentElement.classList.remove('is-physics-drawing');
@@ -690,6 +702,7 @@ const initPhysicsPlayground = () => {
   document.addEventListener('pointercancel', handlePointerEnd);
   document.addEventListener('contextmenu', handleContextMenu);
   clearButton.addEventListener('click', clearCanvas);
+  document.addEventListener('astro:after-swap', handlePageSwap);
   window.addEventListener('resize', handleResize);
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('pagehide', cleanup, { once: true });

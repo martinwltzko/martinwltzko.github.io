@@ -2,130 +2,117 @@ export type Locale = 'en' | 'de';
 
 export const siteCopy = {
   en: {
-    title: 'martinwltzko',
-    description: 'Portfolio of martinwltzko, featuring games, tools, and interactive projects.',
-    aboutLabel: 'About martinwltzko',
-    portraitAlt: 'Portrait of martinwltzko',
+    title: 'Martin Waletzko | Game Systems Engineer',
+    description:
+      'Portfolio of Martin Waletzko (martinwltzko): game systems, simulation, procedural worlds and tools. Solo games on itch.io and Google Play, and a custom Rust engine.',
+    aboutLabel: 'About Martin Waletzko',
+    portraitAlt: 'Martin sitting on a cliff edge against the sky',
+    role: 'Game Systems Engineer',
     introduction:
-      'I build games, Unity tools, and small experiences with a focus on readable systems, tactile moments, and playful details. Want to say hi or chat about game development? Feel free to reach out!',
+      'I build the systems underneath games: simulation, procedural worlds, economies and the tools around them. I have a physics background, solo games on itch.io and Google Play, and an engine of my own.',
     socialLabel: 'Social links',
     physicsInstructions: 'hold left click to draw.\nright click to spawn cubes.',
-    projectsTitle: 'recent projects',
-    openProject: 'Open details for',
-    viewProject: 'View project',
-    projectLabel: 'Project',
-    closeProject: 'Close project details',
-    openGamePage: 'Open game page',
-    showPrevious: 'Show previous screenshot',
-    showNext: 'Show next screenshot',
-    showScreenshot: 'Show screenshot',
-    legalLabel: 'Imprint',
-    legalNavLabel: 'Legal',
-    languageLabel: 'Language',
-    languageSwitchLabel: 'Deutsch',
-    languageSwitchHref: '/de/'
+    projectsTitle: 'Games and engine',
+    appsTitle: 'Web apps',
+    viewProject: 'Read more',
+    earlierTitle: 'Earlier jam games',
+    earlierNote: 'Made in a team of two. I wrote the code and shared the modelling.',
+    aboutTitle: 'About',
+    skillsTitle: 'What I work with',
+    contactTitle: "Let's talk",
+    contactText: 'I am looking for a role in game development or software engineering, and I am open to working anywhere in Europe.',
+    back: 'All projects',
+    roleLabel: 'Role',
+    periodLabel: 'When',
+    stackLabel: 'Built with',
+    resultLabel: 'Result',
+    creditsTitle: 'Credits',
+    linksLabel: 'Project links',
+    nextProject: 'Next project'
   },
   de: {
-    title: 'martinwltzko',
-    description: 'Portfolio von martinwltzko mit Spielen, Tools und interaktiven Projekten.',
-    aboutLabel: 'Über martinwltzko',
-    portraitAlt: 'Porträt von martinwltzko',
+    title: 'Martin Waletzko | Game Systems Engineer',
+    description:
+      'Portfolio von Martin Waletzko (martinwltzko): Spielsysteme, Simulation, prozedurale Welten und Tools. Eigene Spiele auf itch.io und Google Play und eine eigene Engine in Rust.',
+    aboutLabel: 'Über Martin Waletzko',
+    portraitAlt: 'Martin sitzt an einer Felskante vor dem Himmel',
+    role: 'Game Systems Engineer',
     introduction:
-      'Ich entwickle Spiele, Unity-Tools und kleine interaktive Erlebnisse – mit einem Fokus auf verständliche Systeme, greifbare Momente und spielerische Details. Wenn du Hallo sagen oder über Spieleentwicklung sprechen möchtest, schreib mir gerne!',
+      'Ich baue die Systeme unter der Oberfläche von Spielen: Simulation, prozedurale Welten, Spielökonomien und die Werkzeuge dazu. Ich komme aus der Physik, habe eigene Spiele auf itch.io und Google Play veröffentlicht und eine eigene Engine entwickelt.',
     socialLabel: 'Social-Links',
-    physicsInstructions: 'linke maustaste gedrückt halten zum zeichnen.\nrechte maustaste für würfel.',
-    projectsTitle: 'Aktuelle Projekte',
-    openProject: 'Details öffnen für',
-    viewProject: 'Projekt ansehen',
-    projectLabel: 'Projekt',
-    closeProject: 'Projektdetails schließen',
-    openGamePage: 'Spielseite öffnen',
-    showPrevious: 'Vorherigen Screenshot anzeigen',
-    showNext: 'Nächsten Screenshot anzeigen',
-    showScreenshot: 'Screenshot anzeigen',
-    legalLabel: 'Impressum',
-    legalNavLabel: 'Rechtliches',
-    languageLabel: 'Sprache',
-    languageSwitchLabel: 'English',
-    languageSwitchHref: '/en/'
+    physicsInstructions: 'linke maustaste halten zum zeichnen.\nrechte maustaste für würfel.',
+    projectsTitle: 'Spiele und Engine',
+    appsTitle: 'Web-Apps',
+    viewProject: 'Mehr lesen',
+    earlierTitle: 'Frühere Jam-Spiele',
+    earlierNote: 'Entstanden im Zweierteam. Der Code ist von mir, die Modelle haben wir uns geteilt.',
+    aboutTitle: 'Über mich',
+    skillsTitle: 'Womit ich arbeite',
+    contactTitle: 'Schreib mir',
+    contactText: 'Ich suche eine Stelle in der Spiele- oder Softwareentwicklung, gerne auch im europäischen Ausland.',
+    back: 'Alle Projekte',
+    roleLabel: 'Rolle',
+    periodLabel: 'Zeitraum',
+    stackLabel: 'Technik',
+    resultLabel: 'Ergebnis',
+    creditsTitle: 'Credits',
+    linksLabel: 'Links zum Projekt',
+    nextProject: 'Nächstes Projekt'
   }
 } as const;
 
-export const germanProjectCopy = {
-  'proof-of-pain': {
-    thumbnailAlt: 'Szenenbild aus Proof of Pain',
-    description: 'Ein kurzes, chaotisches Incremental-Game, in dem Schaden zu Gewinn wird.',
-    referralLabel: 'Auf itch.io spielen',
-    screenshots: [
-      {
-        alt: 'Szenenansicht aus Proof of Pain',
-        caption: 'Du weichst Schaden nicht aus – du suchst ihn. Lass dich treffen, um dein Wachstum anzutreiben. Je mehr du leidest, desto stärker wirst du. Optimiere das Chaos und durchbrich den Kreislauf.'
-      },
-      {
-        alt: 'Fortschrittssystem aus Proof of Pain',
-        caption: 'Jeder Durchlauf ist kurz. Die Zahlen steigen schnell. Systeme stapeln sich. Was mit kleinen Gewinnen beginnt, eskaliert rasch zu absurd hohem Wachstum.'
-      },
-      {
-        alt: 'Base-building aus Proof of Pain',
-        caption: 'Platziere Geschütztürme, forme die Arena und lass das Chaos für dich arbeiten. Das richtige Setup lässt dich skalieren; das falsche hält dich gefangen.'
-      }
-    ]
-  },
-  sporeshade: {
-    thumbnailAlt: 'Vorschaubild des Sporeshade-Prototyps',
-    description: 'Ein Survivor-like über das Wachstum eines Myzelnetzwerks.',
-    referralLabel: 'Auf itch.io spielen',
-    screenshots: [
-      {
-        alt: 'Sporeshade-Titelbildschirm',
-        caption: 'Eine Survivor-like, in dem du durch das Absorbieren von Pflanzenmaterial ein Myzelnetzwerk ausbreitest.'
-      },
-      {
-        alt: 'Sporeshade-Game-Loop',
-        caption: 'Nutze Upgrade-Stationen, um deine Fähigkeiten zu verbessern und dich schneller auszubreiten.'
-      },
-      {
-        alt: 'Sporeshade-Polishing',
-        caption: 'Wähle ein Level und versuche, die schnellste Zeit zu erreichen.'
-      }
-    ]
-  },
-  'if-trees-could-talk': {
-    thumbnailAlt: 'Gameplay-Vorschaubild aus If Trees Could Talk',
-    description: 'Dieses ruhige, nachdenkliche Erlebnis entstand über Zeit. Zwischen Dezember 2024 und Januar 2025 hinterließen Spieler:innen 542 Nachrichten. Heute bewahrt es diesen gemeinsamen Moment als Zeitkapsel.',
-    referralLabel: 'Auf itch.io öffnen',
-    screenshots: [
-      {
-        alt: 'Gameplay-Aufnahme aus If Trees Could Talk',
-        caption: 'Eine ruhige Umgebung rahmt die anonymen Nachrichten ein, die Spieler:innen hinterlassen haben.'
-      },
-      {
-        alt: 'Level-Layout aus If Trees Could Talk',
-        caption: 'Kleine Interaktionen laden dazu ein, innezuhalten, zu lesen und nachzudenken.'
-      },
-      {
-        alt: 'Interaktionsdurchgang aus If Trees Could Talk',
-        caption: 'Das Erlebnis entfaltet sich langsam. Es ist eine Zeitkapsel, keine Herausforderung.'
-      }
-    ]
-  },
-  'bit-bomber': {
-    thumbnailAlt: 'Vorschaubild von Bit Bomber',
-    description: 'Ein Arcade-Spiel auf Google Play in einem angespannten 1-Bit-Universum. Während Sprengsätze vom Himmel regnen, weichst du ihnen aus und legst das Gelände unter deinen Füßen frei. Jeder vermiedene Sprengsatz enthüllt Fossilien und verborgene Truhen voller Artefakte.',
-    referralLabel: 'Store-Seite öffnen',
-    screenshots: [
-      {
-        alt: 'Screenshot aus Bit Bomber',
-        caption: 'Suche in prozedural generierten Höhlen Schutz und weiche dem unaufhörlichen Bombenregen aus.'
-      },
-      {
-        alt: 'Geländeenthüllung in Bit Bomber',
-        caption: 'Kaufe neue Figuren und Fähigkeiten, um deine Überlebenschancen zu verbessern.'
-      },
-      {
-        alt: 'Sammlungsbildschirm aus Bit Bomber',
-        caption: 'Vergleiche deine Punktzahl mit anderen auf der globalen Bestenliste.'
-      }
-    ]
-  }
+export const about = {
+  en: [
+    'I study physics at RWTH Aachen University and expect to finish my B.Sc. in spring 2027. For my bachelor thesis, graded 1.0, I developed attacks that fool the neural networks used to identify particle jets in the CMS experiment at CERN.',
+    'I have been making games on the side since 2018. I like the part where a design idea has to become a system that holds up: rules that combine, numbers that balance, and code that stays fast enough.'
+  ],
+  de: [
+    'Ich studiere Physik an der RWTH Aachen und schließe den Bachelor voraussichtlich im Frühjahr 2027 ab. In meiner Bachelorarbeit (Note 1,0) habe ich Angriffe entwickelt, die neuronale Netze täuschen. Diese Netze erkennen im CMS-Experiment am CERN Teilchenjets.',
+    'Spiele entwickle ich nebenher seit 2018. Am meisten reizt mich der Punkt, an dem aus einer Spielidee ein System werden muss, das trägt: Regeln, die sich kombinieren, Zahlen, die aufgehen, und Code, der schnell genug bleibt.'
+  ]
 } as const;
+
+export const skills = {
+  en: [
+    ['Games', 'Unity, C#, Burst and Jobs, shaders, FMOD'],
+    ['Engine', 'Rust, wgpu, WebGPU, MonoGame'],
+    ['Backend', 'Django REST, PostgreSQL, Docker, Nginx, Linux'],
+    ['Other', 'Python, Flutter, Java, C++, deep learning, AI-directed development']
+  ],
+  de: [
+    ['Spiele', 'Unity, C#, Burst und Jobs, Shader, FMOD'],
+    ['Engine', 'Rust, wgpu, WebGPU, MonoGame'],
+    ['Backend', 'Django REST, PostgreSQL, Docker, Nginx, Linux'],
+    ['Weiteres', 'Python, Flutter, Java, C++, Deep Learning, Entwicklung mit KI-Agenten']
+  ]
+} as const;
+
+export const earlierGames = [
+  {
+    title: 'Incontinuity',
+    href: 'https://sqidd.itch.io/incontinuity',
+    meta: 'GMTK Game Jam 2021',
+    text: {
+      en: 'Spot the difference, but between two connected 3D worlds. Made in 48 hours.',
+      de: 'Ein Fehlersuchbild zwischen zwei verbundenen 3D-Welten, entstanden in 48 Stunden.'
+    }
+  },
+  {
+    title: 'Finding: Dwight',
+    href: 'https://sqidd.itch.io/finding-dwight',
+    meta: 'Scream Jam 2020',
+    text: {
+      en: 'Horror in an abandoned mine. Every step in the dark costs you sanity, so you move from lamp to lamp.',
+      de: 'Horror in einer verlassenen Mine. Jeder Schritt im Dunkeln kostet Verstand, also hangelst du dich von Lampe zu Lampe.'
+    }
+  },
+  {
+    title: 'Crowded Street',
+    href: 'https://martinwltzko.itch.io/crowded-street',
+    meta: 'Brackeys Jam 2020.2',
+    text: {
+      en: 'Your car will not stop. Click pedestrians to rewind them out of its way.',
+      de: 'Dein Auto hält nicht an. Per Klick spulst du Passanten zurück und damit aus dem Weg.'
+    }
+  }
+] as const;

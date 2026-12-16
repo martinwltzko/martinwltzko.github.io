@@ -1,0 +1,95 @@
+/*
+ * Project palettes: pastels taken from the screenshots. Text keeps the same dark
+ * ink on every project, so each palette only picks a light paper that carries it,
+ * plus an accent and a mid-tone for borders and the hard shadow.
+ * `data-project` sits on the whole document (project page) or on a single card.
+ */
+
+[data-project] {
+  --paper: var(--tint);
+  --muted: #4d5360;
+  --panel: var(--sheet);
+  --panel-solid: var(--sheet);
+}
+
+.project-card[data-project],
+.case-next[data-project] {
+  --panel-solid: var(--tint);
+}
+
+/* Evening sky, magenta canopy */
+[data-project='pixel-engine'] {
+  --tint: #e8deee;
+  --sheet: #fcfafd;
+  --line: #c9b5d5;
+  --edge: #c9b5d5;
+  --accent: #8f2c5c;
+  --hard-shadow: #b79bc8;
+  --media-bg: #e0d4e7;
+}
+
+/* Mycelium teal */
+[data-project='sporeshade'] {
+  --tint: #d5ebe6;
+  --sheet: #f9fdfc;
+  --line: #a3cdc5;
+  --edge: #a3cdc5;
+  --accent: #0b665d;
+  --hard-shadow: #82bfb4;
+  --media-bg: #c9e2dc;
+}
+
+/* Late autumn light */
+[data-project='if-trees-could-talk'] {
+  --tint: #f1e8c9;
+  --sheet: #fefcf5;
+  --line: #d5c692;
+  --edge: #d5c692;
+  --accent: #6f5206;
+  --hard-shadow: #cbb469;
+  --media-bg: #e8deba;
+}
+
+/* Invitation rose */
+[data-project='lifestream'] {
+  --tint: #f4dde9;
+  --sheet: #fefafc;
+  --line: #ddb2ca;
+  --edge: #ddb2ca;
+  --accent: #92245e;
+  --hard-shadow: #d197b6;
+  --media-bg: #ecd0df;
+}
+
+/* One bit */
+[data-project='bit-bomber'] {
+  --tint: #e5e6ea;
+  --sheet: #fbfbfc;
+  --line: #b9bdc6;
+  --edge: #b9bdc6;
+  --accent: #3a3f4a;
+  --hard-shadow: #9ba0ab;
+  --media-bg: #d9dbe0;
+}
+
+/* Alarm light */
+[data-project='containment'] {
+  --tint: #f6dbd6;
+  --sheet: #fefaf9;
+  --line: #e0ada6;
+  --edge: #e0ada6;
+  --accent: #9c2a20;
+  --hard-shadow: #da8f86;
+  --media-bg: #eecfca;
+}
+
+/* Slate and magenta */
+[data-project='proof-of-pain'] {
+  --tint: #d8e5ed;
+  --sheet: #f9fcfd;
+  --line: #a9c2d1;
+  --edge: #a9c2d1;
+  --accent: #8c2a7c;
+  --hard-shadow: #8fb1c5;
+  --media-bg: #cbdbe5;
+}

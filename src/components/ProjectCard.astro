@@ -1,0 +1,40 @@
+---
+import { siteCopy, type Locale } from '../data/localization';
+import type { Project } from '../data/project';
+import { mediaUrl } from '../lib/media';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** Takes the full width of the grid. */
+  wide?: boolean;
+}
+
+const { project, locale, wide = false } = Astro.props;
+const copy = siteCopy[locale];
+---
+
+<a
+  class:list={['project-card', wide && 'project-card--featured']}
+  href={`/${locale}/projects/${project.id}/`}
+  id={project.id}
+  data-project={project.id}
+  data-hero={mediaUrl(project.hero.poster ?? project.hero.src)}
+>
+  <span class="project-card__image">
+    <img
+      class="project-card__asset"
+      src={mediaUrl(project.thumbnail.src)}
+      alt={project.thumbnail.alt[locale]}
+      loading={project.featured ? 'eager' : 'lazy'}
+    />
+  </span>
+  <span class="project-card__body">
+    <span class="project-card__title">{project.title}</span>
+    <p>{project.pitch[locale]}</p>
+    <p>{project.highlight[locale]}</p>
+    <p class="project-card__stack">{project.stack.slice(0, 4).join(', ')}</p>
+    {project.result && <p class="project-card__result">{project.result[locale]}</p>}
+    <span class="project-card__hint">{copy.viewProject} →</span>
+  </span>
+</a>

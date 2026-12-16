@@ -1,0 +1,28 @@
+---
+import type { ProjectMedia } from '../data/project';
+import type { Locale } from '../data/localization';
+import { isVideo, mediaUrl } from '../lib/media';
+
+interface Props {
+  media: ProjectMedia;
+  locale: Locale;
+  eager?: boolean;
+}
+
+const { media, locale, eager = false } = Astro.props;
+const src = mediaUrl(media.src);
+const [width, height] = media.size ?? [];
+---
+
+<figure class="case-media">
+  {
+    isVideo(media.src) ? (
+      <video src={src} poster={media.poster && mediaUrl(media.poster)} width={width} height={height} aria-label={media.alt[locale]} muted loop playsinline controls preload="metadata" data-autoplay />
+    ) : (
+      <button class="case-zoom" type="button" aria-haspopup="dialog">
+        <img src={src} width={width} height={height} alt={media.alt[locale]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      </button>
+    )
+  }
+  {media.caption && <figcaption>{media.caption[locale]}</figcaption>}
+</figure>

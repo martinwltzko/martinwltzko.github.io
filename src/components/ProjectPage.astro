@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Diagram from './Diagram.astro';
+import Media from './Media.astro';
+import type { Project } from '../data/project';
+import { siteCopy, type Locale } from '../data/localization';
+import { projects } from '../lib/projects';
+import { isVideo, mediaUrl } from '../lib/media';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const copy = siteCopy[locale];
+const index = projects.findIndex(({ id }) => id === project.id);
+const next = projects[(index + 1) % projects.length];
+const facts = [
+  [copy.roleLabel, project.role[locale]],
+  [copy.periodLabel, project.period[locale]],
+  [copy.stackLabel, project.stack.join(', ')],
+  ...(project.result ? [[copy.resultLabel, project.result[locale]]] : [])
+];
+const shareImage = [project.thumbnail, project.hero].find(({ src }) => !isVideo(src));
+---
+
+<Layout
+  title={`${project.title} | Martin Waletzko`}
+  description={project.pitch[locale]}
+  image={shareImage && mediaUrl(shareImage.src)}
+  locale={locale}
+  project={project.id}
+>
+  <main class="paper-page">
+    <article class="case-card">
+      <a class="case-back" href={`/${locale}/#${project.id}`}>← {copy.back}</a>
+
+      <header class="case-header">
+        <h1>{project.title}</h1>
+        <p class="case-pitch">{project.pitch[locale]}</p>
+      </header>
+
+      <Media media={project.hero} locale={locale} eager />
+
+      <dl class="case-facts">
+        {facts.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {project.links.length > 0 && (
+        <nav class="case-links" aria-label={copy.linksLabel}>
+          {project.links.map((link) => (
+            <a class="paper-button" href={link.href} target="_blank" rel="noreferrer">{link.label[locale]}</a>
+          ))}
+        </nav>
+      )}
+
+      {project.sections.map((section) => (
+        <section class:list={['case-section', section.qrCode && 'case-section--qr']}>
+          <h2>{section.title[locale]}</h2>
+          {section.body[locale].map((paragraph) => <p>{paragraph}</p>)}
+          {section.points && (
+            <ul>
+              {section.points[locale].map((point) => <li>{point}</li>)}
+            </ul>
+          )}
+          {section.qrCode && (
+            <a class="qr-card" href={section.qrCode.href} target="_blank" rel="noreferrer">
+              <img
+                src={mediaUrl(section.qrCode.image.src)}
+                width={section.qrCode.image.size?.[0]}
+                height={section.qrCode.image.size?.[1]}
+                alt={section.qrCode.image.alt[locale]}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          )}
+          {section.diagram && <Diagram name={section.diagram} locale={locale} />}
+          {section.media && (
+            <div class={`case-gallery case-gallery--${section.mediaLayout ?? 'wide'}`}>
+              {section.media.map((media) => <Media media={media} locale={locale} />)}
+            </div>
+          )}
+        </section>
+      ))}
+
+      <section class="case-section case-credits">
+        <h2>{copy.creditsTitle}</h2>
+        <p>{project.credits[locale]}</p>
+      </section>
+    </article>
+
+    <a class="case-next" data-project={next.id} href={`/${locale}/projects/${next.id}/`}>
+      <span>{copy.nextProject}</span>
+      <strong>{next.title} →</strong>
+    </a>
+  </main>
+</Layout>

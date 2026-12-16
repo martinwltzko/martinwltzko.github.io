@@ -1,27 +1,33 @@
 ---
 import '../styles/global.css';
+import '../styles/themes.css';
+import '../styles/transitions.css';
+import '../styles/image-viewer.css';
+import { ClientRouter } from 'astro:transitions';
 import type { Locale } from '../data/localization';
 
 interface Props {
   title: string;
   description: string;
   locale: Locale;
+  image?: string;
+  /** Project id; switches the page to that project's palette. */
+  project?: string;
 }
 
-const { title, description, locale } = Astro.props;
+const { title, description, locale, image = '/media/og.jpg', project } = Astro.props;
 const currentYear = new Date().getFullYear();
 const isGerman = locale === 'de';
 const pagePath = Astro.url.pathname;
 const canonicalUrl = new URL(pagePath, Astro.site);
 const alternateLocale = isGerman ? 'en' : 'de';
 const alternatePath = `/${alternateLocale}${pagePath.slice(3)}`;
-const alternateUrl = new URL(alternatePath, Astro.site);
-const homePath = `/${locale}/`;
+const shareImageUrl = new URL(image, Astro.site);
 const imprintPath = `/${locale}/imprint/`;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-project={project}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -35,10 +41,23 @@ const imprintPath = `/${locale}/imprint/`;
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nova+Mono&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Nova+Mono&display=swap" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="martinwltzko" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <link rel="prefetch" as="image" href="/media/ui/marker.webp" crossorigin="anonymous" />
+    <ClientRouter fallback="swap" />
   </head>
   <body>
+    <div class="highlighter" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5].map((row) => <span style={`--row: ${row}`} />)}
+    </div>
+
     <slot />
 
     <footer class="site-footer">
@@ -54,9 +73,15 @@ const imprintPath = `/${locale}/imprint/`;
     </footer>
 
     <script>
+      import initImageViewer from '../scripts/image-viewer';
+      import initPageTransitions from '../scripts/page-transitions';
       import initPhysicsPlayground from '../scripts/physics-playground';
+      import initProjectVideos from '../scripts/project-videos';
 
+      initPageTransitions();
       initPhysicsPlayground();
+      initImageViewer();
+      document.addEventListener('astro:page-load', initProjectVideos);
     </script>
   </body>
 </html>
