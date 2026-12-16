@@ -1,0 +1,45 @@
+{
+  "asset_meta": {
+    "11e034dd-ff35-443f-b621-2e913b684cc1": {
+      "key": "survival:despawn",
+      "kind": "audio",
+      "meta": "Audio/Despawn 2.wav.meta",
+      "path": "Audio/Despawn 2.wav"
+    },
+    "47efd04d-90d8-4d08-8587-96e363bdc7be": {
+      "key": "survival:character_corpse",
+      "kind": "texture",
+      "meta": "Textures/character_corpse.png.meta",
+      "path": "Textures/character_corpse.png"
+    },
+    "8dbf1687-acec-4e3d-b43e-1f910deb7819": {
+      "key": "survival:corpse",
+      "kind": "prefab",
+      "meta": "Prefabs/corpse.json.meta",
+      "path": "Prefabs/corpse.json"
+    },
+    "b97c8b9a-9bdf-494c-acf0-793b87d5f173": {
+      "key": "survival:spawn",
+      "kind": "audio",
+      "meta": "Audio/GameStarting.wav.meta",
+      "path": "Audio/GameStarting.wav"
+    },
+    "f9c935c1-6378-4d42-9025-9e0e43016b74": {
+      "key": "survival:character_corpse_normal",
+      "kind": "texture",
+      "meta": "Textures/character_corpse-normal.png.meta",
+      "path": "Textures/character_corpse-normal.png"
+    }
+  },
+  "audio": {
+    "survival:despawn": "Audio/Despawn 2.wav",
+    "survival:spawn": "Audio/GameStarting.wav"
+  },
+  "prefabs": {
+    "survival:corpse": "Prefabs/corpse.json"
+  },
+  "textures": {
+    "survival:character_corpse": "Textures/character_corpse.png",
+    "survival:character_corpse_normal": "Textures/character_corpse-normal.png"
+  }
+}

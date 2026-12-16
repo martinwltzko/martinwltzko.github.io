@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "water_lily_small",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "world-default:water_lily", "layer": 10, "pivot": [0.5, 0.5] },
+        { "type": "sprite_frame", "atlas_key": "world-default:water_lily_atlas", "frame_name": "water_lily.small" },
+        { "type": "collider", "shape": "rectangle", "half_extents": [0.75, 0.15] },
+        { "type": "rigid_body", "mass": 1.0, "linear_damping": 0.5 },
+        { "type": "component", "component": "gameplay-core:LandingImpulse", "PerFallSpeed": 0.08 },
+        {
+          "type": "script",
+          "script": "world-default:water-lily",
+          "fields": { "spring": 50.0, "damping": 8.0 }
+        },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "left_buoyancy",
+                "components": [
+                  { "type": "transform", "position": [-0.5, 0.0] },
+                  { "type": "component", "component": "world-default:BuoyancyPoint" }
+                ]
+              },
+              {
+                "name": "right_buoyancy",
+                "components": [
+                  { "type": "transform", "position": [0.5, 0.0] },
+                  { "type": "component", "component": "world-default:BuoyancyPoint" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

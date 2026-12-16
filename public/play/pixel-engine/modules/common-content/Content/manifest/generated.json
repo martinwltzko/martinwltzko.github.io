@@ -1,0 +1,52 @@
+{
+  "asset_meta": {
+    "443399d5-0942-4255-b9b8-792899c7797d": {
+      "key": "common-content:ui_font",
+      "kind": "font",
+      "meta": "Fonts/PixelOperatorHB.ttf.meta",
+      "path": "Fonts/PixelOperatorHB.ttf"
+    },
+    "859fa28d-bde2-49b1-920b-0ae907d409e5": {
+      "key": "common-content:contraptions",
+      "kind": "texture",
+      "meta": "Textures/contraptions.png.meta",
+      "path": "Textures/contraptions.png"
+    },
+    "be313e73-c3f6-4fd2-9770-7b20c15c936b": {
+      "key": "common-content:ui_atlas",
+      "kind": "data",
+      "meta": "Textures/UI.json.meta",
+      "path": "Textures/UI.json"
+    },
+    "ce50f83c-c1cd-4c6d-b905-22d860a6cb94": {
+      "key": "common-content:ui",
+      "kind": "texture",
+      "meta": "Textures/UI.png.meta",
+      "path": "Textures/UI.png"
+    },
+    "e01b67c8-1245-465c-be43-aded7ab4d865": {
+      "key": "common-content:contraptions_normal",
+      "kind": "texture",
+      "meta": "Textures/contraptions-normal.png.meta",
+      "path": "Textures/contraptions-normal.png"
+    },
+    "e5e0ff3a-3fb4-4d4f-a98b-6293b1189503": {
+      "key": "common-content:contraptions_atlas",
+      "kind": "data",
+      "meta": "Textures/contraptions.json.meta",
+      "path": "Textures/contraptions.json"
+    }
+  },
+  "data": {
+    "common-content:contraptions_atlas": "Textures/contraptions.json",
+    "common-content:ui_atlas": "Textures/UI.json"
+  },
+  "fonts": {
+    "common-content:ui_font": "Fonts/PixelOperatorHB.ttf"
+  },
+  "textures": {
+    "common-content:contraptions": "Textures/contraptions.png",
+    "common-content:contraptions_normal": "Textures/contraptions-normal.png",
+    "common-content:ui": "Textures/UI.png"
+  }
+}

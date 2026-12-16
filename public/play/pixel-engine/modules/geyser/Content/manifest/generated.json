@@ -1,0 +1,60 @@
+{
+  "asset_meta": {
+    "6dfb581a-53fc-4024-aaba-f1eea142f207": {
+      "key": "geyser:geyser_animations",
+      "kind": "data",
+      "meta": "Textures/geyser.json.meta",
+      "path": "Textures/geyser.json"
+    },
+    "9c0571cd-820f-485c-927c-01a845a9dd19": {
+      "key": "geyser:steam",
+      "kind": "particle",
+      "meta": "Particles/steam.json.meta",
+      "path": "Particles/steam.json"
+    },
+    "e5a7e707-d9fc-4815-ad76-2c9b915782c1": {
+      "key": "geyser:session",
+      "kind": "data",
+      "meta": "session.json.meta",
+      "path": "session.json"
+    },
+    "f325f12b-a9a8-4271-8ce3-40e592d47f4e": {
+      "key": "geyser:geyser",
+      "kind": "prefab",
+      "meta": "Prefabs/geyser.json.meta",
+      "path": "Prefabs/geyser.json",
+      "placeable": {
+        "name": "Geyser",
+        "world_lifetime": true
+      }
+    },
+    "f8467084-a1bc-47ca-8cfd-15fa42006b1b": {
+      "key": "geyser:geyser_exploding",
+      "kind": "audio",
+      "meta": "Audio/Geyser_exploding.wav.meta",
+      "path": "Audio/Geyser_exploding.wav"
+    },
+    "ff0bc75a-f144-4934-83fa-170eaa5330bb": {
+      "key": "geyser:geyser",
+      "kind": "texture",
+      "meta": "Textures/geyser.png.meta",
+      "path": "Textures/geyser.png"
+    }
+  },
+  "audio": {
+    "geyser:geyser_exploding": "Audio/Geyser_exploding.wav"
+  },
+  "data": {
+    "geyser:geyser_animations": "Textures/geyser.json",
+    "geyser:session": "session.json"
+  },
+  "particles": {
+    "geyser:steam": "Particles/steam.json"
+  },
+  "prefabs": {
+    "geyser:geyser": "Prefabs/geyser.json"
+  },
+  "textures": {
+    "geyser:geyser": "Textures/geyser.png"
+  }
+}

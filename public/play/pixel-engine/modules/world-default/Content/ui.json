@@ -1,0 +1,49 @@
+{
+  "actions": [
+    "help/toggle"
+  ],
+  "controllers": [
+    {
+      "fields": {
+        "applyBackdrop": false
+      },
+      "scene": "project:menu_flow_scene",
+      "script": "world-default:sky-presenter"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "world-default:sky-presenter"
+    },
+    {
+      "fields": {
+        "renderDistance": 3,
+        "simulationDistance": 1
+      },
+      "scene": "project:gameplay_flow_scene",
+      "script": "world-default:streaming-tuner"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "world-default:light-guard"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "world-default:help-screen"
+    }
+  ],
+  "format": 1,
+  "screens": [
+    {
+      "channel": "help",
+      "close_on_cancel": false,
+      "document": "world-default:ui_help",
+      "hidden_by_exclusive": true,
+      "layer": 101,
+      "stack": "overlay"
+    }
+  ],
+  "sources": [
+    "help/open",
+    "help/closed"
+  ]
+}

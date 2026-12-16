@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "world-default:pine",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "layer": -10,
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "texture_key": "world-default:pine",
+          "type": "sprite"
+        },
+        {
+          "atlas_key": "world-default:pine_atlas",
+          "frame_name": "pine.1",
+          "type": "sprite_frame"
+        },
+        {
+          "type": "spline_pose"
+        },
+        {
+          "type": "spline_animation"
+        },
+        {
+          "type": "script",
+          "script": "world-default:flora-sway",
+          "fields": {
+            "amplitude": 0.075,
+            "speed": 0.2
+          }
+        }
+      ]
+    }
+  ]
+}

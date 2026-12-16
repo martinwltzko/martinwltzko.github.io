@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font",
+    "project:items",
+    "project:items_atlas",
+    "project:material_icons",
+    "project:material_icons_atlas"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "hotbar_canvas",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [
+            480,
+            270
+          ],
+          "match_screen": true,
+          "visible": true,
+          "interactable": false
+        },
+        {
+          "type": "ui_component"
+        },
+        {
+          "type": "child_prefab",
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "name": "hotbar_slot_0",
+                  "components": [
+                    {
+                      "type": "ui_component"
+                    },
+                    {
+                      "type": "ui_rect",
+                      "anchor": "bottom_left",
+                      "pivot": [
+                        0,
+                        0
+                      ],
+                      "anchored_position": [
+                        185,
+                        -32
+                      ],
+                      "size": [
+                        26,
+                        26
+                      ]
+                    },
+                    {
+                      "type": "ui_image",
+                      "atlas": "ui",
+                      "frame": "Rounded-1-Border",
+                      "nine_slice": 4.0
+                    },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "selected",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/0.Selected",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  -2,
+                                  -2
+                                ],
+                                "size": [
+                                  30,
+                                  30
+                                ]
+                              },
+                              {
+                                "type": "ui_image",
+                                "atlas": "ui",
+                                "frame": "Rounded-0-Border",
+                                "nine_slice": 4.0
+                              }
+                            ]
+                          },
+                          {
+                            "name": "content",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/0.Shown",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  0,
+                                  0
+                                ],
+                                "size": [
+                                  26,
+                                  26
+                                ]
+                              },
+                              {
+                                "type": "child_prefab",
+                                "prefab": {
+                                  "entities": [
+                                    {
+                                      "name": "icon",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            6,
+                                            6
+                                          ],
+                                          "size": [
+                                            18,
+                                            18
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_image",
+                                          "atlas": "project:items",
+                                          "frame": ""
+                                        },
+                                        {
+                                          "type": "ui_binding",
+                                          "source": "hud/hotbar/0.TextureKeyHash",
+                                          "target": "image_frame"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "key",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            3,
+                                            2
+                                          ],
+                                          "size": [
+                                            0,
+                                            0
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_text",
+                                          "text": "1",
+                                          "pixel_height": 8,
+                                          "color": [
+                                            0,
+                                            0,
+                                            0,
+                                            1
+                                          ],
+                                          "align": "top_left"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hotbar_slot_1",
+                  "components": [
+                    {
+                      "type": "ui_component"
+                    },
+                    {
+                      "type": "ui_rect",
+                      "anchor": "bottom_left",
+                      "pivot": [
+                        0,
+                        0
+                      ],
+                      "anchored_position": [
+                        213,
+                        -32
+                      ],
+                      "size": [
+                        26,
+                        26
+                      ]
+                    },
+                    {
+                      "type": "ui_image",
+                      "atlas": "ui",
+                      "frame": "Rounded-1-Border",
+                      "nine_slice": 4.0
+                    },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "selected",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/1.Selected",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  -2,
+                                  -2
+                                ],
+                                "size": [
+                                  30,
+                                  30
+                                ]
+                              },
+                              {
+                                "type": "ui_image",
+                                "atlas": "ui",
+                                "frame": "Rounded-0-Border",
+                                "nine_slice": 4.0
+                              }
+                            ]
+                          },
+                          {
+                            "name": "content",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/1.Shown",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  0,
+                                  0
+                                ],
+                                "size": [
+                                  26,
+                                  26
+                                ]
+                              },
+                              {
+                                "type": "child_prefab",
+                                "prefab": {
+                                  "entities": [
+                                    {
+                                      "name": "icon",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            6,
+                                            6
+                                          ],
+                                          "size": [
+                                            18,
+                                            18
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_image",
+                                          "atlas": "project:items",
+                                          "frame": ""
+                                        },
+                                        {
+                                          "type": "ui_binding",
+                                          "source": "hud/hotbar/1.TextureKeyHash",
+                                          "target": "image_frame"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "key",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            3,
+                                            2
+                                          ],
+                                          "size": [
+                                            0,
+                                            0
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_text",
+                                          "text": "2",
+                                          "pixel_height": 8,
+                                          "color": [
+                                            0,
+                                            0,
+                                            0,
+                                            1
+                                          ],
+                                          "align": "top_left"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hotbar_slot_2",
+                  "components": [
+                    {
+                      "type": "ui_component"
+                    },
+                    {
+                      "type": "ui_rect",
+                      "anchor": "bottom_left",
+                      "pivot": [
+                        0,
+                        0
+                      ],
+                      "anchored_position": [
+                        241,
+                        -32
+                      ],
+                      "size": [
+                        26,
+                        26
+                      ]
+                    },
+                    {
+                      "type": "ui_image",
+                      "atlas": "ui",
+                      "frame": "Rounded-1-Border",
+                      "nine_slice": 4.0
+                    },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "selected",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/2.Selected",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  -2,
+                                  -2
+                                ],
+                                "size": [
+                                  30,
+                                  30
+                                ]
+                              },
+                              {
+                                "type": "ui_image",
+                                "atlas": "ui",
+                                "frame": "Rounded-0-Border",
+                                "nine_slice": 4.0
+                              }
+                            ]
+                          },
+                          {
+                            "name": "content",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/2.Shown",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  0,
+                                  0
+                                ],
+                                "size": [
+                                  26,
+                                  26
+                                ]
+                              },
+                              {
+                                "type": "child_prefab",
+                                "prefab": {
+                                  "entities": [
+                                    {
+                                      "name": "icon",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            6,
+                                            6
+                                          ],
+                                          "size": [
+                                            18,
+                                            18
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_image",
+                                          "atlas": "project:items",
+                                          "frame": ""
+                                        },
+                                        {
+                                          "type": "ui_binding",
+                                          "source": "hud/hotbar/2.TextureKeyHash",
+                                          "target": "image_frame"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "key",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            3,
+                                            2
+                                          ],
+                                          "size": [
+                                            0,
+                                            0
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_text",
+                                          "text": "3",
+                                          "pixel_height": 8,
+                                          "color": [
+                                            0,
+                                            0,
+                                            0,
+                                            1
+                                          ],
+                                          "align": "top_left"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hotbar_slot_3",
+                  "components": [
+                    {
+                      "type": "ui_component"
+                    },
+                    {
+                      "type": "ui_rect",
+                      "anchor": "bottom_left",
+                      "pivot": [
+                        0,
+                        0
+                      ],
+                      "anchored_position": [
+                        269,
+                        -32
+                      ],
+                      "size": [
+                        26,
+                        26
+                      ]
+                    },
+                    {
+                      "type": "ui_image",
+                      "atlas": "ui",
+                      "frame": "Rounded-1-Border",
+                      "nine_slice": 4.0
+                    },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "selected",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/3.Selected",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  -2,
+                                  -2
+                                ],
+                                "size": [
+                                  30,
+                                  30
+                                ]
+                              },
+                              {
+                                "type": "ui_image",
+                                "atlas": "ui",
+                                "frame": "Rounded-0-Border",
+                                "nine_slice": 4.0
+                              }
+                            ]
+                          },
+                          {
+                            "name": "content",
+                            "components": [
+                              {
+                                "type": "ui_component",
+                                "visible": false
+                              },
+                              {
+                                "type": "ui_binding",
+                                "source": "hud/hotbar/3.Shown",
+                                "target": "visible"
+                              },
+                              {
+                                "type": "ui_rect",
+                                "anchor": "top_left",
+                                "pivot": [
+                                  0,
+                                  0
+                                ],
+                                "anchored_position": [
+                                  0,
+                                  0
+                                ],
+                                "size": [
+                                  26,
+                                  26
+                                ]
+                              },
+                              {
+                                "type": "child_prefab",
+                                "prefab": {
+                                  "entities": [
+                                    {
+                                      "name": "icon",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            6,
+                                            6
+                                          ],
+                                          "size": [
+                                            18,
+                                            18
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_image",
+                                          "atlas": "project:items",
+                                          "frame": ""
+                                        },
+                                        {
+                                          "type": "ui_binding",
+                                          "source": "hud/hotbar/3.TextureKeyHash",
+                                          "target": "image_frame"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "key",
+                                      "components": [
+                                        {
+                                          "type": "ui_component"
+                                        },
+                                        {
+                                          "type": "ui_rect",
+                                          "anchor": "top_left",
+                                          "pivot": [
+                                            0,
+                                            0
+                                          ],
+                                          "anchored_position": [
+                                            3,
+                                            2
+                                          ],
+                                          "size": [
+                                            0,
+                                            0
+                                          ]
+                                        },
+                                        {
+                                          "type": "ui_text",
+                                          "text": "4",
+                                          "pixel_height": 8,
+                                          "color": [
+                                            0,
+                                            0,
+                                            0,
+                                            1
+                                          ],
+                                          "align": "top_left"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

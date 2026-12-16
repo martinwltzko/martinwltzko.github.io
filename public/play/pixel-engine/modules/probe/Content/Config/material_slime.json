@@ -1,0 +1,29 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "color": [
+          86,
+          214,
+          118,
+          255
+        ],
+        "id": "fill",
+        "input": "base",
+        "kind": "fill",
+        "variation": 0.08
+      },
+      {
+        "id": "out",
+        "input": "fill",
+        "kind": "output"
+      }
+    ],
+    "v": 1
+  },
+  "solid": true
+}

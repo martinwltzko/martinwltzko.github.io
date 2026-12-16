@@ -1,0 +1,35 @@
+{
+  "asset_meta": {
+    "8a437d10-5b1b-4f51-9d28-2e1ef5050d01": {
+      "key": "player-controller:player",
+      "kind": "prefab",
+      "meta": "Prefabs/player.json.meta",
+      "path": "Prefabs/player.json",
+      "placeable": {
+        "name": "Player",
+        "world_lifetime": false
+      }
+    },
+    "8a437d10-5b1b-4f51-9d28-2e1ef5050d11": {
+      "key": "player-controller:input",
+      "kind": "data",
+      "meta": "input.json.meta",
+      "path": "input.json"
+    },
+    "ff22418b-150f-4799-abc9-afa5e21475ce": {
+      "key": "player-controller:human_water_land",
+      "kind": "audio",
+      "meta": "Audio/Human Water Land 1.wav.meta",
+      "path": "Audio/Human Water Land 1.wav"
+    }
+  },
+  "audio": {
+    "player-controller:human_water_land": "Audio/Human Water Land 1.wav"
+  },
+  "data": {
+    "player-controller:input": "input.json"
+  },
+  "prefabs": {
+    "player-controller:player": "Prefabs/player.json"
+  }
+}

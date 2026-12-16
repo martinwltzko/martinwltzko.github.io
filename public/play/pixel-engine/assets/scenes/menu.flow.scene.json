@@ -1,0 +1,44 @@
+{
+  "entities": [
+    {
+      "components": [
+        {
+          "position": [
+            0.0,
+            0.0
+          ],
+          "type": "transform"
+        },
+        {
+          "ppu": 16,
+          "type": "camera",
+          "zoom": 4.0
+        },
+        {
+          "type": "active_camera"
+        }
+      ],
+      "name": "MenuCamera"
+    }
+  ],
+  "placements": [],
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font",
+    "project:ui_button_prefab",
+    "project:ui_slider_prefab",
+    "project:water_displacement",
+    "project:water_displacement_detail",
+    "project:water_displacement_secondary",
+    "project:water_displacement_detail_secondary",
+    "project:water_foam_noise",
+    "project:sky",
+    "project:clouds",
+    "project:aurora_bands",
+    "project:aurora_image",
+    "project:water"
+  ],
+  "settings": {},
+  "version": 2
+}

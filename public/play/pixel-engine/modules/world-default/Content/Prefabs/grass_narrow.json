@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "grass_narrow",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "layer": 1,
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "texture_key": "world-default:grass",
+          "type": "sprite"
+        },
+        {
+          "atlas_key": "world-default:grass_atlas",
+          "frame_name": "grass_narrow",
+          "type": "sprite_frame"
+        },
+        {
+          "auto_weights_baked": true,
+          "control_points": [
+            [
+              0.0,
+              -0.15625
+            ],
+            [
+              -0.03125,
+              1.65625
+            ]
+          ],
+          "influence_radius": 0.5,
+          "legacy_ribbon": false,
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "spines": [],
+          "type": "spline_pose"
+        },
+        {
+          "half_extents": [
+            0.7,
+            0.8
+          ],
+          "kind": "trigger",
+          "offset": [
+            0.0,
+            0.2
+          ],
+          "shape": "rectangle",
+          "type": "collider"
+        },
+        {
+          "type": "script",
+          "script": "world-default:flora-spring",
+          "fields": {
+            "impulseStrength": 2.2,
+            "stiffness": 26.0,
+            "damping": 6.0,
+            "maxDisplacement": 0.42,
+            "bendExponent": 1.6,
+            "minimumSpeed": 0.35,
+            "fullImpulseSpeed": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

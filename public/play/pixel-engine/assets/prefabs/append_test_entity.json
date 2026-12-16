@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "append_test_entity",
+      "components": [
+        {
+          "type": "transform",
+          "position": [0.0, 4.0],
+          "scale": [1.0, 1.0],
+          "rotation": 0.0
+        },
+        {
+          "type": "sprite",
+          "texture_key": "project:debug_sheet",
+          "layer": -32768
+        },
+        {
+          "type": "sprite_frame",
+          "atlas_key": "project:debug_sheet",
+          "frame_name": "Square"
+        }
+      ]
+    }
+  ]
+}

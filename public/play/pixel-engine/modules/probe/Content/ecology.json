@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "adds_to": "world-default",
+  "vocabulary": {
+    "resources": [],
+    "substrates": []
+  },
+  "graphs": [],
+  "biomes": [
+    {
+      "id": "flats",
+      "enabled": false,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "plains"
+      },
+      "priority": -10,
+      "score_floor": 0,
+      "surface": {
+        "surface_material": "project:sand",
+        "transition_material": "probe:slime",
+        "soil_material": "project:clay",
+        "surface_depth": {
+          "nominal_px": 4,
+          "jitter_px": 1
+        },
+        "soil_depth": {
+          "nominal_px": 12,
+          "jitter_px": 4
+        },
+        "depth_modifiers": {
+          "slope": 0,
+          "wetness": 0,
+          "geology": 0
+        },
+        "shore": "yield_to_shore",
+        "top_cover": "sand"
+      },
+      "flora": [
+        {
+          "flora": "meadow_grass",
+          "weight": 2147483648
+        }
+      ],
+      "display": {
+        "name": "Probe Flats",
+        "color": [
+          86,
+          214,
+          118
+        ],
+        "swatches": [
+          "project:sand",
+          "probe:slime"
+        ]
+      }
+    }
+  ],
+  "flora": []
+}

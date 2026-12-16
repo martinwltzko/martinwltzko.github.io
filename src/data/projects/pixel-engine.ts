@@ -129,7 +129,12 @@ const project: Project = {
     en: 'Design, architecture and direction are mine. Much of the implementation was written by AI agents under my direction. The source is currently private.',
     de: 'Design, Architektur und Steuerung stammen von mir. Einen großen Teil der Umsetzung haben KI-Agenten nach meinen Vorgaben geschrieben. Der Quellcode ist derzeit nicht öffentlich.'
   },
-  links: []
+  links: [
+    {
+      href: '/play/pixel-engine/',
+      label: { en: 'Play the sandbox in your browser', de: 'Sandbox im Browser spielen' }
+    }
+  ]
 };
 
 export default project;

@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font",
+    "project:items",
+    "project:items_atlas"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "hud_canvas",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "match_screen": true,
+          "visible": true,
+          "interactable": false
+        },
+        { "type": "ui_component" },
+        {
+          "type": "ui_binding",
+          "source": "hud/vitals.Visible",
+          "target": "visible"
+        },
+        {
+          "type": "child_prefab",
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "name": "hud_health_bar",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "bottom_right", "pivot": [0, 0], "anchored_position": [-30, -70], "size": [20, 60] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    { "type": "ui_progress_bar", "fill": 1.0, "fill_color": [0.19607843, 0.8039216, 0.19607843, 1.0], "vertical": true },
+                    {
+              "type": "ui_binding",
+              "source": "hud/vitals.HealthFraction",
+              "target": "fill",
+              "gradient": [
+                [1.0, 0.0, 0.0, 1.0],
+                [0.19607843, 0.8039216, 0.19607843, 1.0]
+              ]
+            }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hud_clock_panel",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "bottom_right", "pivot": [0, 0], "anchored_position": [-81, -26], "size": [50, 16] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "hud_clock_label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [25, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "center" },
+                              { "type": "ui_binding", "source": "world/clock", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hud_place_panel",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "world/surveyed", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [8, 8], "size": [130, 26] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "hud_place_label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [65, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "center" },
+                              { "type": "ui_binding", "source": "world/place", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "hud_biome_label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [65, 18], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "center" },
+                              { "type": "ui_binding", "source": "world/biome", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "hud_hint_00",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/0.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -34], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/0.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/0.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/0.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_01",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/1.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -57], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/1.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/1.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/1.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_02",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/2.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -80], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/2.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/2.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/2.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_03",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/3.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -103], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/3.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/3.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/3.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_04",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/4.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -126], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/4.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/4.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/4.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_05",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/5.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -149], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/5.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/5.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/5.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_06",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/6.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -172], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/6.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/6.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/6.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "hud_hint_07",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_binding", "source": "hud/hint/7.Shown", "target": "visible" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [10, -195], "size": [92, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "icon",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 4], "size": [16, 16] },
+                              { "type": "ui_image", "atlas": "project:items", "frame": "" },
+                              { "type": "ui_binding", "source": "hud/hint/7.TextureKeyHash", "target": "image_frame" }
+                            ]
+                          },
+                          {
+                            "name": "name",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [22, 8], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/7.NameHash", "target": "text" }
+                            ]
+                          },
+                          {
+                            "name": "amount",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [3, 15], "size": [0, 0] },
+                              { "type": "ui_text", "text": "", "pixel_height": 6, "color": [0, 0, 0, 1], "align": "top_left" },
+                              { "type": "ui_binding", "source": "hud/hint/7.Amount", "target": "text" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

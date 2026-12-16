@@ -1,0 +1,19 @@
+{
+  "name": "GeneratorSmoke",
+  "sprite": "particles.default",
+  "lifetime": 3.5,
+  "emissionRate": 3,
+  "particleCount": 50,
+  "colorOverLifetime": true,
+  "startColor": [0.0, 0.0, 0.0, 0.6],
+  "endColor": [0.2, 0.2, 0.2, 0.0],
+  "velocityOverLifetime": true,
+  "startVelocity": 18,
+  "endVelocity": 6,
+  "direction": [0.0, 1.0],
+  "drawOrder": 100,
+  "sizeOverLifetime": true,
+  "startSize": 0.2,
+  "endSize": 2.0,
+  "loop": true
+}

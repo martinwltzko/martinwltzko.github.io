@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "pause",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [
+            480,
+            270
+          ],
+          "pixel_scale_centered": true,
+          "visible": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "resume",
+                "components": [
+                  {
+                    "type": "ui_component"
+                  },
+                  {
+                    "type": "ui_rect",
+                    "size": [
+                      100,
+                      30
+                    ],
+                    "anchored_position": [
+                      0,
+                      -35
+                    ]
+                  },
+                  {
+                    "type": "ui_image",
+                    "atlas": "ui",
+                    "frame": "Rounded-0-Border",
+                    "nine_slice": 4.0
+                  },
+                  {
+                    "type": "ui_button"
+                  },
+                  {
+                    "type": "ui_interactable",
+                    "accepts": [
+                      "hover",
+                      "click"
+                    ]
+                  },
+                  {
+                    "type": "ui_action",
+                    "action": "pause/resume"
+                  },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "label",
+                          "components": [
+                            {
+                              "type": "ui_component"
+                            },
+                            {
+                              "type": "ui_rect",
+                              "match_parent_width": true,
+                              "match_parent_height": true
+                            },
+                            {
+                              "type": "ui_text",
+                              "text": "Resume Game",
+                              "pixel_height": 8,
+                              "color": [
+                                0,
+                                0,
+                                0,
+                                1
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "settings",
+                "components": [
+                  {
+                    "type": "ui_component"
+                  },
+                  {
+                    "type": "ui_rect",
+                    "size": [
+                      100,
+                      30
+                    ],
+                    "anchored_position": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "ui_image",
+                    "atlas": "ui",
+                    "frame": "Rounded-0-Border",
+                    "nine_slice": 4.0
+                  },
+                  {
+                    "type": "ui_button"
+                  },
+                  {
+                    "type": "ui_interactable",
+                    "accepts": [
+                      "hover",
+                      "click"
+                    ]
+                  },
+                  {
+                    "type": "ui_action",
+                    "action": "pause/settings"
+                  },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "label",
+                          "components": [
+                            {
+                              "type": "ui_component"
+                            },
+                            {
+                              "type": "ui_rect",
+                              "match_parent_width": true,
+                              "match_parent_height": true
+                            },
+                            {
+                              "type": "ui_text",
+                              "text": "Settings",
+                              "pixel_height": 8,
+                              "color": [
+                                0,
+                                0,
+                                0,
+                                1
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "main_menu",
+                "components": [
+                  {
+                    "type": "ui_component"
+                  },
+                  {
+                    "type": "ui_rect",
+                    "size": [
+                      100,
+                      30
+                    ],
+                    "anchored_position": [
+                      0,
+                      35
+                    ]
+                  },
+                  {
+                    "type": "ui_image",
+                    "atlas": "ui",
+                    "frame": "Rounded-0-Border",
+                    "nine_slice": 4.0
+                  },
+                  {
+                    "type": "ui_button"
+                  },
+                  {
+                    "type": "ui_interactable",
+                    "accepts": [
+                      "hover",
+                      "click"
+                    ]
+                  },
+                  {
+                    "type": "ui_action",
+                    "action": "pause/main_menu"
+                  },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "label",
+                          "components": [
+                            {
+                              "type": "ui_component"
+                            },
+                            {
+                              "type": "ui_rect",
+                              "match_parent_width": true,
+                              "match_parent_height": true
+                            },
+                            {
+                              "type": "ui_text",
+                              "text": "Restart",
+                              "pixel_height": 8,
+                              "color": [
+                                0,
+                                0,
+                                0,
+                                1
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

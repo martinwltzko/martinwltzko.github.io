@@ -1,0 +1,16 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "id": "out",
+        "input": "base",
+        "kind": "output"
+      }
+    ],
+    "v": 1
+  }
+}

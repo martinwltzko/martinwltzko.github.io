@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "fireflies",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "particle", "particle_key": "project:fireflies", "auto_emit": true }
+      ]
+    }
+  ]
+}

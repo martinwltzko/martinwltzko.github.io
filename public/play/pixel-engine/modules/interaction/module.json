@@ -1,0 +1,8 @@
+{
+  "dependencies": [
+    "common-content"
+  ],
+  "display_name": "Interaction",
+  "format": 1,
+  "id": "interaction"
+}

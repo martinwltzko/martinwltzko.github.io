@@ -1,0 +1,106 @@
+{
+  "graph": {
+    "layout": {
+      "multiply1": [
+        407.0,
+        115.0
+      ],
+      "normal1": [
+        773.0,
+        106.0
+      ],
+      "rule0": [
+        227.0,
+        20.0
+      ],
+      "texture1": [
+        20.0,
+        260.0
+      ],
+      "texture2": [
+        20.0,
+        260.0
+      ],
+      "tile1": [
+        20.0,
+        260.0
+      ]
+    },
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "color": [
+          205,
+          217,
+          220,
+          255
+        ],
+        "id": "rule0",
+        "input": "base",
+        "kind": "fill",
+        "seed": 0,
+        "variation": 0.0
+      },
+      {
+        "id": "rule1",
+        "input": "multiply1",
+        "kind": "depth_tint",
+        "max_darken": 0.0,
+        "range": 100
+      },
+      {
+        "color": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "id": "rule2",
+        "input": "rule1",
+        "kind": "edge_border"
+      },
+      {
+        "id": "out",
+        "input": "rule2",
+        "kind": "output"
+      },
+      {
+        "id": "normal1",
+        "kind": "normal_map",
+        "scale": 1,
+        "strength": 1.0,
+        "texture": "project:rock_normal"
+      },
+      {
+        "id": "tile1",
+        "kind": "tiled_texture",
+        "scale": 1,
+        "texture": "project:rock_texture"
+      },
+      {
+        "color": "rule0",
+        "id": "multiply1",
+        "kind": "color_multiply",
+        "mask": "tile1",
+        "strength": 1.0
+      },
+      {
+        "id": "texture1",
+        "kind": "sample_texture",
+        "scale": 1,
+        "texture": "project:bait"
+      },
+      {
+        "id": "texture2",
+        "kind": "sample_texture",
+        "scale": 1,
+        "texture": "project:rock_texture"
+      }
+    ],
+    "v": 1
+  },
+  "solid": true
+}

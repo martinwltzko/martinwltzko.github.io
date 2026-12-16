@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "actions": [
+    "pause/resume",
+    "pause/settings",
+    "pause/session",
+    "pause/invite",
+    "pause/main_menu",
+    "menu/start_game",
+    "menu/multiplayer",
+    "menu/settings",
+    "menu/exit",
+    "settings/tab_audio",
+    "settings/tab_video",
+    "settings/toggle_fullscreen",
+    "settings/toggle_pixelize",
+    "settings/toggle_light",
+    "settings/toggle_quality",
+    "settings/back",
+    "saves/seed_dec",
+    "saves/seed_inc",
+    "saves/seed_random",
+    "saves/new",
+    "saves/play",
+    "saves/delete",
+    "saves/back",
+    "saves/select_0",
+    "saves/select_1",
+    "saves/select_2",
+    "saves/select_3",
+    "saves/select_4",
+    "saves/select_5",
+    "saves/select_6",
+    "saves/select_7",
+    "servers/join_0",
+    "servers/join_1",
+    "servers/join_2",
+    "servers/join_3",
+    "servers/join_4",
+    "servers/join_5",
+    "servers/join_6",
+    "servers/join_7",
+    "servers/back"
+  ],
+  "sources": [
+    "loading/progress",
+    "settings/volume/master",
+    "settings/volume/music",
+    "settings/volume/sfx",
+    "settings/volume/master_label",
+    "settings/volume/music_label",
+    "settings/volume/sfx_label",
+    "settings/label/fullscreen",
+    "settings/label/pixelize",
+    "settings/label/light",
+    "settings/label/quality",
+    "settings/tab/audio_visible",
+    "settings/tab/video_visible",
+    "saves/slot_label",
+    "saves/seed",
+    "saves/delete_label",
+    "saves/slot_0",
+    "saves/slot_1",
+    "saves/slot_2",
+    "saves/slot_3",
+    "saves/slot_4",
+    "saves/slot_5",
+    "saves/slot_6",
+    "saves/slot_7",
+    "servers/server_0",
+    "servers/server_1",
+    "servers/server_2",
+    "servers/server_3",
+    "servers/server_4",
+    "servers/server_5",
+    "servers/server_6",
+    "servers/server_7",
+    "servers/status",
+    "pause/session_label"
+  ],
+  "screens": [
+    {
+      "channel": "main_menu",
+      "document": "menu:ui_main_menu",
+      "stack": "replace",
+      "close_on_cancel": false
+    },
+    {
+      "channel": "pause",
+      "document": "menu:ui_pause",
+      "pause_world": true
+    },
+    {
+      "channel": "loading",
+      "document": "menu:ui_loading",
+      "stack": "overlay",
+      "pause_world": true,
+      "close_on_cancel": false,
+      "layer": 120
+    },
+    {
+      "channel": "settings",
+      "document": "menu:ui_settings",
+      "layer": 111
+    },
+    {
+      "channel": "saves",
+      "document": "menu:ui_saves",
+      "layer": 111
+    },
+    {
+      "channel": "servers",
+      "document": "menu:ui_servers",
+      "layer": 111
+    }
+  ],
+  "controllers": [
+    {
+      "scene": "project:menu_flow_scene",
+      "script": "menu:main-menu-screen"
+    },
+    {
+      "scene": "project:menu_flow_scene",
+      "script": "menu:settings-screen"
+    },
+    {
+      "scene": "project:menu_flow_scene",
+      "script": "menu:saves-screen"
+    },
+    {
+      "scene": "project:menu_flow_scene",
+      "script": "menu:servers-screen"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "menu:pause-screen"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "menu:loading-screen"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "menu:settings-screen"
+    }
+  ]
+}

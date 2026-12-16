@@ -1,0 +1,14 @@
+{
+  "author": "Terra",
+  "capabilities": [
+    "content"
+  ],
+  "dependencies": [
+    "world-default"
+  ],
+  "display_name": "Managed Integration Probes",
+  "engine_api": 37,
+  "format": 2,
+  "id": "probe",
+  "version": "1.0.0"
+}

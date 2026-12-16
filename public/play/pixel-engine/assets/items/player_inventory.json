@@ -1,0 +1,64 @@
+{
+  "InventorySlots": [
+    {
+      "Slot": 0,
+      "Id": "material.dirt",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 1,
+      "Id": "material.rock",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 2,
+      "Id": "material.sand",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 3,
+      "Id": "material.water",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 4,
+      "Id": "material.glow_crystal",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 5,
+      "Id": "material.leaves",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 6,
+      "Id": "material.clay",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 7,
+      "Id": "material.loam",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 8,
+      "Id": "material.peat",
+      "Amount": 999,
+      "Meta": []
+    },
+    {
+      "Slot": 9,
+      "Id": "material.glow_blue",
+      "Amount": 999,
+      "Meta": []
+    }
+  ]
+}

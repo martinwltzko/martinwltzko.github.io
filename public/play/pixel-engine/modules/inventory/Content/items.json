@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "libraries": [
+    "inventory:item_objects"
+  ]
+}

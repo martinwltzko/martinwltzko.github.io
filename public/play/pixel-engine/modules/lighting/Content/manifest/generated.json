@@ -1,0 +1,17 @@
+{
+  "asset_meta": {
+    "5cea8f07-80c2-49a5-bfd0-f9afd1e70508": {
+      "key": "lighting:building_light",
+      "kind": "prefab",
+      "meta": "Prefabs/building_light.json.meta",
+      "path": "Prefabs/building_light.json",
+      "placeable": {
+        "name": "Lantern",
+        "world_lifetime": false
+      }
+    }
+  },
+  "prefabs": {
+    "lighting:building_light": "Prefabs/building_light.json"
+  }
+}

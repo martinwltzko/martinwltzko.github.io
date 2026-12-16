@@ -1,0 +1,55 @@
+{
+  "asset_meta": {
+    "51284141-b0a7-48d9-8d1b-ab864520c2dc": {
+      "key": "menu:ui_settings",
+      "kind": "data",
+      "meta": "Scenes/settings.scene.json.meta",
+      "path": "Scenes/settings.scene.json"
+    },
+    "7191ee06-b194-4deb-9dbc-7ca4270ecfa9": {
+      "key": "menu:ui_loading",
+      "kind": "data",
+      "meta": "Scenes/loading.scene.json.meta",
+      "path": "Scenes/loading.scene.json"
+    },
+    "78cf64ad-ef75-4b15-ab01-6912d664ba42": {
+      "key": "menu:ui_servers",
+      "kind": "data",
+      "meta": "Scenes/servers.scene.json.meta",
+      "path": "Scenes/servers.scene.json"
+    },
+    "80bf042a-9155-422f-a999-65260f25d311": {
+      "key": "menu:ui_pause",
+      "kind": "data",
+      "meta": "Scenes/pause.scene.json.meta",
+      "path": "Scenes/pause.scene.json"
+    },
+    "b73e0a5c-9d42-4f61-bc38-15ea7d902c84": {
+      "key": "menu:ui_saves",
+      "kind": "data",
+      "meta": "Scenes/saves.scene.json.meta",
+      "path": "Scenes/saves.scene.json"
+    },
+    "c041d695-af13-4f02-8628-00c764bd7869": {
+      "key": "menu:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    },
+    "d1666d7e-9e76-4f85-a08b-1d50cda85fc2": {
+      "key": "menu:ui_main_menu",
+      "kind": "data",
+      "meta": "Scenes/main_menu.scene.json.meta",
+      "path": "Scenes/main_menu.scene.json"
+    }
+  },
+  "data": {
+    "menu:ui": "ui.json",
+    "menu:ui_loading": "Scenes/loading.scene.json",
+    "menu:ui_main_menu": "Scenes/main_menu.scene.json",
+    "menu:ui_pause": "Scenes/pause.scene.json",
+    "menu:ui_saves": "Scenes/saves.scene.json",
+    "menu:ui_servers": "Scenes/servers.scene.json",
+    "menu:ui_settings": "Scenes/settings.scene.json"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "asset_meta": {
+    "3f0c6a11-9b47-4c2e-8d55-71a20e6c9f34": {
+      "key": "enemy:spawns",
+      "kind": "data",
+      "meta": "spawns.json.meta",
+      "path": "spawns.json"
+    },
+    "8a437d10-5b1b-4f51-9d28-2e1ef5050d03": {
+      "key": "enemy:enemy",
+      "kind": "prefab",
+      "meta": "Prefabs/enemy.json.meta",
+      "path": "Prefabs/enemy.json",
+      "placeable": {
+        "name": "Enemy",
+        "world_lifetime": false
+      }
+    },
+    "c5bc4787-d6b2-4d7d-8c1d-948904bfe94c": {
+      "key": "enemy:crawler_animations",
+      "kind": "data",
+      "meta": "Textures/crawler.json.meta",
+      "path": "Textures/crawler.json"
+    },
+    "e46ad794-1fba-42cc-80f7-5dc8bff95154": {
+      "key": "enemy:crawler",
+      "kind": "texture",
+      "meta": "Textures/crawler.png.meta",
+      "path": "Textures/crawler.png"
+    }
+  },
+  "data": {
+    "enemy:crawler_animations": "Textures/crawler.json",
+    "enemy:spawns": "spawns.json"
+  },
+  "prefabs": {
+    "enemy:enemy": "Prefabs/enemy.json"
+  },
+  "textures": {
+    "enemy:crawler": "Textures/crawler.png"
+  }
+}

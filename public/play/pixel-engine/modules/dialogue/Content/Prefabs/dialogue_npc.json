@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "dialogue_npc",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "project:character_sheet", "layer": 2 },
+        { "type": "sprite_frame", "atlas_key": "project:character_animations", "frame_name": "Idle" },
+        {
+          "type": "resource_request",
+          "intent": "preload",
+          "keys": ["project:character_animations", "dialogue:seeker_dialogue"]
+        },
+        { "type": "dialogue", "source": "dialogue:seeker_dialogue", "node": "SeekerNpc" },
+        { "type": "collider", "kind": "trigger", "half_extents": [0.5, 0.75] },
+        { "type": "script", "script": "interaction:interactable", "fields": { "promptOffsetY": 1.0 } },
+        { "type": "script", "script": "dialogue:dialogue-flow", "fields": {} }
+      ]
+    }
+  ]
+}

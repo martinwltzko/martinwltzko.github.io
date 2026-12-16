@@ -1,0 +1,20 @@
+{
+  "asset_meta": {
+    "a1d8f18d-bc05-49c3-b60f-061040248206": {
+      "key": "hud:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    },
+    "de71d5c1-5aaa-4bfc-99f9-04d90d42fb34": {
+      "key": "hud:ui_hud",
+      "kind": "data",
+      "meta": "Scenes/hud.scene.json.meta",
+      "path": "Scenes/hud.scene.json"
+    }
+  },
+  "data": {
+    "hud:ui": "ui.json",
+    "hud:ui_hud": "Scenes/hud.scene.json"
+  }
+}

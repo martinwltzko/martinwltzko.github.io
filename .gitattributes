@@ -1,0 +1,2 @@
+# Built game packages are copied byte for byte: the page checks file hashes.
+public/play/** -text

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "components": [
+    "inventory:InventorySlots"
+  ],
+  "requests": [
+    "ui-slot-click",
+    "ui-return-carried",
+    "build-spend",
+    "build-refund"
+  ]
+}

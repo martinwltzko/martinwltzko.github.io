@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "slider",
+      "components": [
+        { "type": "ui_component" },
+        { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "size": [120, 18] },
+        { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+        { "type": "ui_slider", "value": 0.0 },
+        { "type": "ui_button" },
+        { "type": "ui_interactable", "accepts": ["hover", "drag", "down"] }
+      ]
+    }
+  ]
+}

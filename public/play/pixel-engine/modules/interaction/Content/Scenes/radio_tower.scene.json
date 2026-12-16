@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "project:ui_crt"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "radio_tower",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "pixel_scale_centered": true,
+          "visible": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "radio_panel",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "center", "pivot": [0.5, 0.5], "anchored_position": [0, 0], "size": [250, 170] },
+                  { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "radio_scope",
+                          "components": [
+                            { "type": "ui_component" },
+                            { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [10, 10], "size": [150, 150] },
+                            { "type": "ui_image" },
+                            { "type": "ui_material", "shader_key": "project:ui_crt" },
+                            { "type": "script", "script": "interaction:radio-scope" }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

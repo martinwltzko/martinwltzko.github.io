@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "sources": [
+    "world/clock",
+    "world/place",
+    "world/biome",
+    "world/surveyed"
+  ],
+  "screens": [
+    {
+      "channel": "hud",
+      "document": "hud:ui_hud",
+      "stack": "overlay",
+      "close_on_cancel": false,
+      "hidden_by_exclusive": true,
+      "layer": 100
+    }
+  ],
+  "controllers": [
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "hud:hud"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+﻿{
+  "version": 1,
+  "entities": [
+    {
+      "name": "capillary",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "world-default:tree_capillary", "layer": -10, "pivot": [0.5, 1.0] }
+      ]
+    }
+  ]
+}

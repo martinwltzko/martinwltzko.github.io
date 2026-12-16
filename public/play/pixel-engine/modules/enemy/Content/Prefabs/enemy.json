@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "enemy",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "type": "sprite",
+          "texture_key": "enemy:crawler",
+          "layer": 1,
+          "pivot": [0.5, 0.5]
+        },
+        {
+          "type": "resource_request",
+          "intent": "preload",
+          "keys": ["enemy:crawler", "enemy:crawler_animations"]
+        },
+        {
+          "type": "animation_library_ref",
+          "data_key": "enemy:crawler_animations"
+        },
+        {
+          "type": "collider",
+          "shape": "circle",
+          "radius": 0.35,
+          "offset": [0.0, -0.08],
+          "character": true
+        },
+        {
+          "type": "kinematic_body"
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:Health",
+          "Max": 3.0,
+          "Current": 3.0
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:Faction",
+          "Value": 2
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:LocomotionState",
+          "Velocity": [0.0, 0.0],
+          "Grounded": false,
+          "Swimming": false,
+          "Submerged": false,
+          "Facing": 1.0
+        },
+        {
+          "type": "script",
+          "script": "combat:damage-receiver",
+          "fields": {}
+        },
+        {
+          "type": "script",
+          "script": "combat:melee-attacker",
+          "fields": {
+            "damage": 1.0,
+            "attackRadius": 0.5,
+            "attackReach": 0.45,
+            "attackCooldown": 0.9
+          }
+        },
+        {
+          "type": "script",
+          "script": "enemy:crawler",
+          "fields": {}
+        },
+        {
+          "type": "script",
+          "script": "enemy:enemy",
+          "fields": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "data": {
+    "project:placeable_prefabs": "config/placeable_prefabs.json",
+    "project:placeable_prefabs_generated": "config/placeable_prefabs.generated.json"
+  }
+}

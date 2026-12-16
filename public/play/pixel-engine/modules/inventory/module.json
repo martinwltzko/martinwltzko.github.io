@@ -1,0 +1,10 @@
+{
+  "dependencies": [
+    "common-content",
+    "gameplay-core",
+    "interaction"
+  ],
+  "display_name": "Inventory",
+  "format": 1,
+  "id": "inventory"
+}

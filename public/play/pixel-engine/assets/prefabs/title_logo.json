@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "logo_sprite",
+      "components": [
+        { "type": "transform", "position": [0.0, 1.6] },
+        { "type": "sprite", "texture_key": "project:logo", "layer": 1 },
+        { "type":  "water_reflection" },
+        { "type":  "sprite_material", "unlit": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "geyser",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "sprite", "texture_key": "geyser:geyser", "layer": -10, "pivot": [0.5, 0.5] },
+        {
+          "type": "resource_request",
+          "intent": "preload",
+          "keys": ["geyser:geyser_animations"]
+        },
+        { "type": "animation_library_ref", "data_key": "geyser:geyser_animations" },
+        {
+          "type": "valve",
+          "source": "main",
+          "target": "main",
+          "intake_offset": [-4, -4],
+          "intake_size": [8, 4],
+          "outlet_offset": [-1, -16],
+          "outlet_size": [2, 2],
+          "flow_rate": 510,
+          "open": true
+        },
+        { "type": "particle", "particle_key": "geyser:steam", "emit_offset": [0.0, 0.0] },
+        { "type": "audio_source", "group": "sfx" },
+        {
+          "type": "light",
+          "color": [0.64, 0.94, 0.93],
+          "intensity": 1.24,
+          "radius": 50.0,
+          "kind": { "kind": "point" },
+          "layer_falloff": 1
+        },
+        { "type": "script", "script": "geyser:geyser", "fields": {} }
+      ]
+    }
+  ]
+}

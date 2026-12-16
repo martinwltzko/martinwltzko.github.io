@@ -1,0 +1,10 @@
+{
+  "dependencies": [
+    "common-content",
+    "gameplay-core",
+    "world-default"
+  ],
+  "display_name": "Menu",
+  "format": 1,
+  "id": "menu"
+}

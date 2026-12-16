@@ -1,0 +1,44 @@
+{
+  "fluid": true,
+  "graph": {
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "color": [
+          89,
+          203,
+          236,
+          212
+        ],
+        "id": "rule0",
+        "input": "base",
+        "kind": "fill",
+        "seed": 0,
+        "variation": 0.03999999910593033
+      },
+      {
+        "color": [
+          167,
+          186,
+          246,
+          255
+        ],
+        "id": "rule1",
+        "input": "rule0",
+        "jitter": 0,
+        "kind": "top_cover",
+        "seed": 1,
+        "thickness": 2
+      },
+      {
+        "id": "out",
+        "input": "rule1",
+        "kind": "output"
+      }
+    ],
+    "v": 1
+  }
+}

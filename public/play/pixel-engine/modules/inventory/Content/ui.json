@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "screens": [
+    {
+      "channel": "inventory",
+      "document": "inventory:ui_inventory",
+      "layer": 102
+    },
+    {
+      "channel": "hotbar",
+      "document": "inventory:ui_hotbar",
+      "stack": "overlay",
+      "close_on_cancel": false,
+      "hidden_by_exclusive": true,
+      "layer": 100
+    },
+    {
+      "channel": "storage",
+      "document": "inventory:ui_storage",
+      "layer": 105
+    },
+    {
+      "channel": "corpse",
+      "document": "inventory:ui_corpse",
+      "layer": 106
+    }
+  ],
+  "controllers": [
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "inventory:inventory-screen",
+      "fields": {
+        "playerPanel": "inventory_panel",
+        "atlas": "ui",
+        "slotFrame": "Rounded-1-Border",
+        "iconAtlas": "project:items",
+        "tooltipFrame": "Rounded-0-Border",
+        "referenceWidth": 480.0,
+        "referenceHeight": 270.0
+      }
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "inventory:storage-screen",
+      "fields": {
+        "playerPanel": "storage_player_panel",
+        "farPanel": "storage_container_panel",
+        "atlas": "ui",
+        "slotFrame": "Rounded-1-Border",
+        "iconAtlas": "project:items",
+        "tooltipFrame": "Rounded-0-Border",
+        "referenceWidth": 480.0,
+        "referenceHeight": 270.0
+      }
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "inventory:corpse-screen",
+      "fields": {
+        "playerPanel": "corpse_player_panel",
+        "farPanel": "corpse_target_panel",
+        "atlas": "ui",
+        "slotFrame": "Rounded-1-Border",
+        "iconAtlas": "project:items",
+        "tooltipFrame": "Rounded-0-Border",
+        "referenceWidth": 480.0,
+        "referenceHeight": 270.0,
+        "buttonPanel": "corpse_player_panel",
+        "buttonX": 395.0,
+        "buttonY": 209.0,
+        "buttonWidth": 40.0,
+        "buttonHeight": 16.0,
+        "buttonLabel": "Dismantle",
+        "buttonFrame": "Rounded-0-Border"
+      }
+    }
+  ]
+}

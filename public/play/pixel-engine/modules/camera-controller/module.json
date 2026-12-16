@@ -1,0 +1,8 @@
+{
+  "dependencies": [
+    "gameplay-core"
+  ],
+  "display_name": "Camera Controller",
+  "format": 1,
+  "id": "camera-controller"
+}

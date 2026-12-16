@@ -1,0 +1,185 @@
+{
+  "asset_meta": {
+    "03f224a7-c846-4f71-9c27-e9182bb81ffe": {
+      "key": "world-default:tree_capillary_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/tree_capillary.json.meta",
+      "path": "Prefabs/tree_capillary.json",
+      "placeable": {
+        "name": "Capillary",
+        "world_lifetime": false
+      }
+    },
+    "03f81a15-4b79-49fd-8ecf-0353304cb5f5": {
+      "key": "world-default:grass_atlas",
+      "kind": "data",
+      "meta": "Textures/grass.json.meta",
+      "path": "Textures/grass.json"
+    },
+    "21849fac-abd9-4586-a611-a2ee86c6d190": {
+      "key": "world-default:pine_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/tree_pine.json.meta",
+      "path": "Prefabs/tree_pine.json",
+      "placeable": {
+        "name": "Pine",
+        "world_lifetime": false
+      }
+    },
+    "257cfc6b-571c-4699-8b08-10eee9ad3c9a": {
+      "key": "world-default:grass",
+      "kind": "texture",
+      "meta": "Textures/grass.png.meta",
+      "path": "Textures/grass.png"
+    },
+    "26833a21-4d71-4a43-8a16-fc1ba313ece0": {
+      "key": "world-default:tree_capillary_normal",
+      "kind": "texture",
+      "meta": "Textures/tree_capillary-normal.png.meta",
+      "path": "Textures/tree_capillary-normal.png"
+    },
+    "329e6ef3-e322-49da-a34a-acdaacbe162c": {
+      "key": "world-default:grass_reeds_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/grass_reeds.json.meta",
+      "path": "Prefabs/grass_reeds.json",
+      "placeable": {
+        "name": "Reeds",
+        "world_lifetime": false
+      }
+    },
+    "3532cc0b-e595-416d-85c2-0c537ea33a75": {
+      "key": "world-default:pine_atlas",
+      "kind": "data",
+      "meta": "Textures/pine.json.meta",
+      "path": "Textures/pine.json"
+    },
+    "3e83ce10-00d9-4655-ba94-4a475f122d35": {
+      "key": "world-default:grass_wide_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/grass_wide.json.meta",
+      "path": "Prefabs/grass_wide.json",
+      "placeable": {
+        "name": "Grass (wide)",
+        "world_lifetime": false
+      }
+    },
+    "3f0f5a0e-7a0c-4b0e-9a57-5f2f4a6a1c11": {
+      "key": "world-default:ui_help",
+      "kind": "data",
+      "meta": "Scenes/help.scene.json.meta",
+      "path": "Scenes/help.scene.json"
+    },
+    "3f62a957-803d-4bb1-ab19-c371746f1f49": {
+      "key": "world-default:water_lily",
+      "kind": "texture",
+      "meta": "Textures/water_lily.png.meta",
+      "path": "Textures/water_lily.png"
+    },
+    "41ab74bb-3061-44e9-a36f-f615882f752e": {
+      "key": "world-default:tree_capillary",
+      "kind": "texture",
+      "meta": "Textures/tree_capillary.png.meta",
+      "path": "Textures/tree_capillary.png"
+    },
+    "44ffd2b0-6350-45c2-94d1-30e895d3570c": {
+      "key": "world-default:tree_capillary",
+      "kind": "data",
+      "meta": "Textures/tree_capillary.json.meta",
+      "path": "Textures/tree_capillary.json"
+    },
+    "61b59531-a64c-47cf-84ce-e69d06355f59": {
+      "key": "world-default:grass_narrow_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/grass_narrow.json.meta",
+      "path": "Prefabs/grass_narrow.json",
+      "placeable": {
+        "name": "Grass (narrow)",
+        "world_lifetime": false
+      }
+    },
+    "76f33918-f5b0-495f-8c06-4311374de601": {
+      "key": "world-default:pine_normal",
+      "kind": "texture",
+      "meta": "Textures/pine-normal.png.meta",
+      "path": "Textures/pine-normal.png"
+    },
+    "7cfe6c26-4af9-4e4a-8763-29dcef736ebd": {
+      "key": "world-default:water_lily_atlas",
+      "kind": "data",
+      "meta": "Textures/water_lily.json.meta",
+      "path": "Textures/water_lily.json"
+    },
+    "8b39e55a-0e1c-419b-912d-b7d4b8686979": {
+      "key": "world-default:water_lily_big_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/water_lily_big.json.meta",
+      "path": "Prefabs/water_lily_big.json",
+      "placeable": {
+        "name": "Water lily (big)",
+        "world_lifetime": false
+      }
+    },
+    "a2573b19-df95-4d07-9058-9a310b05f9f7": {
+      "key": "world-default:water_lily_small_prefab",
+      "kind": "prefab",
+      "meta": "Prefabs/water_lily_small.json.meta",
+      "path": "Prefabs/water_lily_small.json",
+      "placeable": {
+        "name": "Water lily (small)",
+        "world_lifetime": false
+      }
+    },
+    "b5c5e6c2-4b3e-4f44-8b43-0d1f7e2c9a52": {
+      "key": "world-default:input",
+      "kind": "data",
+      "meta": "input.json.meta",
+      "path": "input.json"
+    },
+    "cff25029-2af3-4c2d-88e5-1e6e1c315227": {
+      "key": "world-default:ecology",
+      "kind": "data",
+      "meta": "ecology.json.meta",
+      "path": "ecology.json"
+    },
+    "d2adcb2c-8f53-4c92-aab1-43833f589dc9": {
+      "key": "world-default:pine",
+      "kind": "texture",
+      "meta": "Textures/pine.png.meta",
+      "path": "Textures/pine.png"
+    },
+    "dffb2c7b-15d0-4d2b-98a9-28e8db6f1d90": {
+      "key": "world-default:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    }
+  },
+  "data": {
+    "world-default:ecology": "ecology.json",
+    "world-default:grass_atlas": "Textures/grass.json",
+    "world-default:input": "input.json",
+    "world-default:pine_atlas": "Textures/pine.json",
+    "world-default:tree_capillary": "Textures/tree_capillary.json",
+    "world-default:ui": "ui.json",
+    "world-default:ui_help": "Scenes/help.scene.json",
+    "world-default:water_lily_atlas": "Textures/water_lily.json"
+  },
+  "prefabs": {
+    "world-default:grass_narrow_prefab": "Prefabs/grass_narrow.json",
+    "world-default:grass_reeds_prefab": "Prefabs/grass_reeds.json",
+    "world-default:grass_wide_prefab": "Prefabs/grass_wide.json",
+    "world-default:pine_prefab": "Prefabs/tree_pine.json",
+    "world-default:tree_capillary_prefab": "Prefabs/tree_capillary.json",
+    "world-default:water_lily_big_prefab": "Prefabs/water_lily_big.json",
+    "world-default:water_lily_small_prefab": "Prefabs/water_lily_small.json"
+  },
+  "textures": {
+    "world-default:grass": "Textures/grass.png",
+    "world-default:pine": "Textures/pine.png",
+    "world-default:pine_normal": "Textures/pine-normal.png",
+    "world-default:tree_capillary": "Textures/tree_capillary.png",
+    "world-default:tree_capillary_normal": "Textures/tree_capillary-normal.png",
+    "world-default:water_lily": "Textures/water_lily.png"
+  }
+}

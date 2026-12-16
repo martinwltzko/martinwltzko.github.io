@@ -1,0 +1,40 @@
+{
+  "asset_meta": {
+    "54ec17ed-6c5d-4bd7-80d5-7b7da2c7ef92": {
+      "key": "dialogue:dialogue_npc",
+      "kind": "prefab",
+      "meta": "Prefabs/dialogue_npc.json.meta",
+      "path": "Prefabs/dialogue_npc.json",
+      "placeable": {
+        "name": "Dialogue NPC",
+        "world_lifetime": false
+      }
+    },
+    "6a6e3aba-703f-4e26-ae77-f6896bc69b41": {
+      "key": "dialogue:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    },
+    "e4f29381-b1f4-454d-880c-1b2f077194d7": {
+      "key": "dialogue:ui_dialogue",
+      "kind": "data",
+      "meta": "Scenes/dialogue.scene.json.meta",
+      "path": "Scenes/dialogue.scene.json"
+    },
+    "f6af9c83-3010-42f6-bd74-8dce88dd34cd": {
+      "key": "dialogue:seeker_dialogue",
+      "kind": "data",
+      "meta": "Dialogue/seeker.yarn.meta",
+      "path": "Dialogue/seeker.yarn"
+    }
+  },
+  "data": {
+    "dialogue:seeker_dialogue": "Dialogue/seeker.yarn",
+    "dialogue:ui": "ui.json",
+    "dialogue:ui_dialogue": "Scenes/dialogue.scene.json"
+  },
+  "prefabs": {
+    "dialogue:dialogue_npc": "Prefabs/dialogue_npc.json"
+  }
+}

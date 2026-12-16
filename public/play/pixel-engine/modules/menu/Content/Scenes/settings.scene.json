@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "settings",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "pixel_scale_centered": true,
+          "visible": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "name": "panel",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [130, 35], "size": [220, 200] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "title",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [240, 53], "size": [0, 0] },
+                    { "type": "ui_text", "text": "Settings", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "center" }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "audio_tab",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [174, 76], "size": [64, 20] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    { "type": "ui_action", "action": "settings/tab_audio" },
+                    { "type": "script", "script": "menu:settings-tab", "fields": { "activeSource": "settings/tab/audio_visible" } },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                              { "type": "ui_text", "text": "Audio", "pixel_height": 8, "color": [0, 0, 0, 1] }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "video_tab",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [242, 76], "size": [64, 20] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    { "type": "ui_action", "action": "settings/tab_video" },
+                    { "type": "script", "script": "menu:settings-tab", "fields": { "activeSource": "settings/tab/video_visible" } },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                              { "type": "ui_text", "text": "Video", "pixel_height": 8, "color": [0, 0, 0, 1] }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "audio_group",
+                  "components": [
+                    { "type": "ui_component", "visible": true },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [0, 0], "size": [0, 0] },
+                    { "type": "ui_binding", "source": "settings/tab/audio_visible", "target": "visible" },
+                    {
+                      "type": "child_prefab",
+                      "prefab": [
+                        {
+                          "entities": [
+                            {
+                              "name": "master_label",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [152, 108], "size": [0, 0] },
+                                { "type": "ui_text", "text": "Master", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "left" }
+                              ]
+                            },
+                            {
+                              "name": "master_slider",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [206, 103], "size": [120, 18] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_slider", "value": 0.0, "fill_color": [0.19607843, 0.8039216, 0.19607843, 1] },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "drag", "down"] },
+                                { "type": "ui_binding", "source": "settings/volume/master", "target": "slider" }
+                              ]
+                            },
+                            {
+                              "name": "master_value",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [332, 112], "size": [0, 0] },
+                                { "type": "ui_text", "text": "0%", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "center" },
+                                { "type": "ui_binding", "source": "settings/volume/master_label", "target": "text" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "music_label",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [152, 138], "size": [0, 0] },
+                                { "type": "ui_text", "text": "Music", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "left" }
+                              ]
+                            },
+                            {
+                              "name": "music_slider",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [206, 133], "size": [120, 18] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_slider", "value": 0.0, "fill_color": [0.19607843, 0.8039216, 0.19607843, 1] },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "drag", "down"] },
+                                { "type": "ui_binding", "source": "settings/volume/music", "target": "slider" }
+                              ]
+                            },
+                            {
+                              "name": "music_value",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [332, 142], "size": [0, 0] },
+                                { "type": "ui_text", "text": "0%", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "center" },
+                                { "type": "ui_binding", "source": "settings/volume/music_label", "target": "text" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "sound_label",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [152, 168], "size": [0, 0] },
+                                { "type": "ui_text", "text": "Sound", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "left" }
+                              ]
+                            },
+                            {
+                              "name": "sound_slider",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [206, 163], "size": [120, 18] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_slider", "value": 0.0, "fill_color": [0.19607843, 0.8039216, 0.19607843, 1] },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "drag", "down"] },
+                                { "type": "ui_binding", "source": "settings/volume/sfx", "target": "slider" }
+                              ]
+                            },
+                            {
+                              "name": "sound_value",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [332, 172], "size": [0, 0] },
+                                { "type": "ui_text", "text": "0%", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "center" },
+                                { "type": "ui_binding", "source": "settings/volume/sfx_label", "target": "text" }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "video_group",
+                  "components": [
+                    { "type": "ui_component", "visible": false },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [0, 0], "size": [0, 0] },
+                    { "type": "ui_binding", "source": "settings/tab/video_visible", "target": "visible" },
+                    {
+                      "type": "child_prefab",
+                      "prefab": [
+                        {
+                          "entities": [
+                            {
+                              "name": "fullscreen_toggle",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [165, 100], "size": [150, 24] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                                { "type": "ui_action", "action": "settings/toggle_fullscreen" },
+                                {
+                                  "type": "child_prefab",
+                                  "prefab": {
+                                    "entities": [
+                                      {
+                                        "name": "label",
+                                        "components": [
+                                          { "type": "ui_component" },
+                                          { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                                          { "type": "ui_text", "text": "Fullscreen: Off", "pixel_height": 8, "color": [0, 0, 0, 1] },
+                                          { "type": "ui_binding", "source": "settings/label/fullscreen", "target": "text" }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "pixelize_toggle",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [165, 128], "size": [150, 24] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                                { "type": "ui_action", "action": "settings/toggle_pixelize" },
+                                {
+                                  "type": "child_prefab",
+                                  "prefab": {
+                                    "entities": [
+                                      {
+                                        "name": "label",
+                                        "components": [
+                                          { "type": "ui_component" },
+                                          { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                                          { "type": "ui_text", "text": "Pixelize: Off", "pixel_height": 8, "color": [0, 0, 0, 1] },
+                                          { "type": "ui_binding", "source": "settings/label/pixelize", "target": "text" }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "light_toggle",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [165, 156], "size": [150, 24] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                                { "type": "ui_action", "action": "settings/toggle_light" },
+                                {
+                                  "type": "child_prefab",
+                                  "prefab": {
+                                    "entities": [
+                                      {
+                                        "name": "label",
+                                        "components": [
+                                          { "type": "ui_component" },
+                                          { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                                          { "type": "ui_text", "text": "Dynamic Light: On", "pixel_height": 8, "color": [0, 0, 0, 1] },
+                                          { "type": "ui_binding", "source": "settings/label/light", "target": "text" }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "quality_toggle",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [165, 184], "size": [150, 24] },
+                                { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                                { "type": "ui_button" },
+                                { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                                { "type": "ui_action", "action": "settings/toggle_quality" },
+                                {
+                                  "type": "child_prefab",
+                                  "prefab": {
+                                    "entities": [
+                                      {
+                                        "name": "label",
+                                        "components": [
+                                          { "type": "ui_component" },
+                                          { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                                          { "type": "ui_text", "text": "Light Quality: High", "pixel_height": 8, "color": [0, 0, 0, 1] },
+                                          { "type": "ui_binding", "source": "settings/label/quality", "target": "text" }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "name": "back",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [199, 209], "size": [82, 24] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    { "type": "ui_button" },
+                    { "type": "ui_interactable", "accepts": ["hover", "click"] },
+                    { "type": "ui_action", "action": "settings/back" },
+                    {
+                      "type": "child_prefab",
+                      "prefab": {
+                        "entities": [
+                          {
+                            "name": "label",
+                            "components": [
+                              { "type": "ui_component" },
+                              { "type": "ui_rect", "match_parent_width": true, "match_parent_height": true },
+                              { "type": "ui_text", "text": "Back", "pixel_height": 8, "color": [0, 0, 0, 1] }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "asset_meta": {
+    "08126911-684f-4940-87f1-ccf87627a3ca": {
+      "key": "inventory:session",
+      "kind": "data",
+      "meta": "session.json.meta",
+      "path": "session.json"
+    },
+    "1713290f-2c4a-4b11-a77c-23351ba6b8d5": {
+      "key": "inventory:ui_corpse",
+      "kind": "data",
+      "meta": "Scenes/corpse.scene.json.meta",
+      "path": "Scenes/corpse.scene.json"
+    },
+    "49698dd9-4d48-44e6-944f-77e972c52354": {
+      "key": "inventory:items",
+      "kind": "data",
+      "meta": "items.json.meta",
+      "path": "items.json"
+    },
+    "7b372842-8c0e-4989-b8ce-1e548b74a48f": {
+      "key": "inventory:item_objects",
+      "kind": "data",
+      "meta": "item_objects.json.meta",
+      "path": "item_objects.json"
+    },
+    "8eae24ff-154f-4ab5-ba16-ed6eabbd160e": {
+      "key": "inventory:ui_inventory",
+      "kind": "data",
+      "meta": "Scenes/inventory.scene.json.meta",
+      "path": "Scenes/inventory.scene.json"
+    },
+    "a81d612c-87db-43a2-9612-ab8b47051f2c": {
+      "key": "inventory:storage_container",
+      "kind": "prefab",
+      "meta": "Prefabs/storage_container.json.meta",
+      "path": "Prefabs/storage_container.json",
+      "placeable": {
+        "name": "Storage container",
+        "world_lifetime": false
+      }
+    },
+    "b2aacada-d1b7-425c-ae77-415b74e6da79": {
+      "key": "inventory:ui_hotbar",
+      "kind": "data",
+      "meta": "Scenes/hotbar.scene.json.meta",
+      "path": "Scenes/hotbar.scene.json"
+    },
+    "d317f55d-bb79-413d-8b1e-4b3726922f87": {
+      "key": "inventory:input",
+      "kind": "data",
+      "meta": "input.json.meta",
+      "path": "input.json"
+    },
+    "ea41f482-80fc-451c-aab3-d09b1168af9e": {
+      "key": "inventory:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    },
+    "ee704055-fcb6-49d5-ad10-82df7cace21a": {
+      "key": "inventory:ui_storage",
+      "kind": "data",
+      "meta": "Scenes/storage.scene.json.meta",
+      "path": "Scenes/storage.scene.json"
+    }
+  },
+  "data": {
+    "inventory:input": "input.json",
+    "inventory:item_objects": "item_objects.json",
+    "inventory:items": "items.json",
+    "inventory:session": "session.json",
+    "inventory:ui": "ui.json",
+    "inventory:ui_corpse": "Scenes/corpse.scene.json",
+    "inventory:ui_hotbar": "Scenes/hotbar.scene.json",
+    "inventory:ui_inventory": "Scenes/inventory.scene.json",
+    "inventory:ui_storage": "Scenes/storage.scene.json"
+  },
+  "prefabs": {
+    "inventory:storage_container": "Prefabs/storage_container.json"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "grass_reed",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "layer": 10,
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "texture_key": "world-default:grass",
+          "type": "sprite"
+        },
+        {
+          "atlas_key": "world-default:grass_atlas",
+          "frame_name": "reeds",
+          "type": "sprite_frame"
+        },
+        {
+          "auto_weights_baked": true,
+          "control_points": [
+            [
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.53125
+            ]
+          ],
+          "influence_radius": 0.5,
+          "legacy_ribbon": false,
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "spines": [],
+          "type": "spline_pose"
+        },
+        {
+          "half_extents": [
+            0.7,
+            0.8
+          ],
+          "kind": "trigger",
+          "offset": [
+            0.0,
+            0.2
+          ],
+          "shape": "rectangle",
+          "type": "collider"
+        },
+        {
+          "type": "script",
+          "script": "world-default:flora-spring",
+          "fields": {
+            "impulseStrength": 1.5,
+            "stiffness": 32.0,
+            "damping": 6.0,
+            "maxDisplacement": 0.45,
+            "bendExponent": 1.6,
+            "minimumSpeed": 0.4,
+            "fullImpulseSpeed": 2.5,
+            "currentStrength": 0.35,
+            "currentBendExponent": 2.0
+          }
+        }
+      ]
+    }
+  ]
+}

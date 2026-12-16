@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "gameplay-core",
+    "player-controller"
+  ],
+  "display_name": "Combat",
+  "format": 1,
+  "id": "combat"
+}

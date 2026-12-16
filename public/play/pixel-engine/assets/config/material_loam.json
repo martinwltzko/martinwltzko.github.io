@@ -1,0 +1,53 @@
+{
+  "rules": [
+    {
+      "color": [
+        58,
+        44,
+        32,
+        255
+      ],
+      "kind": "fill",
+      "variation": 0.05999999865889549
+    },
+    {
+      "kind": "depth_tint",
+      "max_darken": 0.2800000011920929,
+      "range": 96
+    },
+    {
+      "color": [
+        76,
+        58,
+        38,
+        255
+      ],
+      "jitter": 2,
+      "kind": "top_cover",
+      "thickness": 8
+    },
+    {
+      "color": [
+        96,
+        124,
+        58,
+        255
+      ],
+      "jitter": 2,
+      "kind": "top_cover",
+      "thickness": 3
+    },
+    {
+      "color": [
+        126,
+        160,
+        72,
+        255
+      ],
+      "jitter": 1,
+      "kind": "top_cover",
+      "thickness": 1
+    }
+  ],
+  "solid": true
+}

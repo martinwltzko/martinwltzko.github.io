@@ -1,0 +1,21 @@
+{
+  "actions": {
+    "build_cancel": {
+      "keys": [
+        "Escape",
+        "KeyX"
+      ]
+    },
+    "build_erase": {
+      "keys": [
+        "ShiftLeft"
+      ]
+    },
+    "build_knob_remove": {
+      "keys": [
+        "KeyX"
+      ]
+    }
+  },
+  "format": 1
+}

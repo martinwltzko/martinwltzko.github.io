@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "player",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "project:character_sheet", "layer": 2 },
+        { "type": "water_reflection" },
+        {
+          "type": "resource_request",
+          "intent": "preload",
+          "keys": ["project:character_animations", "project:bait"]
+        },
+        { "type": "animation_library_ref", "data_key": "project:character_animations" },
+        {
+          "type": "collider",
+          "shape": "capsule",
+          "half_height": 0.25,
+          "radius": 0.2,
+          "offset": [0.0, -0.25],
+          "character": true
+        },
+        { "type": "kinematic_body" },
+        {
+          "type": "radiance_occluder",
+          "half_height": 0.25,
+          "radius": 0.2,
+          "offset": [0.0, -0.25]
+        },
+        { "type": "component", "component": "gameplay-core:PlayerIdentity", "Active": true },
+        { "type": "component", "component": "gameplay-core:CameraTarget", "Active": true },
+        { "type": "component", "component": "gameplay-core:Health", "Max": 100.0, "Current": 100.0 },
+        { "type": "component", "component": "gameplay-core:LocomotionState", "Velocity": [0.0, 0.0], "Grounded": false, "Swimming": false, "Facing": 1.0 },
+        { "type": "audio_source" },
+        { "type": "inventory_source_ref", "data_key": "project:player_inventory" },
+        { "type": "component", "component": "inventory:InventorySlots", "Count": 32 },
+        { "type": "component", "component": "inventory:Wallet", "Currency": 10 },
+        { "type": "script", "script": "player-controller:player-input", "fields": {} },
+        { "type": "script", "script": "player-controller:player-controller", "fields": { "groundSnapDistance": 0.3 } },
+        { "type": "script", "script": "player-controller:landing-bob", "fields": {} },
+        { "type": "script", "script": "player-controller:water-fx", "fields": {} },
+        { "type": "script", "script": "player-controller:player-animation", "fields": {} },
+        { "type": "script", "script": "interaction:interaction-seeker", "fields": {} },
+        { "type": "script", "script": "inventory:inventory-session", "fields": {} },
+        { "type": "script", "script": "inventory:hotbar", "fields": {} },
+        { "type": "script", "script": "building:build-tool", "fields": {} },
+        { "type": "script", "script": "hud:pickup-hints", "fields": {} },
+        { "type": "script", "script": "hud:health-hud", "fields": {} },
+        { "type": "script", "script": "hud:place-hud", "fields": {} },
+        { "type": "script", "script": "survival:player-death", "fields": {} },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "player_lantern",
+                "components": [
+                  { "type": "transform" },
+                  {
+                    "type": "script",
+                    "script": "player-controller:player-lantern",
+                    "fields": { "localOffsetX": 0.0, "localOffsetY": 0.0 }
+                  },
+                  {
+                    "type": "light",
+                    "color": [1.0, 0.65, 0.1],
+                    "intensity": 1.0,
+                    "radius": 5,
+                    "kind": { "kind": "point" },
+                    "layer_falloff": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "oil_generator",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "sprite", "texture_key": "common-content:contraptions", "layer": -10 },
+        { "type": "sprite_frame", "atlas_key": "common-content:contraptions_atlas", "frame_name": "building.generator.oil" },
+        { "type": "particle", "particle_key": "building:smoke", "emit_offset": [0.0, 0.5] },
+        {
+          "type": "script",
+          "script": "building:smoke-when-wet",
+          "fields": { "probeOffsetX": 0.0, "probeOffsetY": -0.5, "wetThreshold": 0.0 }
+        }
+      ]
+    }
+  ]
+}

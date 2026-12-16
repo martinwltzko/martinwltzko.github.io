@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "outline_demo",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "sprite", "texture_key": "project:debug_sheet", "layer": 0 },
+        { "type": "sprite_frame", "atlas_key": "project:debug_sheet", "frame_name": "Square" },
+        { "type": "sprite_material", "shader_key": "project:sprite_outline" },
+        { "type": "script", "script": "gameplay-core:outline-cycle", "fields": { "speed": 2.0 } }
+      ]
+    }
+  ]
+}

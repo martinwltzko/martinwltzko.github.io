@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "interaction_prompt",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "pixel_scale_centered": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "name": "prompt_panel",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [0, 0], "size": [13, 13] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    { "type": "ui_world_anchor", "offset": [-6.5, -6.5] },
+                    { "type": "script", "script": "interaction:prompt-badge" },
+                    {
+                      "type": "child_prefab",
+                      "prefab": [
+                        {
+                          "entities": [
+                            {
+                              "name": "prompt_key",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [6.5, 6.5], "size": [0, 0] },
+                                { "type": "ui_text", "text": "E", "pixel_height": 8, "color": [0, 0, 0, 1], "align": "center" }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

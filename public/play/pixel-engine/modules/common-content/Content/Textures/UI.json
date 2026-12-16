@@ -1,0 +1,80 @@
+{ "frames": {
+   "Rounded-4": {
+    "frame": { "x": 2, "y": 2, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "Rounded-2": {
+    "frame": { "x": 2, "y": 20, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "Rounded-1": {
+    "frame": { "x": 2, "y": 38, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "Rounded-0": {
+    "frame": { "x": 2, "y": 56, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "blank": {
+    "frame": { "x": 2, "y": 74, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "Rounded-1-Border": {
+    "frame": { "x": 2, "y": 92, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   },
+   "Rounded-0-Border": {
+    "frame": { "x": 2, "y": 110, "w": 16, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 },
+    "sourceSize": { "w": 16, "h": 16 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.17.2-x64",
+  "image": "UI.png",
+  "format": "RGBA8888",
+  "size": { "w": 20, "h": 128 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "Rounded-4", "opacity": 255, "blendMode": "normal" },
+   { "name": "Rounded-2", "opacity": 255, "blendMode": "normal" },
+   { "name": "Rounded-1", "opacity": 255, "blendMode": "normal" },
+   { "name": "Rounded-0", "opacity": 255, "blendMode": "normal" },
+   { "name": "blank", "opacity": 255, "blendMode": "normal" },
+   { "name": "Rounded-1-Border", "opacity": 255, "blendMode": "normal" },
+   { "name": "Rounded-0-Border", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

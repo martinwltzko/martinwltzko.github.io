@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "player",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "type": "sprite",
+          "texture_key": "project:character_sheet",
+          "layer": 2
+        },
+        {
+          "type": "collider",
+          "shape": "capsule",
+          "half_height": 0.25,
+          "radius": 0.2,
+          "offset": [
+            0.0,
+            -0.25
+          ],
+          "character": true
+        },
+        {
+          "type": "kinematic_body"
+        },
+        {
+          "type": "audio_source"
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:PlayerIdentity",
+          "Active": true
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:CameraTarget",
+          "Active": true
+        },
+        {
+          "type": "component",
+          "component": "gameplay-core:LocomotionState",
+          "Velocity": [
+            0.0,
+            0.0
+          ],
+          "Grounded": false,
+          "Swimming": false,
+          "Facing": 1.0
+        },
+        {
+          "type": "script",
+          "script": "player-controller:player-input",
+          "fields": {}
+        },
+        {
+          "type": "script",
+          "script": "player-controller:player-controller",
+          "fields": {
+            "groundSnapDistance": 0.3
+          }
+        },
+        {
+          "type": "script",
+          "script": "player-controller:landing-bob",
+          "fields": {}
+        },
+        {
+          "type": "script",
+          "script": "player-controller:water-fx",
+          "fields": {}
+        },
+        {
+          "type": "script",
+          "script": "player-controller:player-animation",
+          "fields": {}
+        }
+      ]
+    }
+  ]
+}

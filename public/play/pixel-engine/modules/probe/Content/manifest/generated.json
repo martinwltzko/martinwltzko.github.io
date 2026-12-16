@@ -1,0 +1,43 @@
+{
+  "asset_meta": {
+    "26610caa-4226-44e6-8021-89529b16e1e9": {
+      "key": "probe:grass_reskin",
+      "kind": "texture",
+      "meta": "Textures/grass_reskin.png.meta",
+      "path": "Textures/grass_reskin.png"
+    },
+    "5fa42129-8c02-4d94-9561-db4984094612": {
+      "key": "probe:materials",
+      "kind": "data",
+      "meta": "materials.json.meta",
+      "path": "materials.json"
+    },
+    "901d8914-0b45-43bf-a1d4-7efcb43b6bab": {
+      "key": "probe:overrides",
+      "kind": "data",
+      "meta": "overrides.json.meta",
+      "path": "overrides.json"
+    },
+    "a173c915-13ab-44a0-a89f-c6089348a3a0": {
+      "key": "probe:material_slime",
+      "kind": "data",
+      "meta": "Config/material_slime.json.meta",
+      "path": "Config/material_slime.json"
+    },
+    "b54589a5-3a96-4d5d-a552-c17f12739ea9": {
+      "key": "probe:ecology",
+      "kind": "data",
+      "meta": "ecology.json.meta",
+      "path": "ecology.json"
+    }
+  },
+  "data": {
+    "probe:ecology": "ecology.json",
+    "probe:material_slime": "Config/material_slime.json",
+    "probe:materials": "materials.json",
+    "probe:overrides": "overrides.json"
+  },
+  "textures": {
+    "probe:grass_reskin": "Textures/grass_reskin.png"
+  }
+}

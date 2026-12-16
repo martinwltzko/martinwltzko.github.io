@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "spawns": [
+    {
+      "id": "crawler",
+      "prefab": "enemy:enemy",
+      "biomes": [],
+      "density_per_mille": 3000,
+      "group_min": 1,
+      "group_max": 2,
+      "enabled": true
+    }
+  ]
+}

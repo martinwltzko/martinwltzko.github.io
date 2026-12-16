@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "dock_panel",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.90625] },
+        { "type": "sprite", "texture_key": "project:dock_panel", "layer": 1 }
+      ]
+    }
+  ]
+}

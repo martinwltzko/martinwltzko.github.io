@@ -1,0 +1,10 @@
+{
+  "dependencies": [
+    "gameplay-core",
+    "interaction",
+    "inventory"
+  ],
+  "display_name": "Survival",
+  "format": 1,
+  "id": "survival"
+}

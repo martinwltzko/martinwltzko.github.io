@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "screens": [
+    {
+      "channel": "interaction_prompt",
+      "document": "interaction:ui_interaction_prompt",
+      "stack": "overlay",
+      "close_on_cancel": false,
+      "hidden_by_exclusive": true,
+      "layer": 81
+    },
+    {
+      "channel": "radio_tower",
+      "document": "interaction:ui_radio_tower",
+      "layer": 112
+    }
+  ],
+  "controllers": [
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "interaction:interaction-prompt"
+    }
+  ]
+}

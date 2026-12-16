@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "actions": {
+    "interact": {
+      "keys": [
+        "KeyE"
+      ]
+    },
+    "jump": {
+      "keys": [
+        "Space"
+      ]
+    },
+    "move_down": {
+      "keys": [
+        "KeyS"
+      ]
+    },
+    "move_left": {
+      "keys": [
+        "KeyA"
+      ]
+    },
+    "move_right": {
+      "keys": [
+        "KeyD"
+      ]
+    },
+    "move_up": {
+      "keys": [
+        "KeyW"
+      ]
+    }
+  }
+}

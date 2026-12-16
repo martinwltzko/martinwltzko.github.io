@@ -1,0 +1,112 @@
+{
+  "ItemObjects": [
+    {
+      "itemID": "fish.common",
+      "localisedNameKey": "Fish",
+      "localisedDescriptionKey": "Common fish",
+      "stackSize": 999,
+      "price": 2,
+      "category": 1,
+      "textureKey": "item.fish.common"
+    },
+    {
+      "itemID": "oil",
+      "localisedNameKey": "Oil",
+      "localisedDescriptionKey": "Oil",
+      "stackSize": 999,
+      "price": 30,
+      "category": 3,
+      "textureKey": "item.oil"
+    },
+    {
+      "itemID": "material.dirt",
+      "localisedNameKey": "Dirt",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.dirt"
+    },
+    {
+      "itemID": "material.rock",
+      "localisedNameKey": "Rock",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.rock"
+    },
+    {
+      "itemID": "material.sand",
+      "localisedNameKey": "Sand",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.sand"
+    },
+    {
+      "itemID": "material.water",
+      "localisedNameKey": "Water",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.water"
+    },
+    {
+      "itemID": "material.glow_crystal",
+      "localisedNameKey": "Glow Crystal",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.glow_crystal"
+    },
+    {
+      "itemID": "material.leaves",
+      "localisedNameKey": "Leaves",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.leaves"
+    },
+    {
+      "itemID": "material.clay",
+      "localisedNameKey": "Clay",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.clay"
+    },
+    {
+      "itemID": "material.loam",
+      "localisedNameKey": "Loam",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.loam"
+    },
+    {
+      "itemID": "material.peat",
+      "localisedNameKey": "Peat",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.peat"
+    },
+    {
+      "itemID": "material.glow_blue",
+      "localisedNameKey": "Glow Blue",
+      "localisedDescriptionKey": "Terrain material. One square metre is 16x16 pixels.",
+      "stackSize": 999,
+      "price": 1,
+      "category": 2,
+      "textureKey": "material.glow_blue"
+    }
+  ]
+}

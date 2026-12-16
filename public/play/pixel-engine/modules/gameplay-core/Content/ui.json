@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "controllers": [
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "gameplay-core:weather-director"
+    },
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "gameplay-core:spawn-policy"
+    }
+  ]
+}

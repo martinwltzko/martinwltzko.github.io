@@ -1,0 +1,8 @@
+{
+  "dependencies": [
+    "common-content"
+  ],
+  "display_name": "Lighting",
+  "format": 1,
+  "id": "lighting"
+}

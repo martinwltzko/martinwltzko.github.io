@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "pine_new",
+      "components": [
+        {
+          "position": [
+            0.0,
+            0.0
+          ],
+          "rotation": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "type": "transform"
+        },
+        {
+          "layer": -10,
+          "texture_key": "project:pine_new",
+          "type": "sprite"
+        },
+        {
+          "control_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.3333333432674408
+            ],
+            [
+              0.0,
+              0.6666666865348816
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "type": "spline_pose"
+        },
+        {
+          "autoplay": true,
+          "keyframes": [],
+          "looping": true,
+          "phase_offset_s": 0.0,
+          "playback_speed": 1.0,
+          "resource": null,
+          "type": "spline_animation"
+        }
+      ]
+    }
+  ]
+}

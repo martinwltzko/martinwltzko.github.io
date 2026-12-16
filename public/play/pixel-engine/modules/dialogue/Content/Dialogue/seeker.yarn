@@ -1,0 +1,9 @@
+title: SeekerNpc
+---
+Seeker: Oh. You can see me too?
+Seeker: The rain has been acting strangely since the lights went out.
+-> What happened here?
+    Seeker: I was hoping you knew. Follow the power lines and we might both find out.
+-> I should keep moving.
+    Seeker: Then keep your lantern close. The dark notices when it is alone.
+===

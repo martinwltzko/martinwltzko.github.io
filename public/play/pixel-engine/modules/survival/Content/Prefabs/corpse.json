@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "corpse",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "survival:character_corpse", "layer": 0 },
+        { "type": "water_reflection" },
+        { "type": "collider", "kind": "trigger", "half_extents": [0.5, 0.75] },
+        { "type": "script", "script": "interaction:interactable", "fields": { "promptOffsetY": 1.0 } },
+        { "type": "script", "script": "interaction:screen-opener", "fields": { "screen": "corpse" } },
+        { "type": "script", "script": "inventory:corpse-loot", "fields": {} }
+      ]
+    }
+  ]
+}

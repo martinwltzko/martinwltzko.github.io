@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "carried_item",
+      "components": [
+        { "type": "ui_component" },
+        { "type": "ui_rect", "anchor": "top_left", "pivot": [0.5, 0.5], "size": [16, 16] },
+        { "type": "ui_image", "atlas": "project:items", "frame": "" },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "amount",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 1], "anchored_position": [1, -1], "size": [10, 5] },
+                  { "type": "ui_text", "text": "", "pixel_height": 6, "color": [1, 1, 1, 1], "align": "left" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

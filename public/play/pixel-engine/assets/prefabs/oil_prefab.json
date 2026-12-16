@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "oil",
+      "components": [
+        {
+          "position": [
+            0.0,
+            0.0
+          ],
+          "rotation": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "type": "transform"
+        },
+        {
+          "layer": 0,
+          "texture_key": "project:items",
+          "type": "sprite"
+        },
+        {
+          "atlas_key": "project:items_atlas",
+          "frame_name": "item.oil",
+          "type": "sprite_frame"
+        },
+        {
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "components": [
+                    {
+                      "position": [
+                        0.0,
+                        0.0
+                      ],
+                      "rotation": 0.06819367408752441,
+                      "scale": [
+                        1.0,
+                        1.0
+                      ],
+                      "type": "transform"
+                    },
+                    {
+                      "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "intensity": 1.0,
+                      "radius": 6.5,
+                      "type": "light"
+                    }
+                  ],
+                  "name": "light"
+                }
+              ],
+              "version": 1
+            }
+          ],
+          "type": "child_prefab"
+        }
+      ]
+    }
+  ]
+}

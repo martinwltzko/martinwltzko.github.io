@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "tree_capillary_new",
+      "components": [
+        {
+          "position": [
+            0.0,
+            0.0
+          ],
+          "rotation": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "type": "transform"
+        },
+        {
+          "layer": 10,
+          "texture_key": "project:tree_capillary_sheet",
+          "type": "sprite"
+        },
+        {
+          "atlas_key": "world-default:tree_capillary",
+          "frame_name": "foreground",
+          "type": "sprite_frame"
+        },
+        {
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "components": [
+                    {
+                      "position": [
+                        -0.0,
+                        0.0
+                      ],
+                      "rotation": 0.0,
+                      "scale": [
+                        1.0,
+                        1.0
+                      ],
+                      "type": "transform"
+                    },
+                    {
+                      "layer": -10,
+                      "texture_key": "project:tree_capillary_sheet",
+                      "type": "sprite"
+                    },
+                    {
+                      "atlas_key": "world-default:tree_capillary",
+                      "frame_name": "background",
+                      "type": "sprite_frame"
+                    }
+                  ],
+                  "name": "background"
+                }
+              ],
+              "version": 1
+            }
+          ],
+          "type": "child_prefab"
+        },
+        {
+          "auto_weights_baked": true,
+          "control_points": [
+            [
+              0.19333332777023315,
+              0.7183098793029785
+            ],
+            [
+              0.4333333373069763,
+              0.8309859037399292
+            ]
+          ],
+          "influence_radius": 0.5,
+          "legacy_ribbon": false,
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "spines": [
+            {
+              "control_points": [
+                [
+                  -0.13333334028720856,
+                  0.7605633735656738
+                ],
+                [
+                  -0.41999998688697815,
+                  0.8450704216957092
+                ]
+              ],
+              "id": "spine_2",
+              "influence_radius": 0.3499999940395355,
+              "name": "Spine 2",
+              "pivot": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "control_points": [
+                [
+                  0.05999999865889549,
+                  0.15492957830429077
+                ],
+                [
+                  0.05999999865889549,
+                  0.34507042169570923
+                ],
+                [
+                  0.05999999865889549,
+                  0.6338028311729431
+                ],
+                [
+                  0.05999999865889549,
+                  0.9154929518699646
+                ]
+              ],
+              "id": "spine_3",
+              "influence_radius": 0.3499999940395355,
+              "name": "Spine 3",
+              "pivot": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "type": "spline_pose"
+        },
+        {
+          "autoplay": false,
+          "keyframes": [],
+          "looping": true,
+          "phase_offset_s": 0.0,
+          "playback_speed": 1.0,
+          "resource": null,
+          "type": "spline_animation"
+        }
+      ]
+    }
+  ]
+}

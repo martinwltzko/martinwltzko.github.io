@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "modules": [
+    {
+      "id": "common-content",
+      "descriptor": "modules/common-content/module.json",
+      "content_manifest": "modules/common-content/Content/manifest.json"
+    },
+    {
+      "id": "gameplay-core",
+      "descriptor": "modules/gameplay-core/module.json",
+      "content_manifest": "modules/gameplay-core/Content/manifest.json"
+    },
+    {
+      "id": "camera-controller",
+      "descriptor": "modules/camera-controller/module.json",
+      "content_manifest": "modules/camera-controller/Content/manifest.json"
+    },
+    {
+      "id": "hud",
+      "descriptor": "modules/hud/module.json",
+      "content_manifest": "modules/hud/Content/manifest.json"
+    },
+    {
+      "id": "interaction",
+      "descriptor": "modules/interaction/module.json",
+      "content_manifest": "modules/interaction/Content/manifest.json"
+    },
+    {
+      "id": "dialogue",
+      "descriptor": "modules/dialogue/module.json",
+      "content_manifest": "modules/dialogue/Content/manifest.json"
+    },
+    {
+      "id": "inventory",
+      "descriptor": "modules/inventory/module.json",
+      "content_manifest": "modules/inventory/Content/manifest.json"
+    },
+    {
+      "id": "building",
+      "descriptor": "modules/building/module.json",
+      "content_manifest": "modules/building/Content/manifest.json"
+    },
+    {
+      "id": "lighting",
+      "descriptor": "modules/lighting/module.json",
+      "content_manifest": "modules/lighting/Content/manifest.json"
+    },
+    {
+      "id": "player-controller",
+      "descriptor": "modules/player-controller/module.json",
+      "content_manifest": "modules/player-controller/Content/manifest.json"
+    },
+    {
+      "id": "combat",
+      "descriptor": "modules/combat/module.json",
+      "content_manifest": "modules/combat/Content/manifest.json"
+    },
+    {
+      "id": "enemy",
+      "descriptor": "modules/enemy/module.json",
+      "content_manifest": "modules/enemy/Content/manifest.json"
+    },
+    {
+      "id": "geyser",
+      "descriptor": "modules/geyser/module.json",
+      "content_manifest": "modules/geyser/Content/manifest.json"
+    },
+    {
+      "id": "survival",
+      "descriptor": "modules/survival/module.json",
+      "content_manifest": "modules/survival/Content/manifest.json"
+    },
+    {
+      "id": "world-default",
+      "descriptor": "modules/world-default/module.json",
+      "content_manifest": "modules/world-default/Content/manifest.json"
+    },
+    {
+      "id": "menu",
+      "descriptor": "modules/menu/module.json",
+      "content_manifest": "modules/menu/Content/manifest.json"
+    },
+    {
+      "id": "probe",
+      "descriptor": "modules/probe/module.json",
+      "content_manifest": "modules/probe/Content/manifest.json"
+    }
+  ]
+}

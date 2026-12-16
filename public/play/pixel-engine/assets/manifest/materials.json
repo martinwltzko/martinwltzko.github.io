@@ -1,0 +1,103 @@
+{
+  "materials": [
+    {
+      "key": "project:empty",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "source": "project:material_empty"
+    },
+    {
+      "key": "project:dirt",
+      "color": [
+        121,
+        85,
+        58
+      ],
+      "source": "project:material_dirt"
+    },
+    {
+      "key": "project:rock",
+      "color": [
+        128,
+        128,
+        136
+      ],
+      "source": "project:material_rock"
+    },
+    {
+      "key": "project:sand",
+      "color": [
+        220,
+        196,
+        124
+      ],
+      "source": "project:material_sand"
+    },
+    {
+      "key": "project:water",
+      "color": [
+        64,
+        128,
+        224
+      ],
+      "source": "project:material_water"
+    },
+    {
+      "key": "project:glow_crystal",
+      "color": [
+        96,
+        240,
+        208
+      ],
+      "source": "project:material_glow_crystal"
+    },
+    {
+      "key": "project:leaves",
+      "color": [
+        105,
+        183,
+        39
+      ],
+      "source": "project:material_1"
+    },
+    {
+      "key": "project:clay",
+      "color": [
+        168,
+        116,
+        72
+      ],
+      "source": "project:material_clay"
+    },
+    {
+      "key": "project:loam",
+      "color": [
+        74,
+        58,
+        40
+      ],
+      "source": "project:material_loam"
+    },
+    {
+      "key": "project:peat",
+      "color": [
+        58,
+        52,
+        44
+      ],
+      "source": "project:material_peat"
+    },
+    {
+      "key": "project:glow_blue",
+      "color": [
+        178,
+        142,
+        46
+      ],
+      "source": "project:material_glow_blue"
+    }
+  ]
+}

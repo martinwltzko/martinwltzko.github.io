@@ -1,0 +1,42 @@
+{
+  "rules": [
+    {
+      "color": [
+        150,
+        104,
+        62,
+        255
+      ],
+      "kind": "fill",
+      "variation": 0.07000000029802322
+    },
+    {
+      "kind": "depth_tint",
+      "max_darken": 0.30000001192092896,
+      "range": 96
+    },
+    {
+      "color": [
+        176,
+        132,
+        74,
+        255
+      ],
+      "jitter": 2,
+      "kind": "top_cover",
+      "thickness": 6
+    },
+    {
+      "color": [
+        202,
+        162,
+        94,
+        255
+      ],
+      "jitter": 1,
+      "kind": "top_cover",
+      "thickness": 2
+    }
+  ],
+  "solid": true
+}

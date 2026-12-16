@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "combat",
+    "gameplay-core"
+  ],
+  "display_name": "Enemy",
+  "format": 1,
+  "id": "enemy"
+}

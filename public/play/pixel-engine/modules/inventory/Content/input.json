@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "actions": {
+    "inventory": {
+      "keys": [
+        "Tab"
+      ],
+      "gamepad_buttons": [
+        "North"
+      ]
+    },
+    "hotbar_1": {
+      "keys": [
+        "Digit1"
+      ]
+    },
+    "hotbar_2": {
+      "keys": [
+        "Digit2"
+      ]
+    },
+    "hotbar_3": {
+      "keys": [
+        "Digit3"
+      ]
+    },
+    "hotbar_4": {
+      "keys": [
+        "Digit4"
+      ]
+    }
+  }
+}

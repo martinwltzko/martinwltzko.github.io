@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "base": { "key": "player-controller:player" },
+  "add_components": [
+    {
+      "entity": ["player"],
+      "component": {
+        "type": "component",
+        "component": "gameplay-core:Health",
+        "Max": 3.0,
+        "Current": 3.0
+      }
+    },
+    {
+      "entity": ["player"],
+      "component": {
+        "type": "component",
+        "component": "gameplay-core:Faction",
+        "Value": 1
+      }
+    },
+    {
+      "entity": ["player"],
+      "component": {
+        "type": "script",
+        "script": "combat:damage-receiver",
+        "fields": {}
+      }
+    },
+    {
+      "entity": ["player"],
+      "component": {
+        "type": "script",
+        "script": "combat:melee-attacker",
+        "fields": {}
+      }
+    }
+  ]
+}

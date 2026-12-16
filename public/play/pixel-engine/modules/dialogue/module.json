@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "common-content",
+    "interaction"
+  ],
+  "display_name": "Dialogue",
+  "format": 1,
+  "id": "dialogue"
+}

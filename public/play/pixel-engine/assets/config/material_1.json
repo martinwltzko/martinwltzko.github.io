@@ -1,0 +1,94 @@
+{
+  "graph": {
+    "layout": {
+      "base": [
+        -4.0,
+        49.0
+      ],
+      "emission1": [
+        648.0,
+        95.0
+      ],
+      "fill": [
+        194.0,
+        32.0
+      ],
+      "fill1": [
+        190.0,
+        115.0
+      ],
+      "mix1": [
+        434.0,
+        166.0
+      ],
+      "noise1": [
+        62.0,
+        211.0
+      ],
+      "out": [
+        651.0,
+        17.0
+      ]
+    },
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "color": [
+          119,
+          230,
+          0,
+          255
+        ],
+        "id": "fill",
+        "input": "base",
+        "kind": "fill",
+        "variation": 0.05000000074505806
+      },
+      {
+        "id": "out",
+        "input": "mix1",
+        "kind": "output"
+      },
+      {
+        "id": "noise1",
+        "kind": "noise",
+        "octaves": 8,
+        "scale": 1
+      },
+      {
+        "base": "fill",
+        "id": "mix1",
+        "kind": "mix",
+        "mask": "noise1",
+        "overlay": "fill1"
+      },
+      {
+        "color": [
+          112,
+          158,
+          82,
+          255
+        ],
+        "id": "fill1",
+        "input": "base",
+        "kind": "fill",
+        "variation": 0.05000000074505806
+      },
+      {
+        "color": [
+          118,
+          216,
+          93
+        ],
+        "id": "emission1",
+        "intensity": 1.0,
+        "kind": "emission"
+      }
+    ],
+    "v": 1
+  },
+  "solid": true
+}

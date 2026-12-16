@@ -1,0 +1,6 @@
+{
+  "include": [
+    "manifest/assets.json",
+    "manifest/generated.json"
+  ]
+}

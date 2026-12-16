@@ -1,0 +1,266 @@
+{
+  "entry_scene": "gameplay",
+  "flush_order": {
+    "steps": [
+      "chunks",
+      "world_state",
+      "slot_formats"
+    ]
+  },
+  "format": 1,
+  "name": "PixelEngine Sandbox",
+  "player": {
+    "inventory": {
+      "carried": {
+        "amount_field": "Amount",
+        "component": "inventory:CarriedStack",
+        "item_field": "ItemId"
+      },
+      "items": {
+        "category_field": "Category",
+        "description_field": "DescHash",
+        "id_field": "IdHash",
+        "name_field": "NameHash",
+        "object": "item",
+        "price_field": "Price",
+        "stack_size_field": "StackSize",
+        "texture_field": "TextureKeyHash"
+      },
+      "legacy_player_key": "player",
+      "respawn_point": {
+        "component": "survival:RespawnPoint",
+        "field": "Position"
+      },
+      "slots": {
+        "amounts_field": "Amounts",
+        "component": "inventory:InventorySlots",
+        "count_field": "Count",
+        "ids_field": "Ids"
+      },
+      "wallet": {
+        "component": "inventory:Wallet",
+        "field": "Currency"
+      }
+    },
+    "menu": {
+      "main_screen": "ui_screen/main_menu",
+      "music": "project:ocean"
+    },
+    "particles": {
+      "material_shader": "project:particle_rasterize",
+      "pixels_per_unit": 16.0,
+      "texture": "project:particles"
+    },
+    "session": {
+      "geyser_erupt_event": "geyser-erupt",
+      "host_endpoint": "7777",
+      "servers": [
+        {
+          "endpoint": "127.0.0.1:7777",
+          "name": "Localhost"
+        }
+      ],
+      "stand_in_prefab": "project:player_prefab"
+    },
+    "settings_screen": "ui_screen/settings",
+    "ui": {
+      "atlases": [
+        {
+          "atlas": "ui",
+          "data": "common-content:ui_atlas",
+          "texture": "common-content:ui"
+        },
+        {
+          "atlas": "project:items",
+          "data": "project:items_atlas",
+          "texture": "project:items"
+        },
+        {
+          "atlas": "project:items",
+          "data": "project:material_icons_atlas",
+          "texture": "project:material_icons"
+        }
+      ],
+      "base_layer": 110,
+      "font_family": "Pixel Operator HB",
+      "hover_clip": "project:ui_click",
+      "toggle": {
+        "action": "inventory",
+        "channel": "ui_screen/inventory"
+      },
+      "widget_kit": {
+        "atlas": {
+          "atlas": "ui",
+          "data": "common-content:ui_atlas",
+          "texture": "common-content:ui"
+        },
+        "font": "common-content:ui_font",
+        "prefabs": {
+          "button": "project:ui_button_prefab",
+          "carried_item": "project:ui_carried_item_prefab",
+          "list_slot": "project:ui_slot_prefab",
+          "progress_bar": "project:ui_progress_bar_prefab",
+          "slider": "project:ui_slider_prefab",
+          "square_slot": "project:ui_slot_square_prefab"
+        }
+      }
+    },
+    "ui_debug_layer": 125,
+    "world": {
+      "ambience_channel": "ambience",
+      "backdrop_ambient_scale": 0.05,
+      "backdrop_light_response": 0.95,
+      "default_ecology": true,
+      "document": "project:world_scene",
+      "fallback_spawn": [
+        80.0,
+        10.0
+      ],
+      "fluid_overlay_textures": {
+        "background": "fluid_overlay_bg",
+        "canvas": "fluid_overlay_bb",
+        "foreground": "fluid_overlay_fg",
+        "main": "fluid_overlay_main",
+        "sea": "fluid_overlay_sea"
+      },
+      "fluid_sea_row": 368,
+      "item_preloads": [
+        "project:items",
+        "project:items_atlas",
+        "project:material_icons",
+        "project:material_icons_atlas",
+        "project:player_inventory"
+      ],
+      "main_fluid_overlay_layer": 5,
+      "ocean_ambience": "project:ocean",
+      "planes": [
+        {
+          "backdrop": true,
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fog": [
+            0.6,
+            0.6,
+            0.6,
+            0.2
+          ],
+          "layer": -1000,
+          "plane": "background"
+        },
+        {
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fog": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "layer": 0,
+          "plane": "main"
+        },
+        {
+          "color": [
+            0.62,
+            0.63,
+            0.68,
+            1.0
+          ],
+          "fog": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "layer": 1000,
+          "plane": "foreground"
+        },
+        {
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fog": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "layer": 1100,
+          "plane": "sea"
+        },
+        {
+          "backdrop": true,
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fog": [
+            0.8392157,
+            0.73333335,
+            0.84313726,
+            0.6
+          ],
+          "layer": -2000,
+          "plane": "canvas"
+        }
+      ],
+      "player_entity": "player",
+      "player_prefab": "project:player_prefab",
+      "start_clearance": 2.0,
+      "start_hour": 17.5,
+      "vein_fluid_layer": -990
+    }
+  },
+  "saves": {
+    "root": {
+      "path": "saves"
+    },
+    "scratch": {
+      "path": "target/debug-worlds"
+    },
+    "slots": {
+      "count": 8
+    }
+  },
+  "scenes": {
+    "gameplay": {
+      "authority": "authoritative-simulation",
+      "documents": [
+        "project:world_scene",
+        "project:gameplay_flow_scene"
+      ],
+      "lifecycle": "world",
+      "role": "primary"
+    },
+    "menu": {
+      "authority": "local-presentation",
+      "documents": [
+        "project:menu_flow_scene"
+      ],
+      "lifecycle": "menu",
+      "role": "primary"
+    }
+  },
+  "screens": {},
+  "world_identity": {
+    "fields": [
+      "seed",
+      "cols",
+      "rows",
+      "ecology"
+    ]
+  }
+}

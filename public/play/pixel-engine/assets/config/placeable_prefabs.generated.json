@@ -1,0 +1,64 @@
+{
+  "prefabs": [
+    {
+      "key": "project:area_light_prefab",
+      "name": "Area light",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:current_drifter_prefab",
+      "name": "Current drifter",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:fireflies_prefab",
+      "name": "Fireflies",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:house_prefab",
+      "name": "House",
+      "world_lifetime": false
+    },
+    {
+      "key": "project:oil_prefab",
+      "name": "Oil",
+      "world_lifetime": false
+    },
+    {
+      "key": "project:pine_new_prefab",
+      "name": "Pine (new)",
+      "world_lifetime": false
+    },
+    {
+      "key": "project:radio_tower_prefab",
+      "name": "Radio tower",
+      "world_lifetime": false
+    },
+    {
+      "key": "project:rain_source_prefab",
+      "name": "Rain source",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:tree_capillary_new",
+      "name": "Capillary (new)",
+      "world_lifetime": false
+    },
+    {
+      "key": "project:valve_prefab",
+      "name": "Valve",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:vein_source_prefab",
+      "name": "Vein source",
+      "world_lifetime": true
+    },
+    {
+      "key": "project:widow_prefab",
+      "name": "Widow",
+      "world_lifetime": false
+    }
+  ]
+}

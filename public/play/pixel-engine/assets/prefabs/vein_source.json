@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "vein_source",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        {
+          "type": "vein_source",
+          "extents": [300, 200],
+          "attractor_count": 40,
+          "edge_rate": 5,
+          "node_capacity": 500,
+          "spring": false
+        }
+      ]
+    }
+  ]
+}

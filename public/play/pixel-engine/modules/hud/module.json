@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "common-content",
+    "gameplay-core"
+  ],
+  "display_name": "HUD",
+  "format": 1,
+  "id": "hud"
+}

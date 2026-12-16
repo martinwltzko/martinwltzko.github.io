@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "sources": [
+    "dialogue/body",
+    "dialogue/hint",
+    "dialogue/speaker"
+  ],
+  "screens": [
+    {
+      "channel": "dialogue",
+      "document": "dialogue:ui_dialogue",
+      "layer": 108
+    }
+  ],
+  "controllers": [
+    {
+      "scene": "project:gameplay_flow_scene",
+      "script": "dialogue:dialogue-screen"
+    }
+  ]
+}

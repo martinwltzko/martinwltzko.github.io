@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "current_drifter",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "sprite", "texture_key": "common-content:contraptions", "layer": -5, "pivot": [0.5, 0.8125] },
+        { "type": "sprite_frame", "atlas_key": "common-content:contraptions_atlas", "frame_name": "building.probe" },
+        { "type": "collider", "shape": "circle", "radius": 0.3 },
+        { "type": "rigid_body", "mass": 1.0 }
+      ]
+    }
+  ]
+}

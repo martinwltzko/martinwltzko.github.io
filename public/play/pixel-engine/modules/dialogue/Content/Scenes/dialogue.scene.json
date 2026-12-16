@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "dialogue_canvas",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "match_screen": true,
+          "visible": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": [
+            {
+              "entities": [
+                {
+                  "name": "dialogue_panel",
+                  "components": [
+                    { "type": "ui_component" },
+                    { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 0], "anchored_position": [8, -80], "match_parent_width": true, "left": 8, "right": 8, "size": [0, 72] },
+                    { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                    {
+                      "type": "child_prefab",
+                      "prefab": [
+                        {
+                          "entities": [
+                            {
+                              "name": "dialogue_speaker",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [10, 8], "size": [0, 0] },
+                                { "type": "ui_text", "text": "", "pixel_height": 7, "color": [0, 0, 0, 1], "align": "left" },
+                                { "type": "ui_binding", "source": "dialogue/speaker", "target": "text" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "dialogue_body",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [10, 23], "match_parent_width": true, "left": 10, "right": 10, "size": [0, 34] },
+                                { "type": "ui_text", "text": "", "pixel_height": 7, "color": [0, 0, 0, 1], "align": "left", "wrap": true },
+                                { "type": "ui_binding", "source": "dialogue/body", "target": "text" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "entities": [
+                            {
+                              "name": "dialogue_hint",
+                              "components": [
+                                { "type": "ui_component" },
+                                { "type": "ui_rect", "anchor": "bottom_right", "pivot": [0, 0], "anchored_position": [-10, -8], "size": [0, 0] },
+                                { "type": "ui_text", "text": "[E] continue   [Esc] close", "pixel_height": 5, "color": [0, 0, 0, 1], "align": "right" },
+                                { "type": "ui_binding", "source": "dialogue/hint", "target": "text" }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

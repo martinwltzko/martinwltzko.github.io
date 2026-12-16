@@ -1,0 +1,17 @@
+{
+  "asset_meta": {
+    "8a437d10-5b1b-4f51-9d28-2e1ef5050d02": {
+      "key": "camera-controller:camera",
+      "kind": "prefab",
+      "meta": "Prefabs/camera.json.meta",
+      "path": "Prefabs/camera.json",
+      "placeable": {
+        "name": "Camera",
+        "world_lifetime": false
+      }
+    }
+  },
+  "prefabs": {
+    "camera-controller:camera": "Prefabs/camera.json"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "overrides": [
+    {
+      "kind": "texture",
+      "replaces": "world-default:grass",
+      "with": "grass_reskin",
+      "enabled": false
+    }
+  ]
+}

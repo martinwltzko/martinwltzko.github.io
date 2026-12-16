@@ -1,0 +1,701 @@
+{
+  "asset_meta": {
+    "04d8ffc7-6a82-44a8-b58e-d5dc95f7c913": {
+      "key": "project:character_animations",
+      "kind": "data",
+      "meta": "character/CharacterSheet.json.meta",
+      "path": "character/CharacterSheet.json"
+    },
+    "05fa5dba-4ea0-44e4-8016-0ce366f02d7c": {
+      "key": "project:village",
+      "kind": "data",
+      "meta": "scenes/village.scene.json.meta",
+      "path": "scenes/village.scene.json"
+    },
+    "074513db-a1cf-4df1-8ad4-dd3ab4453a95": {
+      "key": "project:area_light_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/area_light.json.meta",
+      "path": "prefabs/area_light.json",
+      "placeable": {
+        "name": "Area light",
+        "world_lifetime": true
+      }
+    },
+    "087eb824-5dbb-4516-aced-c6696f77d688": {
+      "key": "project:rain_source_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/rain_source.json.meta",
+      "path": "prefabs/rain_source.json",
+      "placeable": {
+        "name": "Rain source",
+        "world_lifetime": true
+      }
+    },
+    "0e3b4ddd-3aca-47ea-80d2-b573ba83de3d": {
+      "key": "project:materials",
+      "kind": "data",
+      "meta": "manifest/materials.json.meta",
+      "path": "manifest/materials.json"
+    },
+    "112bfb13-1bbd-4c77-a1c6-fc6d08111168": {
+      "key": "project:items_atlas",
+      "kind": "data",
+      "meta": "items/items.json.meta",
+      "path": "items/items.json"
+    },
+    "13188320-40e1-4323-a76d-a79357742bc5": {
+      "key": "project:widow_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/widow_prefab.json.meta",
+      "path": "prefabs/widow_prefab.json",
+      "placeable": {
+        "name": "Widow",
+        "world_lifetime": false
+      }
+    },
+    "13e72cc3-f506-4975-805a-11660d768048": {
+      "key": "project:sprite_outline",
+      "kind": "shader",
+      "meta": "shaders/sprite_outline.wgsl.meta",
+      "path": "shaders/sprite_outline.wgsl"
+    },
+    "1d715166-88dc-46ff-ad38-af823a1e4da3": {
+      "key": "project:house_normal",
+      "kind": "texture",
+      "meta": "props/house-normal.png.meta",
+      "path": "props/house-normal.png"
+    },
+    "23cbb8a6-b1fc-46f0-8efb-0dc421a77c21": {
+      "key": "project:aurora_image",
+      "kind": "shader",
+      "meta": "shaders/aurora_image.wgsl.meta",
+      "path": "shaders/aurora_image.wgsl"
+    },
+    "2b4e273c-dad2-4873-8520-dacf1aacac69": {
+      "key": "project:pine_new",
+      "kind": "texture",
+      "meta": "flora/pine_new.png.meta",
+      "path": "flora/pine_new.png"
+    },
+    "2e7d0f06-7873-43cf-bafd-eb06600151d9": {
+      "key": "project:spline_animation/reeds_swing",
+      "kind": "resource",
+      "meta": "resources/spline_animation/reeds_swing.json.meta",
+      "path": "resources/spline_animation/reeds_swing.json"
+    },
+    "2ee75373-f8c3-45a3-82a9-bea87179673a": {
+      "key": "project:ocean",
+      "kind": "audio",
+      "meta": "audio/sandbox-ocean.ogg.meta",
+      "path": "audio/sandbox-ocean.ogg"
+    },
+    "301009ac-ab19-46cd-b08e-2d3b3d892ffe": {
+      "key": "project:spline_animation/widow_anim",
+      "kind": "resource",
+      "meta": "resources/spline_animation/widow_anim.json.meta",
+      "path": "resources/spline_animation/widow_anim.json"
+    },
+    "35115ffd-41f7-4d04-b9c4-75d895abde87": {
+      "key": "project:aurora_bands",
+      "kind": "shader",
+      "meta": "shaders/aurora_bands.wgsl.meta",
+      "path": "shaders/aurora_bands.wgsl"
+    },
+    "3ec21e0a-3b1c-485c-b6ae-366f61c8d535": {
+      "key": "project:house",
+      "kind": "texture",
+      "meta": "props/house.png.meta",
+      "path": "props/house.png"
+    },
+    "3f1c9d84-6b52-4a17-8e0d-2c74b9a5d631": {
+      "key": "project:material_glow_blue",
+      "kind": "data",
+      "meta": "config/material_glow_blue.json.meta",
+      "path": "config/material_glow_blue.json"
+    },
+    "3f2c91d4-6b58-4a17-9c03-5e7a1d8b2406": {
+      "key": "project:material_clay",
+      "kind": "data",
+      "meta": "config/material_clay.json.meta",
+      "path": "config/material_clay.json"
+    },
+    "408c12e0-2d3f-4c91-94fb-a557d4382572": {
+      "key": "project:fireflies",
+      "kind": "particle",
+      "meta": "effects/fireflies.json.meta",
+      "path": "effects/fireflies.json"
+    },
+    "417dab7d-a38a-4ce5-ba1a-3ba1f08300ae": {
+      "key": "project:dock_panel",
+      "kind": "texture",
+      "meta": "props/dock_panel.png.meta",
+      "path": "props/dock_panel.png"
+    },
+    "43439316-230b-4557-be3d-b1f13bbd0dd0": {
+      "key": "project:player_inventory",
+      "kind": "data",
+      "meta": "items/player_inventory.json.meta",
+      "path": "items/player_inventory.json"
+    },
+    "45750d32-cf9e-4a88-8348-4fbb83cedaaa": {
+      "key": "project:character_sheet",
+      "kind": "texture",
+      "meta": "character/CharacterSheet.png.meta",
+      "path": "character/CharacterSheet.png"
+    },
+    "4d918f22-cde9-47f3-aff1-5a5c48221a17": {
+      "key": "project:ui_slot_square_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_slot_square.json.meta",
+      "path": "prefabs/ui/ui_slot_square.json"
+    },
+    "5325a13f-2b2e-4908-b9e5-540e45651652": {
+      "key": "project:ui_progress_bar_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_progress_bar.json.meta",
+      "path": "prefabs/ui/ui_progress_bar.json"
+    },
+    "54d19714-2019-4368-a5d0-843e8acd1af2": {
+      "key": "project:water_displacement_detail",
+      "kind": "texture",
+      "meta": "noise/DisplacementDetail.jpg.meta",
+      "path": "noise/DisplacementDetail.jpg"
+    },
+    "56a048d0-f0fd-468d-99fc-2d4a40f77a36": {
+      "key": "project:oil_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/oil_prefab.json.meta",
+      "path": "prefabs/oil_prefab.json",
+      "placeable": {
+        "name": "Oil",
+        "world_lifetime": false
+      }
+    },
+    "58af6fb2-6ae8-4fb8-8321-a869564426b7": {
+      "key": "project:water",
+      "kind": "shader",
+      "meta": "shaders/water.wgsl.meta",
+      "path": "shaders/water.wgsl"
+    },
+    "5989bbd8-feb9-4880-a2ae-7c7156effcb0": {
+      "key": "project:material_rock",
+      "kind": "data",
+      "meta": "config/material_rock.json.meta",
+      "path": "config/material_rock.json"
+    },
+    "62bf4258-404a-42ee-8bdf-49b41afbe24c": {
+      "key": "project:player_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/player.json.meta",
+      "path": "prefabs/player.json"
+    },
+    "633749f0-8abf-4966-8381-3e64603dfe4e": {
+      "key": "project:ui_carried_item_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_carried_item.json.meta",
+      "path": "prefabs/ui/ui_carried_item.json"
+    },
+    "692522ca-ce3f-4025-9cbf-3ec276c35c21": {
+      "key": "project:world_atlas_fg",
+      "kind": "data",
+      "meta": "maps/world_atlas_fg.png.meta",
+      "path": "maps/world_atlas_fg.png"
+    },
+    "6f442a0d-083a-458b-a651-16dee18c4577": {
+      "key": "project:fishing_line",
+      "kind": "data",
+      "meta": "config/fishing_line.json.meta",
+      "path": "config/fishing_line.json"
+    },
+    "6f90f2bf-167e-4c5f-b44a-be936413850c": {
+      "key": "project:material_icons",
+      "kind": "texture",
+      "meta": "items/material_icons.png.meta",
+      "path": "items/material_icons.png"
+    },
+    "76b58ef7-1eee-41f5-a106-b11a593fb2b9": {
+      "key": "project:world_atlas_bb",
+      "kind": "data",
+      "meta": "maps/world_atlas_bb.png.meta",
+      "path": "maps/world_atlas_bb.png"
+    },
+    "76e7246a-0105-4cf3-9ed9-5317be5e5573": {
+      "key": "project:tree_capillary_sheet_normal",
+      "kind": "texture",
+      "meta": "flora/tree_capillary-sheet-normal.png.meta",
+      "path": "flora/tree_capillary-sheet-normal.png"
+    },
+    "788d9e91-8e84-4b5d-a1ac-ba8e84fdf41a": {
+      "key": "project:clouds",
+      "kind": "shader",
+      "meta": "shaders/clouds.wgsl.meta",
+      "path": "shaders/clouds.wgsl"
+    },
+    "7c2e9a41-05b6-4d38-9f61-2ab84c7d0e93": {
+      "key": "project:menu_flow_scene",
+      "kind": "data",
+      "meta": "scenes/menu.flow.scene.json.meta",
+      "path": "scenes/menu.flow.scene.json"
+    },
+    "7d0072b4-54a9-4c84-bfd2-1d1d6b972630": {
+      "key": "project:current_drifter_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/current_drifter.json.meta",
+      "path": "prefabs/current_drifter.json",
+      "placeable": {
+        "name": "Current drifter",
+        "world_lifetime": true
+      }
+    },
+    "7d9da320-eaa7-4dec-902d-f80e133c1ea1": {
+      "key": "project:items",
+      "kind": "texture",
+      "meta": "items/items.png.meta",
+      "path": "items/items.png"
+    },
+    "807fe0f4-6336-41f9-9a0e-b21d75ea9335": {
+      "key": "project:rock_texture",
+      "kind": "texture",
+      "meta": "tiles/rock.png.meta",
+      "path": "tiles/rock.png"
+    },
+    "8634e5be-ac1a-440e-a48e-cca4a1c3696b": {
+      "key": "project:widow",
+      "kind": "texture",
+      "meta": "flora/widow.png.meta",
+      "path": "flora/widow.png"
+    },
+    "869001f2-5806-422f-8df8-3c7f7fc11db7": {
+      "key": "project:vein_source_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/vein_source.json.meta",
+      "path": "prefabs/vein_source.json",
+      "placeable": {
+        "name": "Vein source",
+        "world_lifetime": true
+      }
+    },
+    "8786a1e9-36b7-4ce0-8759-c3c2d2d9d65f": {
+      "key": "project:title_logo_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/title_logo.json.meta",
+      "path": "prefabs/title_logo.json"
+    },
+    "87b67103-9311-4b07-b450-d65a14cc731f": {
+      "key": "project:material_sand",
+      "kind": "data",
+      "meta": "config/material_sand.json.meta",
+      "path": "config/material_sand.json"
+    },
+    "8a41d70e-2c96-4b35-8f61-0d94ac53be27": {
+      "key": "project:material_loam",
+      "kind": "data",
+      "meta": "config/material_loam.json.meta",
+      "path": "config/material_loam.json"
+    },
+    "8ad28ec0-6813-40e9-8d96-0cebf9fa4e2e": {
+      "key": "project:water_displacement",
+      "kind": "texture",
+      "meta": "noise/DisplacementMap.png.meta",
+      "path": "noise/DisplacementMap.png"
+    },
+    "8be8ba8f-e4bb-4289-8fff-a6b4c9be0306": {
+      "key": "project:house_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/house.json.meta",
+      "path": "prefabs/house.json",
+      "placeable": {
+        "name": "House",
+        "world_lifetime": false
+      }
+    },
+    "8c00e84a-5d71-4ef0-b278-b7e56bad378c": {
+      "key": "project:water_displacement_detail_secondary",
+      "kind": "texture",
+      "meta": "noise/DisplacementDetail2.png.meta",
+      "path": "noise/DisplacementDetail2.png"
+    },
+    "9439dca7-bc8d-4b83-8ec8-dfd3fbd22233": {
+      "key": "project:ui_slider_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_slider.json.meta",
+      "path": "prefabs/ui/ui_slider.json"
+    },
+    "99213a2f-8de7-4e01-9c40-227a37ca895d": {
+      "key": "project:append_test_entity_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/append_test_entity.json.meta",
+      "path": "prefabs/append_test_entity.json"
+    },
+    "9f9dee6e-a5c8-45e2-bccf-c24500214231": {
+      "key": "project:rock_normal",
+      "kind": "texture",
+      "meta": "tiles/rock-normal.png.meta",
+      "path": "tiles/rock-normal.png"
+    },
+    "a392af31-3192-4aea-85f0-d559ed68359d": {
+      "key": "project:valve_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/valve.json.meta",
+      "path": "prefabs/valve.json",
+      "placeable": {
+        "name": "Valve",
+        "world_lifetime": true
+      }
+    },
+    "a4acefd1-0899-4741-9708-0344509b19a0": {
+      "key": "project:character_sheet_normal",
+      "kind": "texture",
+      "meta": "character/CharacterSheet-normal.png.meta",
+      "path": "character/CharacterSheet-normal.png"
+    },
+    "a55ba27b-97e9-4099-bd74-ec877378e2a9": {
+      "key": "project:outline_demo_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/outline_demo.json.meta",
+      "path": "prefabs/outline_demo.json"
+    },
+    "a5e138f9-27bb-4239-8f3a-6a36ea5163e7": {
+      "key": "project:material_water",
+      "kind": "data",
+      "meta": "config/material_water.json.meta",
+      "path": "config/material_water.json"
+    },
+    "a71a5c0c-0a99-43f2-b509-13b03594d15c": {
+      "key": "project:material_dirt",
+      "kind": "data",
+      "meta": "config/material_dirt.json.meta",
+      "path": "config/material_dirt.json"
+    },
+    "a7c09631-dca1-4963-bbbf-de965fcb8f8c": {
+      "key": "project:dock_panel_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/dock_panel.json.meta",
+      "path": "prefabs/dock_panel.json"
+    },
+    "aed0514e-a9c2-4f53-86bc-392bff445c36": {
+      "key": "project:material_icons_atlas",
+      "kind": "data",
+      "meta": "items/material_icons.json.meta",
+      "path": "items/material_icons.json"
+    },
+    "b2ef9eb5-cd0a-4369-98c4-300d6110122e": {
+      "key": "project:sky",
+      "kind": "shader",
+      "meta": "shaders/sky.wgsl.meta",
+      "path": "shaders/sky.wgsl"
+    },
+    "b6f4c1d2-9a83-4e57-bc10-3d7e5f2a8c14": {
+      "key": "project:gameplay_flow_scene",
+      "kind": "data",
+      "meta": "scenes/gameplay.flow.scene.json.meta",
+      "path": "scenes/gameplay.flow.scene.json"
+    },
+    "ba2a40a3-e368-4dc0-bb1a-de9c83bf12df": {
+      "key": "project:fireflies_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/fireflies.json.meta",
+      "path": "prefabs/fireflies.json",
+      "placeable": {
+        "name": "Fireflies",
+        "world_lifetime": true
+      }
+    },
+    "bb56c66b-9d6e-4762-9884-1c11f5c4bd6d": {
+      "key": "project:material_glow_crystal",
+      "kind": "data",
+      "meta": "config/material_glow_crystal.json.meta",
+      "path": "config/material_glow_crystal.json"
+    },
+    "c05b3e82-71af-42d0-a4e8-96b7d21c5f39": {
+      "key": "project:material_peat",
+      "kind": "data",
+      "meta": "config/material_peat.json.meta",
+      "path": "config/material_peat.json"
+    },
+    "c22659e0-b955-4373-b233-e9e3554bb07d": {
+      "key": "project:spline_animation/tree_swing_slow",
+      "kind": "resource",
+      "meta": "resources/spline_animation/tree_swing_slow.json.meta",
+      "path": "resources/spline_animation/tree_swing_slow.json"
+    },
+    "c2b3fb09-9145-42a5-871d-961b428ee290": {
+      "key": "project:spline_animation/tree_capillary",
+      "kind": "resource",
+      "meta": "resources/spline_animation/tree_capillary.json.meta",
+      "path": "resources/spline_animation/tree_capillary.json"
+    },
+    "c4e3c691-e5ae-48ae-9d8c-0424e834f04a": {
+      "key": "project:tree_capillary_new",
+      "kind": "prefab",
+      "meta": "prefabs/tree_capillary_new.json.meta",
+      "path": "prefabs/tree_capillary_new.json",
+      "placeable": {
+        "name": "Capillary (new)",
+        "world_lifetime": false
+      }
+    },
+    "c52cd215-8f55-4aa3-98d2-6befefa2098b": {
+      "key": "project:world_atlas",
+      "kind": "data",
+      "meta": "maps/world_atlas.png.meta",
+      "path": "maps/world_atlas.png"
+    },
+    "c7b3a5bb-a686-4b31-b816-18d9bc6087df": {
+      "key": "project:dock_panel_normal",
+      "kind": "texture",
+      "meta": "props/dock_panel-normal.png.meta",
+      "path": "props/dock_panel-normal.png"
+    },
+    "c812cca6-4dce-4f04-a7d7-fec8eeb7c655": {
+      "key": "project:ui_slot_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_slot.json.meta",
+      "path": "prefabs/ui/ui_slot.json"
+    },
+    "c8c97e97-4494-46d2-8436-42adb2580d0b": {
+      "key": "project:ui_click",
+      "kind": "audio",
+      "meta": "audio/Clicks Sound (button hover) 1.wav.meta",
+      "path": "audio/Clicks Sound (button hover) 1.ogg"
+    },
+    "ca906855-a182-4033-8f88-64e1c10f4ca6": {
+      "key": "project:ui_button_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/ui/ui_button.json.meta",
+      "path": "prefabs/ui/ui_button.json"
+    },
+    "d0a4cd01-97dc-4c4c-ab0a-0f8529c69580": {
+      "key": "project:particle_rasterize",
+      "kind": "shader",
+      "meta": "shaders/particle_rasterize.wgsl.meta",
+      "path": "shaders/particle_rasterize.wgsl"
+    },
+    "d0d1b444-efbb-447d-b7f6-9166f41ec8cd": {
+      "key": "project:water_displacement_secondary",
+      "kind": "texture",
+      "meta": "noise/DisplacementMap2.png.meta",
+      "path": "noise/DisplacementMap2.png"
+    },
+    "d5969315-c31f-4807-ad09-7bbeb4bb0509": {
+      "key": "project:debug_sheet",
+      "kind": "texture",
+      "meta": "debug/debug-sheet.png.meta",
+      "path": "debug/debug-sheet.png"
+    },
+    "d6a25f83-5d7f-4086-a969-386f33ad971f": {
+      "key": "project:pine_new_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/pine_new_prefab.json.meta",
+      "path": "prefabs/pine_new_prefab.json",
+      "placeable": {
+        "name": "Pine (new)",
+        "world_lifetime": false
+      }
+    },
+    "d8338128-720c-40f3-8979-066ee5e066b3": {
+      "key": "project:debug_sheet",
+      "kind": "data",
+      "meta": "debug/debug-sheet.json.meta",
+      "path": "debug/debug-sheet.json"
+    },
+    "db6e7ec4-9ba4-4e01-925f-c1aed3074758": {
+      "key": "project:material_1",
+      "kind": "data",
+      "meta": "config/material_1.json.meta",
+      "path": "config/material_1.json"
+    },
+    "dd19df5d-4ee7-4409-a8f9-7404db5bab37": {
+      "key": "project:water_foam_noise",
+      "kind": "texture",
+      "meta": "noise/Perlin.jpg.meta",
+      "path": "noise/Perlin.jpg"
+    },
+    "de03e9b5-4ff5-46f2-9dab-29194bce1ab9": {
+      "key": "project:tree_capillary_sheet",
+      "kind": "texture",
+      "meta": "flora/tree_capillary-sheet.png.meta",
+      "path": "flora/tree_capillary-sheet.png"
+    },
+    "e0bbc6cb-e6ec-4c6c-b9d1-c3641838c642": {
+      "key": "project:world_atlas_bg",
+      "kind": "data",
+      "meta": "maps/world_atlas_bg.png.meta",
+      "path": "maps/world_atlas_bg.png"
+    },
+    "e27c12ca-4591-4c72-920d-2c995e0eb369": {
+      "key": "project:ui_crt",
+      "kind": "shader",
+      "meta": "shaders/ui_crt.wgsl.meta",
+      "path": "shaders/ui_crt.wgsl"
+    },
+    "e3ec19eb-a79d-4412-8acd-5013a81e7da5": {
+      "key": "project:bait",
+      "kind": "texture",
+      "meta": "props/bait.png.meta",
+      "path": "props/bait.png"
+    },
+    "e47feed0-fb4c-4ad6-a5f1-cdddb278f692": {
+      "key": "project:particles",
+      "kind": "texture",
+      "meta": "effects/particles.png.meta",
+      "path": "effects/particles.png"
+    },
+    "e8be328e-ece2-47bd-9d9b-0029251046d2": {
+      "key": "project:material_empty",
+      "kind": "data",
+      "meta": "config/material_empty.json.meta",
+      "path": "config/material_empty.json"
+    },
+    "f0c5ea2c-e32c-48c7-9708-88f539dce633": {
+      "key": "project:rain",
+      "kind": "particle",
+      "meta": "effects/rain.json.meta",
+      "path": "effects/rain.json"
+    },
+    "f6a60d7e-a3df-43d7-9ff2-b536e6b75d49": {
+      "key": "project:radio_tower_prefab",
+      "kind": "prefab",
+      "meta": "prefabs/radio_tower.json.meta",
+      "path": "prefabs/radio_tower.json",
+      "placeable": {
+        "name": "Radio tower",
+        "world_lifetime": false
+      }
+    },
+    "f78a2ae5-71d7-4d4c-8e6c-2a79d5f71029": {
+      "key": "project:world_scene",
+      "kind": "data",
+      "meta": "scenes/world.scene.json.meta",
+      "path": "scenes/world.scene.json"
+    },
+    "f9f1ec1c-13fa-45d8-b1b2-e8ee4916f0a5": {
+      "key": "project:radio_tower",
+      "kind": "texture",
+      "meta": "props/radio_tower.png.meta",
+      "path": "props/radio_tower.png"
+    },
+    "fcf1f221-c2aa-4076-afc3-9c85d73ecbf0": {
+      "key": "project:sample_seamless_texture",
+      "kind": "texture",
+      "meta": "tiles/sample_seamless_texture.png.meta",
+      "path": "tiles/sample_seamless_texture.png"
+    }
+  },
+  "audio": {
+    "project:ocean": "audio/sandbox-ocean.ogg",
+    "project:ui_click": "audio/Clicks Sound (button hover) 1.ogg"
+  },
+  "data": {
+    "project:character_animations": "character/CharacterSheet.json",
+    "project:debug_sheet": "debug/debug-sheet.json",
+    "project:fishing_line": "config/fishing_line.json",
+    "project:gameplay_flow_scene": "scenes/gameplay.flow.scene.json",
+    "project:items_atlas": "items/items.json",
+    "project:material_1": "config/material_1.json",
+    "project:material_clay": "config/material_clay.json",
+    "project:material_dirt": "config/material_dirt.json",
+    "project:material_empty": "config/material_empty.json",
+    "project:material_glow_blue": "config/material_glow_blue.json",
+    "project:material_glow_crystal": "config/material_glow_crystal.json",
+    "project:material_icons_atlas": "items/material_icons.json",
+    "project:material_loam": "config/material_loam.json",
+    "project:material_peat": "config/material_peat.json",
+    "project:material_rock": "config/material_rock.json",
+    "project:material_sand": "config/material_sand.json",
+    "project:material_water": "config/material_water.json",
+    "project:materials": "manifest/materials.json",
+    "project:menu_flow_scene": "scenes/menu.flow.scene.json",
+    "project:player_inventory": "items/player_inventory.json",
+    "project:village": "scenes/village.scene.json",
+    "project:world_atlas": "maps/world_atlas.png",
+    "project:world_atlas_bb": "maps/world_atlas_bb.png",
+    "project:world_atlas_bg": "maps/world_atlas_bg.png",
+    "project:world_atlas_fg": "maps/world_atlas_fg.png",
+    "project:world_scene": "scenes/world.scene.json"
+  },
+  "particles": {
+    "project:fireflies": "effects/fireflies.json",
+    "project:rain": "effects/rain.json"
+  },
+  "prefabs": {
+    "project:append_test_entity_prefab": "prefabs/append_test_entity.json",
+    "project:area_light_prefab": "prefabs/area_light.json",
+    "project:current_drifter_prefab": "prefabs/current_drifter.json",
+    "project:dock_panel_prefab": "prefabs/dock_panel.json",
+    "project:fireflies_prefab": "prefabs/fireflies.json",
+    "project:house_prefab": "prefabs/house.json",
+    "project:oil_prefab": "prefabs/oil_prefab.json",
+    "project:outline_demo_prefab": "prefabs/outline_demo.json",
+    "project:pine_new_prefab": "prefabs/pine_new_prefab.json",
+    "project:player_prefab": "prefabs/player.json",
+    "project:radio_tower_prefab": "prefabs/radio_tower.json",
+    "project:rain_source_prefab": "prefabs/rain_source.json",
+    "project:title_logo_prefab": "prefabs/title_logo.json",
+    "project:tree_capillary_new": "prefabs/tree_capillary_new.json",
+    "project:ui_button_prefab": "prefabs/ui/ui_button.json",
+    "project:ui_carried_item_prefab": "prefabs/ui/ui_carried_item.json",
+    "project:ui_progress_bar_prefab": "prefabs/ui/ui_progress_bar.json",
+    "project:ui_slider_prefab": "prefabs/ui/ui_slider.json",
+    "project:ui_slot_prefab": "prefabs/ui/ui_slot.json",
+    "project:ui_slot_square_prefab": "prefabs/ui/ui_slot_square.json",
+    "project:valve_prefab": "prefabs/valve.json",
+    "project:vein_source_prefab": "prefabs/vein_source.json",
+    "project:widow_prefab": "prefabs/widow_prefab.json"
+  },
+  "resources": {
+    "project:spline_animation/reeds_swing": {
+      "path": "resources/spline_animation/reeds_swing.json",
+      "resource_type": "spline_animation"
+    },
+    "project:spline_animation/tree_capillary": {
+      "path": "resources/spline_animation/tree_capillary.json",
+      "resource_type": "spline_animation"
+    },
+    "project:spline_animation/tree_swing_slow": {
+      "path": "resources/spline_animation/tree_swing_slow.json",
+      "resource_type": "spline_animation"
+    },
+    "project:spline_animation/widow_anim": {
+      "path": "resources/spline_animation/widow_anim.json",
+      "resource_type": "spline_animation"
+    }
+  },
+  "shaders": {
+    "project:aurora_bands": "shaders/aurora_bands.wgsl",
+    "project:aurora_image": "shaders/aurora_image.wgsl",
+    "project:clouds": "shaders/clouds.wgsl",
+    "project:particle_rasterize": "shaders/particle_rasterize.wgsl",
+    "project:sky": "shaders/sky.wgsl",
+    "project:sprite_outline": "shaders/sprite_outline.wgsl",
+    "project:ui_crt": "shaders/ui_crt.wgsl",
+    "project:water": "shaders/water.wgsl"
+  },
+  "textures": {
+    "project:bait": "props/bait.png",
+    "project:character_sheet": "character/CharacterSheet.png",
+    "project:character_sheet_normal": "character/CharacterSheet-normal.png",
+    "project:debug_sheet": "debug/debug-sheet.png",
+    "project:dock_panel": "props/dock_panel.png",
+    "project:dock_panel_normal": "props/dock_panel-normal.png",
+    "project:house": "props/house.png",
+    "project:house_normal": "props/house-normal.png",
+    "project:items": "items/items.png",
+    "project:material_icons": "items/material_icons.png",
+    "project:particles": "effects/particles.png",
+    "project:pine_new": "flora/pine_new.png",
+    "project:radio_tower": "props/radio_tower.png",
+    "project:rock_normal": "tiles/rock-normal.png",
+    "project:rock_texture": "tiles/rock.png",
+    "project:sample_seamless_texture": "tiles/sample_seamless_texture.png",
+    "project:tree_capillary_sheet": "flora/tree_capillary-sheet.png",
+    "project:tree_capillary_sheet_normal": "flora/tree_capillary-sheet-normal.png",
+    "project:water_displacement": "noise/DisplacementMap.png",
+    "project:water_displacement_detail": "noise/DisplacementDetail.jpg",
+    "project:water_displacement_detail_secondary": "noise/DisplacementDetail2.png",
+    "project:water_displacement_secondary": "noise/DisplacementMap2.png",
+    "project:water_foam_noise": "noise/Perlin.jpg",
+    "project:widow": "flora/widow.png"
+  }
+}

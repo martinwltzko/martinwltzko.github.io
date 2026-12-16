@@ -1,0 +1,12 @@
+{
+  "prefabs": [
+    { "key": "project:radio_tower_prefab", "name": "Radio tower" },
+    { "key": "project:house_prefab", "name": "House" },
+    { "key": "project:valve_prefab", "name": "Valve", "world_lifetime": true },
+    { "key": "project:vein_source_prefab", "name": "Vein source", "world_lifetime": true },
+    { "key": "project:rain_source_prefab", "name": "Rain source", "world_lifetime": true },
+    { "key": "project:current_drifter_prefab", "name": "Current drifter", "world_lifetime": true },
+    { "key": "project:area_light_prefab", "name": "Area light", "world_lifetime": true },
+    { "key": "project:fireflies_prefab", "name": "Fireflies", "world_lifetime": true }
+  ]
+}

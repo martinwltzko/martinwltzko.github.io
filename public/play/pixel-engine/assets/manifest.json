@@ -1,0 +1,14 @@
+{
+ "game": "game.json",
+ "include": [
+  "manifest/textures.json",
+  "manifest/audio.json",
+  "manifest/data.json",
+  "manifest/resources.json",
+  "manifest/generated.json",
+  "manifest/prefabs.json",
+  "manifest/fonts.json",
+  "manifest/particles.json",
+  "manifest/shaders.json"
+ ]
+}

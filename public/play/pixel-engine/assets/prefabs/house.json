@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "house",
+      "components": [
+        { "type": "transform", "position": [0.0, 1.90625] },
+        { "type": "sprite", "texture_key": "project:house", "layer": -10 },
+        { "type": "collider", "half_extents": [3.25, 1.8], "offset": [0.1, -0.1], "kind": "trigger" }
+      ]
+    },
+    {
+      "name": "house_spot_0",
+      "components": [
+        { "type": "transform", "position": [-2.4375, 2.5] },
+        {
+          "type": "light",
+          "color": [1.0, 0.65, 0.1],
+          "intensity": 1.5,
+          "radius": 5.0,
+          "kind": { "kind": "spot", "direction": [0.0, -1.0], "cone_angle_deg": 90.0 }
+        },
+        { "type": "water_reflection_light" }
+      ]
+    },
+    {
+      "name": "house_spot_1",
+      "components": [
+        { "type": "transform", "position": [-0.5625, 2.5] },
+        {
+          "type": "light",
+          "color": [1.0, 0.65, 0.1],
+          "intensity": 1.5,
+          "radius": 5.0,
+          "kind": { "kind": "spot", "direction": [0.0, -1.0], "cone_angle_deg": 90.0 }
+        },
+        { "type": "water_reflection_light" }
+      ]
+    },
+    {
+      "name": "house_spot_2",
+      "components": [
+        { "type": "transform", "position": [1.6, 2.5] },
+        {
+          "type": "light",
+          "color": [1.0, 0.65, 0.1],
+          "intensity": 1.5,
+          "radius": 5.0,
+          "kind": { "kind": "spot", "direction": [0.0, -1.0], "cone_angle_deg": 120.0 }
+        },
+        { "type": "water_reflection_light" }
+      ]
+    }
+  ]
+}

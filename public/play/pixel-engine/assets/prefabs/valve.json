@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "valve",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        {
+          "type": "valve",
+          "source": "background",
+          "target": "main",
+          "intake_offset": [-4, -4],
+          "intake_size": [8, 4],
+          "outlet_offset": [-1, 0],
+          "outlet_size": [2, 2],
+          "flow_rate": 510,
+          "open": false
+        }
+      ]
+    }
+  ]
+}

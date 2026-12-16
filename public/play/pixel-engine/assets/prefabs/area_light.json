@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "area_light",
+      "components": [
+        { "type": "transform", "position": [0.0, 0.0] },
+        { "type": "area_light" }
+      ]
+    }
+  ]
+}

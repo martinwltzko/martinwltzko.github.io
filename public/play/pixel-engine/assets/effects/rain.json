@@ -1,0 +1,19 @@
+{
+  "name": "RainCloud",
+  "sprite": "particles.default",
+  "lifetime": 5,
+  "emissionRate": 5,
+  "particleCount": 15,
+  "colorOverLifetime": true,
+  "startColor": [0.35, 0.7, 1.0, 0.5],
+  "endColor": [0.5, 0.8, 1.0, 0.0],
+  "velocityOverLifetime": true,
+  "startVelocity": 3,
+  "endVelocity": 1,
+  "direction": [0.0, 0.0],
+  "drawOrder": 100,
+  "sizeOverLifetime": true,
+  "startSize": 7,
+  "endSize": 10,
+  "loop": true
+}

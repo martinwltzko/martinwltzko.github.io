@@ -1,0 +1,35 @@
+{
+  "asset_meta": {
+    "4b1f5082-20eb-495c-9b3c-25e7b97f2292": {
+      "key": "building:oil_generator",
+      "kind": "prefab",
+      "meta": "Prefabs/oil_generator.json.meta",
+      "path": "Prefabs/oil_generator.json",
+      "placeable": {
+        "name": "Oil generator",
+        "world_lifetime": true
+      }
+    },
+    "afaef34d-6184-4ef5-8fb5-fa8ffa1a4748": {
+      "key": "building:smoke",
+      "kind": "particle",
+      "meta": "Particles/smoke.json.meta",
+      "path": "Particles/smoke.json"
+    },
+    "e21b29d3-c25e-4c1f-8bf7-5f3fb7077035": {
+      "key": "building:input",
+      "kind": "data",
+      "meta": "input.json.meta",
+      "path": "input.json"
+    }
+  },
+  "data": {
+    "building:input": "input.json"
+  },
+  "particles": {
+    "building:smoke": "Particles/smoke.json"
+  },
+  "prefabs": {
+    "building:oil_generator": "Prefabs/oil_generator.json"
+  }
+}

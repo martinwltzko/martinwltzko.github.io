@@ -1,0 +1,93 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "base",
+        "kind": "base_color"
+      },
+      {
+        "color": [
+          36,
+          26,
+          26,
+          255
+        ],
+        "id": "rule0",
+        "input": "base",
+        "kind": "fill",
+        "seed": 0,
+        "variation": 0.05999999865889549
+      },
+      {
+        "id": "rule1",
+        "input": "rule0",
+        "kind": "depth_tint",
+        "max_darken": 0.0,
+        "range": 96
+      },
+      {
+        "color": [
+          98,
+          98,
+          83,
+          255
+        ],
+        "id": "rule2",
+        "input": "rule1",
+        "jitter": 1,
+        "kind": "top_cover",
+        "seed": 2,
+        "thickness": 22
+      },
+      {
+        "color": [
+          128,
+          188,
+          114,
+          255
+        ],
+        "id": "rule3",
+        "input": "rule2",
+        "jitter": 1,
+        "kind": "top_cover",
+        "seed": 3,
+        "thickness": 12
+      },
+      {
+        "color": [
+          79,
+          242,
+          73,
+          255
+        ],
+        "id": "rule4",
+        "input": "rule3",
+        "jitter": 2,
+        "kind": "top_cover",
+        "seed": 4,
+        "thickness": 4
+      },
+      {
+        "color": [
+          21,
+          255,
+          90,
+          255
+        ],
+        "id": "rule5",
+        "input": "rule4",
+        "jitter": 0,
+        "kind": "top_cover",
+        "seed": 5,
+        "thickness": 1
+      },
+      {
+        "id": "out",
+        "input": "rule5",
+        "kind": "output"
+      }
+    ],
+    "v": 1
+  },
+  "solid": true
+}

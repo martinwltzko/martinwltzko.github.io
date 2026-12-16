@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "radio_tower",
+      "components": [
+        { "type": "transform" },
+        { "type": "sprite", "texture_key": "project:radio_tower", "layer": -10, "pivot": [0.5, 1.0] },
+        { "type": "collider", "kind": "trigger", "half_extents": [1.0, 1.5], "offset": [0.0, 1.5] },
+        { "type": "script", "script": "interaction:interactable", "fields": { "promptOffsetX": 1.3, "promptOffsetY": 1.5 } },
+        { "type": "script", "script": "world-default:rain-switch", "fields": { "raining": false } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "rain_source",
+      "components": [
+        {
+          "type": "transform",
+          "position": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "type": "script",
+          "script": "world-default:rain-source",
+          "fields": {
+            "fieldWidth": 300.0,
+            "fieldHeight": 200.0,
+            "rainStrength": 50.0,
+            "enabled": false
+          }
+        }
+      ]
+    }
+  ]
+}

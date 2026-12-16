@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "settings": {},
+  "resources": [
+    "common-content:ui",
+    "common-content:ui_atlas",
+    "common-content:ui_font",
+    "project:items",
+    "project:items_atlas"
+  ],
+  "placements": [],
+  "entities": [
+    {
+      "name": "storage_canvas",
+      "components": [
+        {
+          "type": "ui_canvas",
+          "reference_resolution": [480, 270],
+          "pixel_scale_centered": true,
+          "visible": true
+        },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "storage_player_panel",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [10, 35], "size": [110, 200] },
+                  { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "storage_player_title_plate",
+                          "components": [
+                            { "type": "ui_component" },
+                            { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [13.5, -4], "size": [83, 24] },
+                            { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                            {
+                              "type": "child_prefab",
+                              "prefab": {
+                                "entities": [
+                                  {
+                                    "name": "storage_player_title",
+                                    "components": [
+                                      { "type": "ui_component" },
+                                      { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [41.5, 12], "size": [0, 0] },
+                                      { "type": "ui_text", "text": "Inventory", "pixel_height": 10, "color": [0, 0, 0, 1], "align": "center" }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "storage_container_panel",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [360, 35], "size": [110, 200] },
+                  { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+                  {
+                    "type": "child_prefab",
+                    "prefab": {
+                      "entities": [
+                        {
+                          "name": "storage_container_title_plate",
+                          "components": [
+                            { "type": "ui_component" },
+                            { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [13.5, -4], "size": [83, 24] },
+                            { "type": "ui_image", "atlas": "ui", "frame": "Rounded-0-Border", "nine_slice": 4.0 },
+                            {
+                              "type": "child_prefab",
+                              "prefab": {
+                                "entities": [
+                                  {
+                                    "name": "storage_container_title",
+                                    "components": [
+                                      { "type": "ui_component" },
+                                      { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [41.5, 12], "size": [0, 0] },
+                                      { "type": "ui_text", "text": "Storage", "pixel_height": 10, "color": [0, 0, 0, 1], "align": "center" }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

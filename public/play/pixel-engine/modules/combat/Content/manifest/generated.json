@@ -1,0 +1,22 @@
+{
+  "asset_meta": {
+    "5b45c253-6aed-4ea6-8c1c-c5a847d35ca1": {
+      "key": "combat:player",
+      "kind": "prefab",
+      "meta": "Prefabs/player.json.meta",
+      "path": "Prefabs/player.json"
+    },
+    "8a437d10-5b1b-4f51-9d28-2e1ef5050d12": {
+      "key": "combat:input",
+      "kind": "data",
+      "meta": "input.json.meta",
+      "path": "input.json"
+    }
+  },
+  "data": {
+    "combat:input": "input.json"
+  },
+  "prefabs": {
+    "combat:player": "Prefabs/player.json"
+  }
+}

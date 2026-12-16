@@ -1,0 +1,13 @@
+{
+  "asset_meta": {
+    "75cd05f1-0c9d-4d31-83c8-1e04a8c77e42": {
+      "key": "gameplay-core:ui",
+      "kind": "data",
+      "meta": "ui.json.meta",
+      "path": "ui.json"
+    }
+  },
+  "data": {
+    "gameplay-core:ui": "ui.json"
+  }
+}

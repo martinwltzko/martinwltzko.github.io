@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "camera",
+      "components": [
+        {
+          "type": "transform"
+        },
+        {
+          "type": "camera",
+          "ppu": 16
+        },
+        {
+          "type": "active_camera"
+        },
+        {
+          "type": "audio_listener"
+        },
+        {
+          "type": "script",
+          "script": "camera-controller:camera-follow",
+          "fields": {}
+        }
+      ]
+    }
+  ]
+}

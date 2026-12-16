@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "name": "slot",
+      "components": [
+        { "type": "ui_component" },
+        { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "size": [24, 24] },
+        { "type": "ui_image", "atlas": "ui", "frame": "Rounded-1-Border", "nine_slice": 4.0 },
+        { "type": "ui_button" },
+        { "type": "ui_interactable", "accepts": ["hover", "click"] },
+        {
+          "type": "child_prefab",
+          "prefab": {
+            "entities": [
+              {
+                "name": "icon",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "top_left", "pivot": [0, 0], "anchored_position": [4, 4], "size": [16, 16] },
+                  { "type": "ui_image", "atlas": "project:items", "frame": "" }
+                ]
+              },
+              {
+                "name": "amount",
+                "components": [
+                  { "type": "ui_component" },
+                  { "type": "ui_rect", "anchor": "bottom_left", "pivot": [0, 1], "anchored_position": [5, -5], "size": [10, 5] },
+                  { "type": "ui_text", "text": "", "pixel_height": 6, "color": [1, 1, 1, 1], "align": "left" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

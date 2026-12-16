@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "materials": [
+    {
+      "key": "slime",
+      "color": [
+        86,
+        214,
+        118
+      ],
+      "source": "probe:material_slime"
+    }
+  ]
+}

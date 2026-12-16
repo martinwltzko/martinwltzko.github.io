@@ -1,0 +1,1047 @@
+{
+  "v": 1,
+  "id": "terra.ecology",
+  "display": {
+    "name": "Terra ecology",
+    "description": "Authored biome profiles and flora rows for Terra."
+  },
+  "vocabulary": {
+    "v": 1,
+    "resources": [
+      "wood",
+      "food",
+      "fiber"
+    ],
+    "substrates": [
+      "soil",
+      "sand",
+      "gravel",
+      "peat",
+      "rock"
+    ]
+  },
+  "selection": {
+    "transition_cell_px": 32,
+    "transition_softness": 3221225472
+  },
+  "graphs": [
+    {
+      "v": 1,
+      "id": "terra.biomes",
+      "nodes": [
+        {
+          "kind": "input",
+          "id": "in_heat",
+          "name": "heat",
+          "port": "temperature"
+        },
+        {
+          "kind": "input",
+          "id": "in_precipitation",
+          "name": "precipitation",
+          "port": "moisture"
+        },
+        {
+          "kind": "input",
+          "id": "in_driest",
+          "name": "driest_month_moisture",
+          "port": "moisture"
+        },
+        {
+          "kind": "input",
+          "id": "in_balance",
+          "name": "moisture_balance",
+          "port": "moisture"
+        },
+        {
+          "kind": "input",
+          "id": "in_slope",
+          "name": "slope",
+          "port": "scalar"
+        },
+        {
+          "kind": "input",
+          "id": "in_waterlogging",
+          "name": "waterlogging",
+          "port": "wetness"
+        },
+        {
+          "kind": "input",
+          "id": "in_floodplain",
+          "name": "floodplain",
+          "port": "wetness"
+        },
+        {
+          "kind": "input",
+          "id": "in_permeability",
+          "name": "permeability",
+          "port": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "heat_warm",
+          "input": "in_heat",
+          "low": 1288490189,
+          "low_width": 1503238554,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "heat_mild",
+          "input": "in_heat",
+          "low": -1932735284,
+          "low_width": 1503238554,
+          "high": 1932735283,
+          "high_width": 1503238554,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "heat_unfrozen",
+          "input": "in_heat",
+          "low": -1073741824,
+          "low_width": 3221225472,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "heat_above_frost",
+          "input": "in_heat",
+          "low": -1503238554,
+          "low_width": 1932735283,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "curve",
+          "id": "water_scarce",
+          "input": "in_precipitation",
+          "knots": [
+            {
+              "at": 0,
+              "value": 4294967296
+            },
+            {
+              "at": 429496730,
+              "value": 3865470566
+            },
+            {
+              "at": 944892805,
+              "value": 1503238554
+            },
+            {
+              "at": 1460288881,
+              "value": 0
+            }
+          ],
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "water_abundant",
+          "input": "in_precipitation",
+          "low": 1975684956,
+          "low_width": 687194767,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "water_between",
+          "input": "in_precipitation",
+          "low": 858993459,
+          "low_width": 429496730,
+          "high": 1803886264,
+          "high_width": 515396076,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "water_moderate",
+          "input": "in_precipitation",
+          "low": 773094113,
+          "low_width": 429496730,
+          "high": 2233382994,
+          "high_width": 601295421,
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "driest_wet",
+          "input": "in_driest",
+          "low": 1202590843,
+          "low_width": 429496730,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "curve",
+          "id": "driest_lean",
+          "input": "in_driest",
+          "knots": [
+            {
+              "at": 429496730,
+              "value": 4294967296
+            },
+            {
+              "at": 944892805,
+              "value": 3435973837
+            },
+            {
+              "at": 1374389535,
+              "value": 1073741824
+            },
+            {
+              "at": 1717986918,
+              "value": 0
+            }
+          ],
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "water_deficit",
+          "input": "in_balance",
+          "low": -4294967296,
+          "low_width": 0,
+          "high": -644245095,
+          "high_width": 1288490189,
+          "produces": "scalar"
+        },
+        {
+          "kind": "curve",
+          "id": "slope_walkable",
+          "input": "in_slope",
+          "knots": [
+            {
+              "at": 0,
+              "value": 4294967296
+            },
+            {
+              "at": 1073741824,
+              "value": 3006477107
+            },
+            {
+              "at": 2576980378,
+              "value": 429496730
+            },
+            {
+              "at": 4294967296,
+              "value": 0
+            }
+          ],
+          "produces": "scalar"
+        },
+        {
+          "kind": "curve",
+          "id": "slope_level",
+          "input": "in_slope",
+          "knots": [
+            {
+              "at": 0,
+              "value": 4294967296
+            },
+            {
+              "at": 257698038,
+              "value": 3221225472
+            },
+            {
+              "at": 773094113,
+              "value": 1073741824
+            },
+            {
+              "at": 1503238554,
+              "value": 0
+            }
+          ],
+          "produces": "scalar"
+        },
+        {
+          "kind": "curve",
+          "id": "ground_soaked",
+          "input": "in_waterlogging",
+          "knots": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 128849019,
+              "value": 644245094
+            },
+            {
+              "at": 257698038,
+              "value": 2147483648
+            },
+            {
+              "at": 429496730,
+              "value": 3865470566
+            },
+            {
+              "at": 644245094,
+              "value": 4294967296
+            }
+          ],
+          "produces": "scalar"
+        },
+        {
+          "kind": "range",
+          "id": "ground_collects",
+          "input": "in_floodplain",
+          "low": 1288490189,
+          "low_width": 1073741824,
+          "high": 4294967296,
+          "high_width": 0,
+          "produces": "scalar"
+        },
+        {
+          "kind": "invert",
+          "id": "ground_holds",
+          "input": "in_permeability"
+        },
+        {
+          "kind": "constant",
+          "id": "whole",
+          "value": 4294967296
+        },
+        {
+          "kind": "multiply",
+          "id": "plains_mild_and_moderate",
+          "lhs": "heat_mild",
+          "rhs": "water_moderate"
+        },
+        {
+          "kind": "multiply",
+          "id": "plains_walkable",
+          "lhs": "plains_mild_and_moderate",
+          "rhs": "slope_walkable"
+        },
+        {
+          "kind": "remap",
+          "id": "plains_score",
+          "input": "plains_walkable",
+          "from_low": 0,
+          "from_high": 4294967296,
+          "to_low": 0,
+          "to_high": 3006477107,
+          "clamp": true,
+          "produces": "scalar"
+        },
+        {
+          "kind": "output",
+          "id": "out_plains",
+          "name": "plains",
+          "input": "plains_score",
+          "port": "biome_score"
+        },
+        {
+          "kind": "constant",
+          "id": "floor_deficit",
+          "value": 3006477107
+        },
+        {
+          "kind": "mix",
+          "id": "mod_deficit",
+          "low": "floor_deficit",
+          "high": "whole",
+          "mask": "water_deficit"
+        },
+        {
+          "kind": "multiply",
+          "id": "desert_dry_and_warm",
+          "lhs": "water_scarce",
+          "rhs": "heat_unfrozen"
+        },
+        {
+          "kind": "multiply",
+          "id": "desert_score",
+          "lhs": "desert_dry_and_warm",
+          "rhs": "mod_deficit"
+        },
+        {
+          "kind": "output",
+          "id": "out_desert",
+          "name": "desert",
+          "input": "desert_score",
+          "port": "biome_score"
+        },
+        {
+          "kind": "multiply",
+          "id": "savanna_warm_and_between",
+          "lhs": "heat_warm",
+          "rhs": "water_between"
+        },
+        {
+          "kind": "multiply",
+          "id": "savanna_score",
+          "lhs": "savanna_warm_and_between",
+          "rhs": "driest_lean"
+        },
+        {
+          "kind": "output",
+          "id": "out_savanna",
+          "name": "savanna",
+          "input": "savanna_score",
+          "port": "biome_score"
+        },
+        {
+          "kind": "multiply",
+          "id": "jungle_warm_and_wet",
+          "lhs": "heat_warm",
+          "rhs": "water_abundant"
+        },
+        {
+          "kind": "multiply",
+          "id": "jungle_score",
+          "lhs": "jungle_warm_and_wet",
+          "rhs": "driest_wet"
+        },
+        {
+          "kind": "output",
+          "id": "out_jungle",
+          "name": "jungle",
+          "input": "jungle_score",
+          "port": "biome_score"
+        },
+        {
+          "kind": "constant",
+          "id": "floor_collects",
+          "value": 2576980378
+        },
+        {
+          "kind": "constant",
+          "id": "floor_holds",
+          "value": 3435973837
+        },
+        {
+          "kind": "constant",
+          "id": "floor_frost",
+          "value": 1503238554
+        },
+        {
+          "kind": "mix",
+          "id": "mod_collects",
+          "low": "floor_collects",
+          "high": "whole",
+          "mask": "ground_collects"
+        },
+        {
+          "kind": "mix",
+          "id": "mod_holds",
+          "low": "floor_holds",
+          "high": "whole",
+          "mask": "ground_holds"
+        },
+        {
+          "kind": "mix",
+          "id": "mod_frost",
+          "low": "floor_frost",
+          "high": "whole",
+          "mask": "heat_above_frost"
+        },
+        {
+          "kind": "multiply",
+          "id": "swamp_soaked_and_level",
+          "lhs": "ground_soaked",
+          "rhs": "slope_level"
+        },
+        {
+          "kind": "multiply",
+          "id": "swamp_in_a_hollow",
+          "lhs": "swamp_soaked_and_level",
+          "rhs": "mod_collects"
+        },
+        {
+          "kind": "multiply",
+          "id": "swamp_on_tight_ground",
+          "lhs": "swamp_in_a_hollow",
+          "rhs": "mod_holds"
+        },
+        {
+          "kind": "multiply",
+          "id": "swamp_score",
+          "lhs": "swamp_on_tight_ground",
+          "rhs": "mod_frost"
+        },
+        {
+          "kind": "output",
+          "id": "out_swamp",
+          "name": "swamp",
+          "input": "swamp_score",
+          "port": "biome_score"
+        },
+        {
+          "kind": "output",
+          "id": "out_meadow_grass",
+          "name": "meadow_grass",
+          "input": "plains_walkable",
+          "port": "density"
+        },
+        {
+          "kind": "output",
+          "id": "out_reeds",
+          "name": "reeds",
+          "input": "swamp_score",
+          "port": "density"
+        },
+        {
+          "kind": "output",
+          "id": "out_pine",
+          "name": "pine",
+          "input": "slope_walkable",
+          "port": "density"
+        },
+        {
+          "kind": "output",
+          "id": "out_capillary",
+          "name": "capillary",
+          "input": "jungle_score",
+          "port": "density"
+        }
+      ]
+    }
+  ],
+  "biomes": [
+    {
+      "id": "plains",
+      "enabled": true,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "plains"
+      },
+      "priority": 10,
+      "score_floor": 268435456,
+      "surface": {
+        "surface_material": "project:dirt",
+        "transition_material": "project:sand",
+        "soil_material": "project:dirt",
+        "surface_depth": {
+          "nominal_px": 5,
+          "jitter_px": 2
+        },
+        "soil_depth": {
+          "nominal_px": 18,
+          "jitter_px": 6
+        },
+        "depth_modifiers": {
+          "slope": -2147483648,
+          "wetness": 1073741824,
+          "geology": 0
+        },
+        "shore": "yield_to_shore",
+        "top_cover": "soil"
+      },
+      "flora": [
+        {
+          "flora": "meadow_grass",
+          "weight": 4294967296
+        },
+        {
+          "flora": "pine",
+          "weight": 1073741824
+        }
+      ],
+      "display": {
+        "name": "Plains",
+        "color": [
+          104,
+          148,
+          78
+        ],
+        "swatches": [
+          "project:dirt"
+        ]
+      }
+    },
+    {
+      "id": "desert",
+      "enabled": true,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "desert"
+      },
+      "priority": 0,
+      "score_floor": 0,
+      "surface": {
+        "surface_material": "project:sand",
+        "transition_material": null,
+        "soil_material": "project:sand",
+        "surface_depth": {
+          "nominal_px": 8,
+          "jitter_px": 4
+        },
+        "soil_depth": {
+          "nominal_px": 28,
+          "jitter_px": 10
+        },
+        "depth_modifiers": {
+          "slope": -1073741824,
+          "wetness": 0,
+          "geology": 1073741824
+        },
+        "shore": "override_shore",
+        "top_cover": "sand"
+      },
+      "flora": [],
+      "display": {
+        "name": "Desert",
+        "color": [
+          214,
+          190,
+          132
+        ],
+        "swatches": [
+          "project:sand"
+        ]
+      }
+    },
+    {
+      "id": "savanna",
+      "enabled": true,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "savanna"
+      },
+      "priority": 0,
+      "score_floor": 0,
+      "surface": {
+        "surface_material": "project:clay",
+        "transition_material": "project:sand",
+        "soil_material": "project:clay",
+        "surface_depth": {
+          "nominal_px": 4,
+          "jitter_px": 2
+        },
+        "soil_depth": {
+          "nominal_px": 14,
+          "jitter_px": 5
+        },
+        "depth_modifiers": {
+          "slope": -2147483648,
+          "wetness": 1073741824,
+          "geology": 0
+        },
+        "shore": "yield_to_shore",
+        "top_cover": "soil"
+      },
+      "flora": [
+        {
+          "flora": "meadow_grass",
+          "weight": 2147483648
+        },
+        {
+          "flora": "pine",
+          "weight": 536870912
+        }
+      ],
+      "display": {
+        "name": "Savanna",
+        "color": [
+          178,
+          160,
+          84
+        ],
+        "swatches": [
+          "project:clay",
+          "project:sand"
+        ]
+      }
+    },
+    {
+      "id": "jungle",
+      "enabled": true,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "jungle"
+      },
+      "priority": 0,
+      "score_floor": 0,
+      "surface": {
+        "surface_material": "project:loam",
+        "transition_material": "project:dirt",
+        "soil_material": "project:loam",
+        "surface_depth": {
+          "nominal_px": 7,
+          "jitter_px": 3
+        },
+        "soil_depth": {
+          "nominal_px": 26,
+          "jitter_px": 8
+        },
+        "depth_modifiers": {
+          "slope": -2147483648,
+          "wetness": 2147483648,
+          "geology": 0
+        },
+        "shore": "yield_to_shore",
+        "top_cover": "soil"
+      },
+      "flora": [
+        {
+          "flora": "capillary",
+          "weight": 4294967296
+        },
+        {
+          "flora": "meadow_grass",
+          "weight": 4294967296
+        },
+        {
+          "flora": "pine",
+          "weight": 1073741824
+        }
+      ],
+      "display": {
+        "name": "Jungle",
+        "color": [
+          46,
+          112,
+          58
+        ],
+        "swatches": [
+          "project:loam"
+        ]
+      }
+    },
+    {
+      "id": "swamp",
+      "enabled": true,
+      "suitability": {
+        "graph": "terra.biomes",
+        "output": "swamp"
+      },
+      "priority": 20,
+      "score_floor": 0,
+      "surface": {
+        "surface_material": "project:peat",
+        "transition_material": "project:dirt",
+        "soil_material": "project:peat",
+        "surface_depth": {
+          "nominal_px": 6,
+          "jitter_px": 3
+        },
+        "soil_depth": {
+          "nominal_px": 22,
+          "jitter_px": 8
+        },
+        "depth_modifiers": {
+          "slope": -3221225472,
+          "wetness": 2147483648,
+          "geology": 0
+        },
+        "shore": "override_shore",
+        "top_cover": "peat"
+      },
+      "flora": [
+        {
+          "flora": "meadow_grass",
+          "weight": 1073741824
+        },
+        {
+          "flora": "reeds",
+          "weight": 4294967296
+        }
+      ],
+      "display": {
+        "name": "Swamp",
+        "color": [
+          72,
+          96,
+          62
+        ],
+        "swatches": [
+          "project:peat"
+        ]
+      }
+    }
+  ],
+  "flora": [
+    {
+      "id": "meadow_grass",
+      "enabled": true,
+      "authority": "decorative",
+      "habitat": {
+        "graph": "terra.biomes",
+        "output": "meadow_grass"
+      },
+      "density": 536870912,
+      "min_spacing_px": 4,
+      "footprint_px": 2,
+      "spacing": {
+        "pine": 8
+      },
+      "colony": {
+        "field": "meadow",
+        "scale_px": 512,
+        "strength": 2147483648
+      },
+      "biomes": [
+        {
+          "biome": "plains",
+          "weight": 4294967296
+        },
+        {
+          "biome": "savanna",
+          "weight": 2147483648
+        },
+        {
+          "biome": "jungle",
+          "weight": 4294967296
+        },
+        {
+          "biome": "swamp",
+          "weight": 1073741824
+        }
+      ],
+      "support": {
+        "max_slope": 3221225472,
+        "min_support_px": 2,
+        "min_clearance_px": 4
+      },
+      "substrates": [
+        "soil",
+        "peat"
+      ],
+      "resources": [],
+      "variants": [
+        {
+          "id": "narrow",
+          "weight": 1
+        },
+        {
+          "id": "wide",
+          "weight": 3
+        }
+      ],
+      "presentation": {
+        "name": "Meadow grass",
+        "color": [
+          91,
+          157,
+          72
+        ],
+        "prefab": null,
+        "atlas": "world-default:grass_atlas",
+        "animation": null,
+        "layer": 0,
+        "scale": 4294967296,
+        "scale_jitter": 1073741824,
+        "allow_flip": true,
+        "variants": {
+          "narrow": {
+            "sprite": "grass_narrow",
+            "prefab": "world-default:grass_narrow_prefab"
+          },
+          "wide": {
+            "sprite": "grass_wide",
+            "prefab": "world-default:grass_wide_prefab"
+          }
+        }
+      }
+    },
+    {
+      "id": "reeds",
+      "enabled": true,
+      "authority": "decorative",
+      "habitat": {
+        "graph": "terra.biomes",
+        "output": "reeds"
+      },
+      "density": 268435456,
+      "min_spacing_px": 6,
+      "footprint_px": 2,
+      "spacing": {},
+      "colony": {
+        "field": "wetland",
+        "scale_px": 384,
+        "strength": 3221225472
+      },
+      "biomes": [
+        {
+          "biome": "swamp",
+          "weight": 4294967296
+        }
+      ],
+      "support": {
+        "max_slope": 2147483648,
+        "min_support_px": 2,
+        "min_clearance_px": 8
+      },
+      "substrates": [
+        "peat",
+        "soil"
+      ],
+      "resources": [],
+      "variants": [
+        {
+          "id": "stand",
+          "weight": 1
+        }
+      ],
+      "presentation": {
+        "name": "Reeds",
+        "color": [
+          115,
+          137,
+          68
+        ],
+        "prefab": null,
+        "atlas": "world-default:grass_atlas",
+        "animation": null,
+        "layer": 0,
+        "scale": 4294967296,
+        "scale_jitter": 536870912,
+        "allow_flip": true,
+        "variants": {
+          "stand": {
+            "sprite": "reeds",
+            "prefab": "world-default:grass_reeds_prefab"
+          }
+        }
+      }
+    },
+    {
+      "id": "pine",
+      "enabled": true,
+      "authority": "interactive",
+      "habitat": {
+        "graph": "terra.biomes",
+        "output": "pine"
+      },
+      "density": 67108864,
+      "min_spacing_px": 64,
+      "footprint_px": 20,
+      "spacing": {
+        "meadow_grass": 8
+      },
+      "colony": {
+        "field": "pine_stand",
+        "scale_px": 2048,
+        "strength": 2147483648
+      },
+      "biomes": [
+        {
+          "biome": "plains",
+          "weight": 1073741824
+        },
+        {
+          "biome": "savanna",
+          "weight": 536870912
+        },
+        {
+          "biome": "jungle",
+          "weight": 1073741824
+        }
+      ],
+      "support": {
+        "max_slope": 2147483648,
+        "min_support_px": 12,
+        "min_clearance_px": 96
+      },
+      "substrates": [
+        "soil",
+        "peat"
+      ],
+      "resources": [
+        "wood"
+      ],
+      "variants": [
+        {
+          "id": "mature",
+          "weight": 1
+        }
+      ],
+      "presentation": {
+        "name": "Pine",
+        "color": [
+          48,
+          91,
+          51
+        ],
+        "prefab": "world-default:pine_prefab",
+        "atlas": "world-default:pine_atlas",
+        "animation": null,
+        "layer": 0,
+        "scale": 4294967296,
+        "scale_jitter": 536870912,
+        "allow_flip": true,
+        "variants": {
+          "mature": {
+            "sprite": "pine.1",
+            "prefab": null
+          }
+        }
+      }
+    },
+    {
+      "id": "capillary",
+      "enabled": true,
+      "authority": "interactive",
+      "habitat": {
+        "graph": "terra.biomes",
+        "output": "capillary"
+      },
+      "density": 33554432,
+      "min_spacing_px": 80,
+      "footprint_px": 24,
+      "spacing": {},
+      "colony": {
+        "field": "jungle_canopy",
+        "scale_px": 1536,
+        "strength": 3221225472
+      },
+      "biomes": [
+        {
+          "biome": "jungle",
+          "weight": 4294967296
+        }
+      ],
+      "support": {
+        "max_slope": 2147483648,
+        "min_support_px": 16,
+        "min_clearance_px": 112
+      },
+      "substrates": [
+        "soil"
+      ],
+      "resources": [
+        "wood",
+        "fiber",
+        "food"
+      ],
+      "variants": [
+        {
+          "id": "layered",
+          "weight": 1
+        }
+      ],
+      "presentation": {
+        "name": "Capillary",
+        "color": [
+          38,
+          84,
+          62
+        ],
+        "prefab": "world-default:tree_capillary_prefab",
+        "atlas": "world-default:tree_capillary",
+        "animation": null,
+        "layer": 0,
+        "scale": 4294967296,
+        "scale_jitter": 536870912,
+        "allow_flip": true,
+        "variants": {
+          "layered": {
+            "sprite": "foreground",
+            "prefab": null
+          }
+        }
+      }
+    }
+  ]
+}
