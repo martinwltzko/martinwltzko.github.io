@@ -16,11 +16,9 @@
   },
   "dependencies": {
     "astro": "^5.18.1",
-    "matter-js": "^0.20.0",
-    "three": "^0.184.0"
+    "matter-js": "^0.20.0"
   },
   "devDependencies": {
-    "@types/matter-js": "^0.20.2",
-    "@types/three": "^0.184.0"
+    "@types/matter-js": "^0.20.2"
   }
 }

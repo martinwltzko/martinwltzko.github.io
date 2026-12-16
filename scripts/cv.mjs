@@ -189,3 +189,9 @@ for (const locale of Object.keys(cv)) {
 
   console.log(pdf);
 }
+
+try {
+  rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+} catch {
+  // Edge may still hold its profile; the folder lives in the system temp directory.
+}

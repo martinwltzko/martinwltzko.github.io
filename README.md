@@ -1,103 +1,50 @@
-# Astro + Three.js Portfolio Starter
+# Portfolio
 
-Container-ready portfolio starter designed for EasyPanel.
+Source of [martinwltzko.com](https://martinwltzko.com): a static Astro site in English (`/en/`) and German (`/de/`). The root URL redirects to English.
 
-## Stack
+## Development
 
-- Astro (static output)
-- Three.js hero scene
-- Nginx runtime image
-- Multi-stage Docker build
-
-## Local Development
-
-Requirements:
-
-- Node.js 20+
-- npm
-
-Commands:
+Requires Node.js 20+.
 
 ```bash
 npm install
-npm run dev
+npm run dev      # local server with live reload
+npm run build    # static output in dist/
 ```
 
-Build production output:
+## Where things are
+
+- `src/data/localization.ts`: texts of the home page, skills and earlier games
+- `src/data/projects/*.ts`: one file per project page
+- `src/components/Diagram.astro`: diagrams used on the project pages
+- `src/scripts/physics-playground.ts`: drawing and cubes in the background
+- `src/styles/global.css`: styles and the color theme of each project
+- `public/media/`: screenshots and videos
+
+## Images
+
+Paths under `/images/...` are served from Cloudinary, with public IDs that match the local paths. Set `PUBLIC_IMAGE_CDN_BASE` to use another base, or to an empty value to use the local files. Paths under `/media/...` are always local.
+
+## CV
 
 ```bash
-npm run build
+npm run cv
 ```
 
-## Image CDN
+Writes the German and English PDF to `public/cv/` with headless Edge. The text lives in `scripts/cv.mjs`. The files are public, so they leave out phone number, private mail and address. The script fails if a CV no longer fits on one page.
 
-Portfolio images are served from Cloudinary by default to reduce load on the web server:
-
-```text
-https://res.cloudinary.com/deyhbmzlr/image/upload/portfolio/images/...
-```
-
-Local image paths in `src/data/projects/*.ts` and `src/pages/index.astro` are mapped to that Cloudinary base during build. The Cloudinary assets use stable public IDs matching the local paths under `portfolio/images/...`. To use another Cloudinary cloud, folder, or CDN, set `PUBLIC_IMAGE_CDN_BASE` during build. Set it to an empty value to use local `/images/...` paths.
-
-## Docker
-
-Production preview (Nginx static image):
+## Deployment
 
 ```bash
-docker compose up --build
-```
-
-Then open `http://localhost:8080`.
-
-Hot reload development (Astro dev server in Docker):
-
-```bash
-docker compose --profile dev up --build portfolio-dev
-```
-
-Then open `http://localhost:4321`.
-
-The `portfolio-dev` service uses bind mounts and polling so file changes reload reliably on Docker Desktop/Windows.
-
-## GitHub Pages Deployment
-
-The working source lives in this repository (`portfolio`). The public GitHub Pages repository lives at `C:\Projects\GitHub\martinwltzko.github.io`.
-
-Run a dry run before publishing:
-
-```bash
-npm run deploy:check
-```
-
-Publish the site with one command:
-
-```bash
+npm run deploy:check    # dry run
 npm run deploy
 ```
 
-The deployment script commits and pushes any source changes in this repository, builds the project, mirrors the source into the GitHub Pages repository, creates a commit there, and pushes it to `main`. GitHub Actions in `martinwltzko.github.io` then runs `npm ci`, builds `dist`, and deploys that static output to GitHub Pages.
+The script commits and pushes open changes in this repository, builds the site and mirrors the source into `C:\Projects\GitHub\martinwltzko.github.io`. GitHub Actions there publishes it to GitHub Pages. It stops if the Pages repository has uncommitted changes, so always edit here. `docs/` and `.claude/` stay local.
 
-The script stops before copying anything when the GitHub Pages repository contains uncommitted changes. Make edits in this repository rather than directly in the Pages repository.
+## Docker
 
-## Languages
-
-- English: `/en/`
-- German: `/de/`
-
-The root URL redirects to English. Each localized page includes canonical and alternate-language metadata.
-
-## EasyPanel Deployment
-
-1. Create a new app from your Git repository.
-2. Use the repository root as build context.
-3. Keep the default Dockerfile path (`./Dockerfile`).
-4. Expose port `80`.
-5. Deploy.
-
-EasyPanel will build the image, run the Nginx container, and serve the static `dist` output.
-
-## Where to Customize
-
-- Main page content: `src/pages/index.astro`
-- Three.js hero logic: `src/scripts/hero-scene.ts`
-- Global styles/theme: `src/styles/global.css`
+```bash
+docker compose up --build                                # Nginx image on http://localhost:8080
+docker compose --profile dev up --build portfolio-dev    # live reload on http://localhost:4321
+```
