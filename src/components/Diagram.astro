@@ -26,6 +26,23 @@ const steps = de
       ['Sign-off', 'in the running game']
     ];
 
+const route: [string, string][] = de
+  ? [
+      ['Upload', 'Handyvideo'],
+      ['Raspberry Pi', 'Warteschlange'],
+      ['Encoder', 'der erste freie Rechner'],
+      ['Cloudflare', 'Speicher und Auslieferung'],
+      ['Gäste', 'wischen durch den Feed']
+    ]
+  : [
+      ['Upload', 'phone video'],
+      ['Raspberry Pi', 'queue'],
+      ['Encoder', 'first free computer'],
+      ['Cloudflare', 'storage and delivery'],
+      ['Guests', 'swipe through the feed']
+    ];
+const OFFLOADED = 'Encoder';
+
 // The first blocks of day 0, as authored in the game.
 const blocks: [string, 'player' | 'time', string][] = [
   ['PickupCommunicator', 'player', ''],
@@ -54,6 +71,26 @@ const blocks: [string, 'player' | 'time', string][] = [
         {de
           ? 'Fällt ein Schritt bei Prüfung oder Abnahme durch, geht er zurück in die Umsetzung oder in den Plan.'
           : 'If a step fails its checks or the sign-off, it goes back to the build stage or the plan.'}
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'encoding-route' && (
+    <figure class="case-media case-diagram">
+      <ol class="flow">
+        {route.map(([title, note]) => (
+          <li class={title === OFFLOADED ? 'is-player' : undefined}>
+            <strong>{title}</strong>
+            <span>{note}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        {de
+          ? 'Der rechenintensive Schritt läuft auf einem anderen Gerät, sobald eines frei ist.'
+          : 'The heavy step runs on another machine whenever one is free.'}
       </figcaption>
     </figure>
   )

@@ -265,6 +265,16 @@ button {
   outline-offset: 4px;
 }
 
+.social-link__cv {
+  padding: 0.34rem 0.42rem;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--panel-solid);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .social-link__icon,
 .social-link__icon svg {
   width: 1.9rem;

@@ -12,7 +12,7 @@ export interface ProjectMedia {
   size?: [number, number];
 }
 
-export type ProjectDiagram = 'safe-field' | 'agent-workflow' | 'story-chain';
+export type ProjectDiagram = 'safe-field' | 'agent-workflow' | 'story-chain' | 'encoding-route';
 
 export interface ProjectSection {
   title: Localized;

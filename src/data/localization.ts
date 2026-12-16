@@ -9,7 +9,7 @@ export const siteCopy = {
     portraitAlt: 'Martin sitting on a cliff edge against the sky',
     role: 'Game Systems Engineer',
     introduction:
-      'I build the systems underneath games: simulation, procedural worlds, economies and the tools around them. I have a physics background, solo games on itch.io and Google Play, and an engine of my own.',
+      'I build the systems underneath games: simulation, procedural worlds, economies and the tools around them. I come from physics and have made games for itch.io and Google Play, my own engine and a full-stack web app.',
     socialLabel: 'Social links',
     physicsInstructions: 'hold left click to draw.\nright click to spawn cubes.',
     projectsTitle: 'Games and engine',
@@ -20,6 +20,7 @@ export const siteCopy = {
     aboutTitle: 'About',
     skillsTitle: 'What I work with',
     contactTitle: "Let's talk",
+    cvLabel: 'CV (PDF)',
     contactText: 'I am looking for a role in game development or software engineering, and I am open to working anywhere in Europe.',
     back: 'All projects',
     roleLabel: 'Role',
@@ -38,7 +39,7 @@ export const siteCopy = {
     portraitAlt: 'Martin sitzt an einer Felskante vor dem Himmel',
     role: 'Game Systems Engineer',
     introduction:
-      'Ich baue die Systeme unter der Oberfläche von Spielen: Simulation, prozedurale Welten, Spielökonomien und die Werkzeuge dazu. Ich komme aus der Physik, habe eigene Spiele auf itch.io und Google Play veröffentlicht und eine eigene Engine entwickelt.',
+      'Ich baue die Systeme unter der Oberfläche von Spielen: Simulation, prozedurale Welten, Spielökonomien und die Werkzeuge dazu. Ich komme aus der Physik und habe Spiele für itch.io und Google Play, eine eigene Engine und eine Full-Stack-Web-App entwickelt.',
     socialLabel: 'Social-Links',
     physicsInstructions: 'linke maustaste halten zum zeichnen.\nrechte maustaste für würfel.',
     projectsTitle: 'Spiele und Engine',
@@ -49,6 +50,7 @@ export const siteCopy = {
     aboutTitle: 'Über mich',
     skillsTitle: 'Womit ich arbeite',
     contactTitle: 'Schreib mir',
+    cvLabel: 'Lebenslauf (PDF)',
     contactText: 'Ich suche eine Stelle in der Spiele- oder Softwareentwicklung, gerne auch im europäischen Ausland.',
     back: 'Alle Projekte',
     roleLabel: 'Rolle',
@@ -76,14 +78,14 @@ export const skills = {
   en: [
     ['Games', 'Unity, C#, Burst and Jobs, shaders, FMOD'],
     ['Engine', 'Rust, wgpu, WebGPU, MonoGame'],
-    ['Backend', 'Django REST, PostgreSQL, Docker, Nginx, Linux'],
-    ['Other', 'Python, Flutter, Java, C++, deep learning, AI-directed development']
+    ['Web', 'Flutter, Django REST, PostgreSQL, Docker, Nginx, Linux'],
+    ['Other', 'Python, Java, C++, deep learning, AI-directed development']
   ],
   de: [
     ['Spiele', 'Unity, C#, Burst und Jobs, Shader, FMOD'],
     ['Engine', 'Rust, wgpu, WebGPU, MonoGame'],
-    ['Backend', 'Django REST, PostgreSQL, Docker, Nginx, Linux'],
-    ['Weiteres', 'Python, Flutter, Java, C++, Deep Learning, Entwicklung mit KI-Agenten']
+    ['Web', 'Flutter, Django REST, PostgreSQL, Docker, Nginx, Linux'],
+    ['Weiteres', 'Python, Java, C++, Deep Learning, Entwicklung mit KI-Agenten']
   ]
 } as const;
 

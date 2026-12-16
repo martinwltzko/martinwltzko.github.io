@@ -12,6 +12,7 @@ const { locale } = Astro.props;
 const copy = siteCopy[locale];
 const games = projects.filter(({ category }) => category !== 'app');
 const apps = projects.filter(({ category }) => category === 'app');
+const cvHref = `/cv/martin-waletzko-cv-${locale}.pdf`;
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/martinwltzko', icon: 'github' },
   { label: 'itch.io', href: 'https://martinwltzko.itch.io', icon: 'itch' },
@@ -37,6 +38,9 @@ const socialLinks = [
         <a class="mail-link" href="mailto:hello@martinwltzko.com">hello@martinwltzko.com</a>
 
         <nav class="social-links" aria-label={copy.socialLabel}>
+          <a class="social-link" href={cvHref} target="_blank" aria-label={copy.cvLabel} title={copy.cvLabel}>
+            <span class="social-link__cv" aria-hidden="true">CV</span>
+          </a>
           {
             socialLinks.map((link) => (
               <a
@@ -94,6 +98,14 @@ const socialLinks = [
       </div>
     </section>
 
+    <section class="projects" aria-labelledby="apps-title">
+      <h2 id="apps-title">{copy.appsTitle}</h2>
+
+      <div class="project-grid">
+        {apps.map((project) => <ProjectCard project={project} locale={locale} wide />)}
+      </div>
+    </section>
+
     <section class="projects" aria-labelledby="earlier-title">
       <h2 id="earlier-title">{copy.earlierTitle}</h2>
 
@@ -112,14 +124,6 @@ const socialLinks = [
             ))
           }
         </ul>
-      </div>
-    </section>
-
-    <section class="projects" aria-labelledby="apps-title">
-      <h2 id="apps-title">{copy.appsTitle}</h2>
-
-      <div class="project-grid">
-        {apps.map((project) => <ProjectCard project={project} locale={locale} wide />)}
       </div>
     </section>
 
