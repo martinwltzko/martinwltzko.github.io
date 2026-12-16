@@ -80,13 +80,13 @@ const project: Project = {
           'Water: a cellular automaton on the GPU, in whole numbers, so the same input always gives the same result.',
           'Light: global illumination with radiance cascades. Terrain blocks it, water carries it.',
           'Worlds: generated from seed and position only, so a chunk looks the same in any loading order. Tests check exactly that.',
-          'Gameplay: C# that reloads while the game runs, on desktop and in the browser.'
+          'Gameplay: C# that reloads while the game runs on desktop. The same code also runs in the browser.'
         ],
         de: [
           'Wasser: ein zellulärer Automat auf der GPU. Er rechnet mit ganzen Zahlen, dieselbe Eingabe ergibt also immer dasselbe Ergebnis.',
           'Licht: globale Beleuchtung mit Radiance Cascades. Gelände verdeckt es, durch Wasser dringt es hindurch.',
           'Welten: entstehen nur aus Seed und Position und sehen deshalb in jeder Ladereihenfolge gleich aus. Genau das prüfen Tests.',
-          'Gameplay: C#, das im laufenden Spiel neu lädt, auf dem Desktop und im Browser.'
+          'Gameplay: C#, das auf dem Desktop im laufenden Spiel neu lädt. Derselbe Code läuft auch im Browser.'
         ]
       },
       media: [
