@@ -64,7 +64,16 @@ type PaperObjectRenderData = {
   seed: number;
 };
 
-const colors = ['#ffffff', '#f6d365', '#8fd3f4', '#f7a8a8', '#b6e3b6'];
+// One color per project page: the --tint values from styles/themes.css.
+const colors = [
+  '#e8deee',
+  '#d5ebe6',
+  '#f1e8c9',
+  '#f4dde9',
+  '#e5e6ea',
+  '#f6dbd6',
+  '#d8e5ed'
+];
 
 const distanceBetween = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
